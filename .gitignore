@@ -18,3 +18,4 @@ data/vehide/*
 !data/vehide/README.md
 report.md
 results/runs-vision/
+data/kaggle-fraud/
