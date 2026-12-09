@@ -1,75 +1,197 @@
-# VeriClaim Hackathon
+# VeriClaim — Team elevate · HackShield Graduate Hackathon E2
 
-VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le systeme recoit un dossier de sinistre automobile et produit une decision traceable, un score de risque de fraude et un projet de lettre.
+Prototype that processes an **automobile insurance claim** and produces an **explainable, traceable decision**:
+`covered`, `not_covered`, or `undetermined` sent to **human review** / **fraud review**, with an explainable fraud-risk
+score and verified citations of evidence and contract clauses.
 
-Ce depot est le kit de depart des equipes. Il contient le sujet, le perimetre recommande, les contrats d'echange, un dossier de demonstration et la grille d'evaluation.
+- Branch: `BRANCH_elevate` · Team: **elevate** (Omar Zouhairi, Lina Azougagh)
+- Runs **without GPU and without API key** (all required cases pass offline). An optional vision model
+  (Kimi K3.1 Pro via NVIDIA, or Claude) analyses real photos.
+- The organisers' original README is kept in [docs/README-starter-kit.md](docs/README-starter-kit.md).
 
-## Demarrage rapide
+---
 
-1. Lire [BRIEF.md](BRIEF.md), puis choisir un niveau d'ambition.
-2. Prendre connaissance du contrat [contracts/evidence-store.schema.json](contracts/evidence-store.schema.json).
-3. Executer la chaine sur [data/sample-claim](data/sample-claim/).
-4. Mesurer le resultat avec [EVALUATION.md](EVALUATION.md).
-5. Pour noter les equipes, suivre [EVALUATOR_GUIDE.md](EVALUATOR_GUIDE.md).
-6. Completer [SUBMISSION.md](SUBMISSION.md) avant la soutenance.
-7. Pour le workflow des branches et les acces directs, suivre [COLLABORATION.md](COLLABORATION.md).
-8. Pour les resultats et metriques a fournir, suivre [RESULTS_EXPECTATIONS.md](RESULTS_EXPECTATIONS.md).
+## 1. Install (Windows PowerShell; same commands on Linux/macOS with `source .venv/bin/activate`)
 
-## Travail demande aux equipes
-
-Construire un prototype qui transforme un dossier de sinistre automobile en decision exploitable et verifiable.
-
-Le prototype doit au minimum :
-
-- recevoir et valider un dossier de sinistre ;
-- analyser au moins deux modalites, par exemple formulaire + image ou formulaire + document ;
-- produire des conclusions structurees dans l'EvidenceStore ;
-- rechercher les clauses pertinentes du contrat et citer les preuves utilisees ;
-- calculer un score de risque de fraude avec des signaux explicables ;
-- prendre une decision ou orienter le dossier vers une revue humaine ;
-- gerer au moins un fichier manquant, une information contradictoire ou une sortie invalide ;
-- fournir une demonstration, des tests et des mesures ;
-- documenter les choix techniques, les limites, la latence et le cout estime.
-
-Les equipes peuvent choisir le niveau de base, intermediaire ou avance decrit dans [BRIEF.md](BRIEF.md). Elles doivent privilegier une chaine complete et mesuree plutot qu'une couverture superficielle de toutes les modalites.
-
-## Dataset principal recommande
-
-Le projet recommande **VehiDE** pour l'analyse des dommages automobiles. Il contient environ 13 945 photos haute resolution et plus de 32 000 instances annotees. La page du dataset indique une licence Apache 2.0. Les instructions de telechargement reproductibles sont dans [data/vehide/README.md](data/vehide/README.md).
-
-Les images ne sont pas incluses dans GitHub en raison de leur taille ; chaque equipe les telecharge localement.
-
-Le pack de cas synthetiques inclut aussi des declarations, polices, clauses de contrat et resultats attendus pour tester le flux complet : [data/synthetic-dataset/README.md](data/synthetic-dataset/README.md).
-
-
-
-## Principes non negociables
-
-- Les donnees de demonstration sont synthetiques : ne jamais deposer de donnees personnelles reelles.
-- L'arbitre ne lit que l'EvidenceStore, jamais les pieces brutes.
-- Toute affirmation de decision doit citer un `evidence_id` existant.
-- Une sortie invalide doit etre rejetee explicitement et rester observable.
-- Les secrets restent dans un fichier `.env` local et ne sont jamais commites.
-
-## Structure
-
-```text
-BRIEF.md                 Sujet et objectifs
-ARCHITECTURE.md          Architecture cible et flux de demo
-DATASETS.md              Donnees autorisees et regles de confidentialite
-EVALUATION.md            Mesures et grille de notation
-SUBMISSION.md            Checklist de rendu des equipes
-EVALUATOR_GUIDE.md       Procedure de notation commune
-contracts/               Contrats JSON de l'interface entre agents
-data/sample-claim/       Dossier synthetique de demonstration
-data/synthetic-dataset/  Cas, polices et contrat synthetiques
-data/vehide/             Instructions pour le dataset image principal
+```powershell
+git clone -b BRANCH_elevate https://github.com/zouhairi1/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge.git
+cd HackShield-Graduate-Hackathon-2026-Data-AI-Challenge
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1          # if blocked: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+pip install -r requirements.txt       # pydantic, jsonschema, python-dotenv, pypdf, pytest
 ```
 
-## Services optionnels
+Python 3.11 recommended (tested on 3.11.9).
 
-Une implementation locale est acceptable. Les services suivants sont facultatifs : un fournisseur LLM, Supabase pour la persistance et Langfuse pour la tracabilite. Les equipes doivent documenter leurs choix et les limites de leur prototype.
+## 2. Run
 
-## Licence des donnees
+```powershell
+# the 4 required synthetic cases (offline)
+python -m vericlaim run data/synthetic-dataset/claims.json
 
-Chaque equipe doit verifier la licence des jeux de donnees externes utilises et l'indiquer dans sa presentation. Le dossier `data/sample-claim` est synthetique et fourni uniquement pour la demonstration.
+# one case only
+python -m vericlaim run data/synthetic-dataset/claims.json --only CLM-SYN-003
+
+# the sample claim of the kit (policy POL-SYN-001 is not in policies.json -> human review)
+python -m vericlaim run data/sample-claim/claim.json
+
+# tests (24) and full evaluation (provided + 49 perturbed cases)
+python -m pytest -q
+python scripts/evaluate.py            # -> results/metrics.md, results/metrics.json, results/example-decision.json
+```
+
+Each claim writes `results/runs/<claim_id>/evidence-store.json`, `decision.json`, `trace.json`.
+
+### Optional: vision model on real photos
+
+```powershell
+pip install -r requirements-optional.txt
+copy .env.example .env                # then edit .env (never committed)
+```
+
+```ini
+VISION_PROVIDER=nvidia                # or: anthropic
+LLM_API_KEY=<your key>
+LLM_MODEL=moonshotai/kimi-k3.1-pro    # default for nvidia; claude-opus-5-5 for anthropic
+```
+
+```powershell
+python scripts/smoke_vision.py --fresh                       # calls the model on the 3 kit images
+python -m vericlaim run data/synthetic-dataset-png/claims.json  # 4 required cases with PNG photos
+```
+
+Without a key, the PNG run **replays our recorded model outputs** from `data/vision-cache/` (keyed by image SHA-256),
+so the with-vision results are reproducible by anyone.
+
+## 3. Results on the supplied synthetic claims *(measured)*
+
+| Case | Expected | Our output | Fraud risk | Citations |
+|---|---|---|---|---|
+| CLM-SYN-001 | covered, automatic | **covered, automatic, 1550 EUR** (1850 − 300 deductible) | low (0.00) | C-01, C-05 |
+| CLM-SYN-002 | human review | **undetermined, human_review** (estimate missing, image shows no damage) | unknown | C-03 |
+| CLM-SYN-003 | fraud review | **undetermined, fraud_review** — estimate dated before incident, amount 5.3× estimate | high (0.95) | C-01, C-04 |
+| CLM-SYN-004 | not covered | **not_covered, automatic** (mechanical failure, third-party-only policy) | low (0.00) | C-02 |
+
+Same 4/4 with the vision model (Kimi K3.1 Pro on the PNG images).
+
+| Metric | Provided (4) | Perturbed (49) |
+|---|---|---|
+| Decision + routing accuracy | 100 % | 100 % |
+| Required clause recall | 100 % | 100 % |
+| Human-review rate | 50 % | 49 % |
+| Decisions with an invalid citation | 0 % | 0 % |
+| Fraud precision / recall / F1 (positive = fraud review) | 1.00 / 1.00 / 1.00 | 1.00 / 0.90 / 0.947 |
+| Latency p95 (offline) | ~8 ms | ~20 ms |
+
+Vision (Kimi K3.1 Pro, NVIDIA): 3/3 kit images correct, ~1.3K input / 110–190 output tokens, 22–24 s per image,
+$0 on NVIDIA trial credits *(measured)*. Full tables: [results/metrics.md](results/metrics.md).
+
+> The perturbed split is generated from the specification of each perturbation (labels are not produced by the
+> pipeline), but the same team wrote the rules and the labels: treat it as a robustness check, not an independent test.
+
+## 4. Architecture
+
+```text
+claim.json + attachments
+  -> ingest: normalize both kit claim formats, validate            (invalid_input)
+  -> deterministic orchestrator, specialists in parallel:
+       form agent      -> ev-form-*
+       document agent  -> ev-pdf-*       .txt / .pdf repair estimate (pypdf)       (low_quality, extraction_failed)
+       image agent     -> ev-image-*     cache -> vision model -> SVG reader -> fallback
+       contract agent  -> ev-policy-*, ev-contract-c-0x   policy lookup + BM25 clause retrieval
+  -> EvidenceStore (Pydantic; compatible with contracts/evidence-store.schema.json)
+  -> consistency auditor: dates, amounts, zones (EN/FR lexicon), severity, event vs estimate
+  -> fraud aggregator: weighted signals, each citing evidence ids
+  -> BLIND arbiter: receives only a serialized copy of the EvidenceStore
+  -> citation validator: existence, explanation refs, support -> otherwise decision REJECTED (citation_invalid)
+  -> decision.json + evidence-store.json + trace.json (timings, errors, token usage)
+```
+
+**Deterministic vs probabilistic.** Everything is plain Python except image perception. Model output is evidence,
+never a decision: it is validated against a Pydantic schema, retried once, and on failure the image degrades to a
+low-confidence finding that forces human review.
+
+### Decision precedence (first match wins) — `vericlaim/arbiter.py`
+
+| Rule | Condition | Decision | Route | Clauses |
+|---|---|---|---|---|
+| D1 | invalid input / unknown policy | undetermined | human_review | C-03 |
+| D2 | incident outside the policy period | not_covered | automatic | C-01 |
+| D3 | event type not covered (mechanical failure, no collision coverage) | not_covered | automatic | C-02 |
+| D4 | key evidence missing (repair estimate or usable image) | undetermined | human_review | C-03 |
+| D5 | material contradiction or fraud score ≥ 0.6 | undetermined | fraud_review | C-01, C-04 |
+| D6 | ambiguity, confidence < 0.7, or no image confirms the damage | undetermined | human_review | C-03 |
+| D7 | otherwise | covered | automatic | C-01, C-05 · amount = min(declared, estimate) − deductible |
+
+### Fraud score — `vericlaim/fraud.py`
+
+Sum of weighted signals (capped at 1): estimate predates incident 0.40 · declared/estimate ratio > 1.5 0.30 ·
+gap 10–50 % 0.10 · damage not visible 0.20 · zone mismatch 0.15 · severity mismatch 0.15 · estimate does not match
+the event 0.20 · amount > 5000 EUR 0.10 · incident < 30 days after policy start 0.15.
+Risk: < 0.3 low · 0.3–0.6 medium · ≥ 0.6 high · `unknown` when key evidence or the policy is missing.
+When nothing can be paid (D2/D3) the signals are still reported but marked informational.
+**A high score sends the claim to a human; it is never presented as proof of fraud** (clause C-04).
+
+### Traceability
+
+- Every evidence has an id `ev-…`, a `source_ref`, a confidence and a `provenance`
+  (`deterministic`, `svg-annotation`, `nvidia-kimi-k3.1-pro`, `claude-vision`, `cached-vision`, `fallback-no-model`).
+- Contract clauses are evidence too (`ev-contract-c-01` … with `clause_id`); decisions list `evidence_ids` and `clause_ids`.
+- `vericlaim/citations.py` rejects a decision that cites an unknown evidence or clause, references an id in its
+  explanation that it does not cite, lacks the evidence its rule requires, or states an amount that cannot be
+  recomputed from the cited evidence.
+- The arbiter signature is `decide(store)`; a test deletes the raw files and checks that the decision is unchanged.
+
+### Error states
+
+`invalid_input` · `low_quality` · `extraction_failed` · `citation_invalid` · `needs_human_review` — all recorded in
+`evidence-store.json` / `trace.json`; the pipeline always finishes.
+
+## 5. Modifications to the starter project and choices
+
+| Starter-kit issue | Our handling |
+|---|---|
+| Schema requires `ev-…` ids, expected results cite `C-01` | clauses stored as `ev-contract-c-0x` evidence; decisions carry both id lists |
+| Two claim formats (`sample-claim` vs `synthetic-dataset`) | one normalizer (`vericlaim/ingest.py`) |
+| `POL-SYN-001` (sample claim) missing from `policies.json` | `invalid_input` → human review |
+| "PDF" is a `.txt`, images are SVG (not accepted by vision APIs) | `.txt` and `.pdf` supported; SVGs read by an annotation reader; PNG copies in `data/sample-claim-png/` for the vision model |
+| CLM-SYN-004: €1,850 bodywork estimate for a €3,100 engine failure, third-party-only policy | not covered (C-02); contradictions kept as informational signals → risk low as expected |
+| CLM-SYN-002: only image shows no damage, estimate missing | human review (C-03), fraud risk `unknown` (missing evidence is not fraud) |
+| CLM-SYN-003: estimate dated 2026-11-18, incident 2026-11-25, €9,800 vs €1,850 | fraud review (C-01, C-04), contradictions listed |
+| Claim text in English, estimate/images in French | bilingual zone lexicon (`vericlaim/zones.py`) |
+| README asked for Write access to the central repo | organisers' clarification: fork + `BRANCH_<team>`; we deliver in our fork |
+
+EvidenceStore extensions are additive and keep the starter schema valid (a test checks it).
+
+## 6. Datasets and licenses
+
+| Data | Use | Source / license |
+|---|---|---|
+| `data/synthetic-dataset`, `data/sample-claim` | required cases, attachments | starter kit, synthetic |
+| `data/perturbed` (49 cases, 20 families) | robustness split | generated by `scripts/perturb.py` |
+| `data/sample-claim-png` | PNG renders of the kit SVGs for the vision model | derived from the kit |
+| VehiDE | vision measurement (planned) | Kaggle, Apache 2.0 — not committed |
+
+No personal data, no API key and no third-party dataset are committed.
+
+## 7. Repository layout
+
+```text
+vericlaim/            pipeline package (models, ingest, agents/, consistency, fraud, arbiter, citations, pipeline, CLI)
+tests/                pytest suite (required cases, perturbations, traceability, providers mocked)
+scripts/              perturb.py, evaluate.py, smoke_vision.py
+data/perturbed/       generated test split          data/vision-cache/   recorded model outputs (replay)
+data/sample-claim-png/ PNG kit images               data/synthetic-dataset-png/ required cases with PNG photos
+results/              metrics.md, metrics.json, example-decision.json
+contracts/            EvidenceStore JSON schema (starter kit)
+```
+
+## 8. Limitations
+
+- The offline SVG reader relies on the synthetic annotations of the kit images; it is not real perception
+  (real photos go to the vision model, or to human review if none is available).
+- Fraud weights are hand-set and frozen; no model trained on real fraud labels yet.
+- The perturbed split is partly circular (same authors for rules and labels); a held-out set is in progress.
+- BM25 only ranks the clauses; which clause is cited is decided by the rules. The contract has 5 clauses.
+- Vision latency on the free NVIDIA queue is 20–75 s per image and the service can be overloaded (handled by
+  backoff, then fallback to human review).
