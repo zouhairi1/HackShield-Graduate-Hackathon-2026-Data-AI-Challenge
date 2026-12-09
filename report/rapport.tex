@@ -1,0 +1,593 @@
+% VeriClaim — rapport technique — équipe Elevate
+% Compilation (depuis report/) :  pdflatex rapport.tex   (2 fois, pour la table des matières)
+% Version de soumission avec e-mails : voir report/build.ps1 (les e-mails ne sont jamais dans le dépôt)
+\documentclass[11pt,a4paper]{article}
+
+% ------------------------------------------------------------------ paquets
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage[a4paper,margin=2.2cm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs,tabularx,array,multirow,longtable}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+% ------------------------------------------------------------------ e-mails (version de soumission uniquement)
+\newif\ifprivate
+\IfFileExists{emails.tex}{\input{emails.tex}\privatetrue}{\privatefalse}
+
+% ------------------------------------------------------------------ style
+\definecolor{ink}{HTML}{1F2328}
+\definecolor{muted}{HTML}{5B636E}
+\definecolor{accent}{HTML}{2457C5}
+\definecolor{accentlight}{HTML}{E8EEFB}
+\definecolor{okgreen}{HTML}{1A7F37}
+\definecolor{warn}{HTML}{B35900}
+\definecolor{bad}{HTML}{C62828}
+\definecolor{rule}{HTML}{D0D7DE}
+\definecolor{rowgray}{HTML}{F6F8FA}
+
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,
+  pdftitle={VeriClaim — Rapport technique — Équipe Elevate},pdfauthor={Équipe Elevate}}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.25}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=16pt}
+\captionsetup{font=small,labelfont={bf,color=accent},skip=6pt}
+
+\titleformat{\section}{\needspace{12\baselineskip}\Large\bfseries\color{accent}}{\thesection.}{0.6em}{}[\vspace{-2pt}{\color{rule}\titlerule}]
+\titleformat{\subsection}{\needspace{8\baselineskip}\large\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{16pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}VeriClaim — Équipe Elevate}
+\fancyhead[R]{\small\color{muted}HackShield Graduate Hackathon 2026}
+\fancyfoot[C]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{rule}\hrule width\headwidth height\headrulewidth}}
+
+\lstset{basicstyle=\ttfamily\small,backgroundcolor=\color{rowgray},frame=single,rulecolor=\color{rule},
+  framesep=6pt,xleftmargin=6pt,xrightmargin=6pt,columns=fullflexible,keepspaces=true,breaklines=true,
+  literate={é}{{\'e}}1{è}{{\`e}}1{à}{{\`a}}1{→}{{$\rightarrow$}}1}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\mes}{\textsuperscript{\color{okgreen}\scriptsize mesuré}}
+\newcommand{\est}{\textsuperscript{\color{warn}\scriptsize estimé}}
+\newcommand{\ok}{{\color{okgreen}\ding{51}}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+% encadré
+\newcommand{\keybox}[2]{%
+  \par\noindent\fcolorbox{accent}{accentlight}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+  \vspace{3pt}\textbf{\color{accent}#1}\par\vspace{2pt}#2\vspace{3pt}}}\par}
+
+% tuile KPI
+\newcommand{\kpi}[2]{%
+  \begin{minipage}[t]{0.235\linewidth}\centering
+  \fcolorbox{rule}{white}{\parbox[c][1.55cm][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\centering
+  {\LARGE\bfseries\color{accent}#1}\\[2pt]{\footnotesize\color{muted}#2}}}
+  \end{minipage}}
+
+\begin{document}
+
+% ================================================================== page de titre
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{1.2cm}
+{\color{muted}\large HackShield Graduate Hackathon 2026 — Data \& AI Challenge}\par
+\vspace{0.9cm}
+{\color{accent}\rule{\linewidth}{2pt}}\par\vspace{0.5cm}
+{\fontsize{40}{44}\selectfont\bfseries VeriClaim}\par\vspace{0.3cm}
+{\LARGE Analyse multimodale de sinistres automobiles\\[3pt] avec décisions traçables et revue humaine}\par
+\vspace{0.4cm}{\color{accent}\rule{\linewidth}{2pt}}\par
+\vspace{1.2cm}
+{\large\textbf{Rapport technique} — Équipe \textbf{elevate}}\par
+\vspace{0.8cm}
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\toprule
+\textbf{Membre} & \ifprivate\textbf{E-mail}\else\textbf{Rôle principal}\fi \\
+\midrule
+Omar Zouhairi & \ifprivate\emailOmar\else Architecture, pipeline multimodal, agent vision, interface\fi \\
+Lina Azougagh & \ifprivate\emailLina\else Protocole d'évaluation, jeu held-out, modèle de fraude, mesure VehiDE\fi \\
+\bottomrule
+\end{tabularx}
+\vspace{0.8cm}
+
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+Dépôt & \url{https://github.com/zouhairi1/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge} \\
+Branche & \code{BRANCH\_elevate} \\
+Lancement & \code{python -m vericlaim run data/synthetic-dataset/claims.json} · \code{streamlit run app.py} \\
+Date & 10 décembre 2026 \\
+\end{tabularx}
+\vfill
+{\small\color{muted}Tous les chiffres de ce rapport sont produits par les scripts du dépôt et marqués \emph{mesuré}
+ou \emph{estimé}. Aucun secret, aucune clé API, aucune donnée client et aucun jeu de données tiers n'est publié dans
+le dépôt ; seules les adresses e-mail de l'équipe, demandées par les organisateurs, figurent dans ce rapport.}
+\end{titlepage}
+
+% ================================================================== résumé
+\section*{Résumé exécutif}
+\addcontentsline{toc}{section}{Résumé exécutif}
+
+VeriClaim transforme un dossier de sinistre automobile (formulaire, devis, photos, police et contrat) en une
+\textbf{décision vérifiable} : \emph{couvert}, \emph{non couvert}, ou \emph{indéterminé} transmis à une
+\textbf{revue humaine} ou à une \textbf{revue fraude}. Quatre spécialistes travaillent en parallèle et écrivent
+chacun leurs conclusions comme preuves validées dans un \textbf{EvidenceStore}. Un \textbf{arbitre aveugle}, qui
+ne voit jamais les pièces brutes, décide par des règles explicites ; un \textbf{validateur de citations} rejette
+toute décision qui cite une preuve inexistante ou qui ne la soutient pas.
+
+\vspace{4pt}
+\noindent\kpi{4/4}{cas obligatoires}\hfill\kpi{49/49}{cas perturbés}\hfill\kpi{77,8\,\%}{held-out officiel\\(labels indépendants)}\hfill\kpi{0\,\%}{citations invalides}
+\par\vspace{6pt}
+\noindent\kpi{92\,\%}{dommages détectés\\100 vraies photos}\hfill\kpi{0,763}{ROC-AUC fraude\\15\,420 vrais sinistres}\hfill\kpi{$\approx$5\,ms}{par dossier\\hors ligne}\hfill\kpi{0\,\$}{sans clé API}
+\par\vspace{8pt}
+
+\keybox{Points forts}{%
+\begin{itemize}
+\item \textbf{Traçabilité vérifiée automatiquement} : 0 citation invalide sur 71 dossiers ; une citation inventée rend la décision \emph{rejetée}.
+\item \textbf{Évaluation honnête} : un jeu \emph{held-out} étiqueté par une coéquipière qui n'a pas écrit les règles ; le premier passage (77,8\,\%) reste le résultat officiel, les 4 erreurs sont analysées puis corrigées.
+\item \textbf{Mesures sur données réelles} : modèle de fraude sur 15\,420 sinistres (Kaggle) et agent vision sur 100 photos VehiDE.
+\item \textbf{Humain dans la boucle} : la fraude n'est jamais une conclusion automatique ; portail de revue avec motif obligatoire.
+\item \textbf{Reproductible sans clé API} : pipeline déterministe, réponses du modèle de vision enregistrées et rejouables.
+\end{itemize}}
+
+\tableofcontents
+\newpage
+
+% ================================================================== 1
+\section{Équipe}
+
+\begin{tabularx}{\linewidth}{@{}llL@{}}
+\toprule
+\textbf{Nom d'équipe} & \textbf{Membres} & \ifprivate\textbf{E-mail}\else\textbf{Compte GitHub}\fi \\
+\midrule
+\multirow{2}{*}{\textbf{elevate}} & Omar Zouhairi & \ifprivate\emailOmar\else \code{zouhairi1} (propriétaire du fork)\fi \\
+ & Lina Azougagh & \ifprivate\emailLina\else \code{linaazougagh}\fi \\
+\bottomrule
+\end{tabularx}
+
+Livraison : fork du dépôt des organisateurs sur le compte \code{zouhairi1} (lien en page de titre), branche
+\code{BRANCH\_elevate}, conformément au second e-mail des organisateurs. Les deux membres ont commité sur la même branche.
+
+% ================================================================== 2
+\section{Description du projet}
+
+Le traitement d'un sinistre oblige un gestionnaire à croiser des pièces hétérogènes. VeriClaim automatise ce
+croisement \emph{sans perdre la possibilité de vérifier chaque conclusion}. Pour chaque dossier, le système :
+
+\begin{enumerate}
+\item valide le dossier entrant (deux formats de dossier acceptés, pièces manquantes ou illisibles détectées) ;
+\item analyse \textbf{quatre sources} : formulaire, devis (texte ou PDF), photos de dommages, police et contrat ;
+\item écrit chaque conclusion comme une preuve identifiée (\code{ev-…}) dans un EvidenceStore conforme au schéma fourni ;
+\item recherche les clauses pertinentes du contrat (BM25) ;
+\item confronte les sources entre elles et calcule un \textbf{risque de fraude expliqué} par des signaux cités ;
+\item produit une décision, un montant éligible et une explication dont chaque affirmation cite ses preuves ;
+\item envoie les cas ambigus ou suspects à un humain, via un portail de revue.
+\end{enumerate}
+
+Le prototype couvre le niveau \textbf{avancé} du sujet : chaîne multimodale, orchestration parallèle, arbitre
+aveugle aux pièces brutes, portail de revue et tableau de bord d'évaluation.
+
+% ================================================================== 3
+\section{Architecture et workflow}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=5mm and 7mm, font=\small,
+  box/.style={draw=rule,fill=white,rounded corners=3pt,minimum height=9mm,align=center,inner sep=4pt,line width=0.6pt},
+  agent/.style={box,minimum width=27mm,minimum height=7.5mm,fill=rowgray},
+  key/.style={box,draw=accent,fill=accentlight,line width=0.9pt},
+  outbox/.style={box,draw=okgreen,fill=okgreen!8,line width=0.9pt},
+  arr/.style={-{Stealth[length=2.2mm]},color=muted,line width=0.7pt}]
+\node[box,minimum width=24mm] (in) {Dossier\\\footnotesize claim.json + pièces};
+\node[box,right=of in,minimum width=24mm] (ing) {Ingestion\\\footnotesize validation};
+\node[agent,right=12mm of ing,yshift=15mm] (a1) {Formulaire};
+\node[agent,below=2mm of a1] (a2) {Devis (txt/pdf)};
+\node[agent,below=2mm of a2] (a3) {Image (vision)};
+\node[agent,below=2mm of a3] (a4) {Contrat (BM25)};
+\begin{scope}[on background layer]
+\node[draw=muted,dashed,rounded corners=4pt,fit=(a1)(a4),inner sep=4pt,label={[font=\footnotesize\color{muted}]above:4 spécialistes en parallèle}] (par) {};
+\end{scope}
+\node[key,right=12mm of par,minimum width=26mm,minimum height=16mm] (es) {\textbf{EvidenceStore}\\\footnotesize preuves validées\\\footnotesize\code{ev-…}};
+\draw[arr] (in) -- (ing);
+\foreach \a in {a1,a2,a3,a4} {\draw[arr] (ing.east) -- (\a.west); \draw[arr] (\a.east) -- (es.west);}
+\node[box,below=20mm of es,minimum width=26mm] (co) {Cohérence\\\footnotesize dates, montants, zones};
+\node[box,left=of co,minimum width=22mm] (fr) {Fraude\\\footnotesize signaux pondérés};
+\node[key,left=of fr,minimum width=26mm] (ar) {\textbf{Arbitre aveugle}\\\footnotesize règles D1–D7};
+\node[box,left=of ar,minimum width=24mm] (ci) {Validateur\\\footnotesize de citations};
+\node[outbox,below=9mm of ci,minimum width=24mm] (de) {\textbf{Décision}\\\footnotesize + explication citée};
+\draw[arr] (es) -- (co); \draw[arr] (co) -- (fr); \draw[arr] (fr) -- (ar); \draw[arr] (ar) -- (ci); \draw[arr] (ci) -- (de);
+\node[right=6mm of de,align=left,font=\footnotesize] (rt) {{\color{okgreen}\textbf{automatique}} \quad {\color{warn}\textbf{revue humaine}} \quad {\color{bad}\textbf{revue fraude}}\\[1pt]\color{muted}$\rightarrow$ portail de revue (approuver / corriger + motif)};
+\draw[arr] (de) -- (rt);
+\node[font=\footnotesize\color{muted},below=1mm of ar,align=center] {copie de l'EvidenceStore\\uniquement};
+\end{tikzpicture}
+\caption{Graphe fixe et déterministe : une erreur d'agent devient un état, le graphe va toujours jusqu'au bout.}
+\end{figure}
+
+\textbf{Spécialistes.} Le \emph{formulaire} produit date, type, montant déclaré, description et zone ; le \emph{devis}
+lit montant, date et zone réparée ; l'\emph{image} décrit présence, zone et gravité du dommage ; le \emph{contrat}
+lit période, garanties et franchise de la police, et classe les clauses par BM25. Une sortie de modèle n'entre dans
+l'EvidenceStore qu'après validation Pydantic.
+
+\textbf{Règles de l'arbitre} (première règle vraie appliquée) :
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}clllL@{}}
+\toprule
+& \textbf{Condition} & \textbf{Décision} & \textbf{Route} & \textbf{Clauses citées} \\
+\midrule
+D1 & Dossier invalide ou police inconnue & indéterminé & revue humaine & C-03 \\
+D2 & Incident hors période de la police & non couvert & automatique & C-01 \\
+D3 & Événement non garanti & non couvert & automatique & C-02 (panne mécanique) ou C-01 \\
+D4 & Preuve clé manquante ou illisible & indéterminé & revue humaine & C-03 \\
+D5 & Contradiction grave ou score de fraude $\geq 0{,}6$ & indéterminé & revue fraude & C-01, C-04 \\
+D6 & Ambiguïté, confiance $<0{,}7$, dommage non confirmé & indéterminé & revue humaine & C-03 \\
+D7 & Sinon & couvert & automatique & C-01, C-05 \\
+\bottomrule
+\end{tabularx}
+\caption{Montant éligible (D7) $=\min(\text{déclaré},\ \text{devis}) - \text{franchise}$.}
+\end{table}
+
+\keybox{Déterministe ou probabiliste ?}{Tout est déterministe, sauf la perception des photos par le modèle de vision.
+Sa sortie est validée par schéma, réessayée une fois, puis remplacée par un repli sûr ; elle est enregistrée (clé
+SHA-256 de l'image) et rejouable. \textbf{Les modèles perçoivent, le code décide.}}
+
+% ================================================================== 4
+\section{Jeux de données et sources}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}p{4.6cm}Lp{3.6cm}@{}}
+\toprule
+\textbf{Jeu de données} & \textbf{Usage} & \textbf{Source / licence} \\
+\midrule
+Pack synthétique (4 cas, polices, contrat C-01 à C-05) & développement, tests obligatoires & kit de départ, synthétique \\
+Dossier exemple (3 images SVG, devis texte) & pièces jointes & kit de départ, synthétique \\
+Jeu perturbé (49 dossiers, 20 familles) & robustesse & généré par \code{scripts/perturb.py} \\
+Jeu \emph{held-out} (18 dossiers, 6 pièces) & test indépendant & écrit par l'équipe, labels par L.~Azougagh \\
+Vehicle Insurance Claim Fraud Detection (15\,420 sinistres, 6,0\,\% de fraude) & modèle de fraude sur vrais labels & Kaggle, CC0 1.0 — non publié \\
+VehiDE (13\,945 photos ; validation 2\,324, 7 classes) & mesure de l'agent vision sur vraies photos & Kaggle, Apache 2.0 — non publié \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Les deux jeux Kaggle sont ceux recommandés par les organisateurs (\code{DATASETS.md}). Ils sont exclus du dépôt
+(\code{.gitignore}) ; seules les réponses du modèle et les métriques sont publiées.
+
+% ================================================================== 5
+\section{Modèles, algorithmes et technologies}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}p{3.8cm}L@{}}
+\toprule
+\textbf{Composant} & \textbf{Choix et justification} \\
+\midrule
+Langage, contrats & Python 3.11, Pydantic v2 (validation de chaque preuve), jsonschema (schéma du kit) \\
+Documents & lecture \code{.txt} et PDF (pypdf), extraction par motifs FR/EN \\
+Vision & Kimi K3.1 Pro (\code{moonshotai/kimi-k3.1-pro}) via l'API NVIDIA, ou Claude (\code{claude-opus-5-5}) : sélection par \code{VISION\_PROVIDER} ; sortie JSON validée, 1 nouvel essai, attente progressive sur surcharge ou coupure réseau \\
+Images SVG du kit & lecteur d'annotations (les API de vision n'acceptent pas le SVG) ; versions PNG fournies pour le test réel \\
+Recherche de clauses & BM25 implémenté par l'équipe (pas de dépendance) \\
+Zones du véhicule & lexique FR/EN (« portière avant gauche » = \emph{front left door}) \\
+Fraude & score additif de signaux pondérés, chacun citant ses preuves ; seuils figés 0,3 et 0,6 \\
+Fraude (étude) & régression logistique et gradient boosting (scikit-learn) sur données Kaggle \\
+Orchestration & graphe fixe, 4 spécialistes en parallèle (\code{ThreadPoolExecutor}), temps par étape \\
+Interface & Streamlit : analyse, file de revue humaine, métriques \\
+Qualité & pytest : 29 tests, fournisseurs de vision simulés, aucune clé requise \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ================================================================== 6
+\section{Modifications apportées au projet de départ}
+
+\begin{itemize}
+\item \textbf{Format des citations} : le schéma exige des identifiants \code{ev-…} alors que les résultats attendus citent \code{C-01}. Les clauses sont donc stockées comme preuves \code{ev-contract-c-01…} ; une décision liste ses \code{evidence\_ids} et ses \code{clause\_ids}.
+\item \textbf{Deux formats de dossier} (exemple et pack synthétique) : un normaliseur unique.
+\item \textbf{Police \code{POL-SYN-001} absente} de \code{policies.json} : dossier invalide, revue humaine (D1) au lieu d'un plantage.
+\item \textbf{Le « PDF » est un \code{.txt} et les images sont en SVG} : support \code{.txt}/\code{.pdf} ; images converties en PNG pour la vision.
+\item \textbf{CLM-SYN-004} : devis de carrosserie joint à une panne moteur. Rien n'étant payable, les contradictions sont enregistrées comme signaux \emph{informatifs} : risque faible, comme attendu par le kit.
+\item \textbf{EvidenceStore étendu} de façon compatible : \code{provenance}, \code{signal\_details}, \code{issue\_details}, \code{risk}, \code{errors}.
+\item \textbf{README} de l'équipe à la racine ; README d'origine déplacé dans \code{docs/}.
+\end{itemize}
+
+% ================================================================== 7
+\section{Cas de test et protocole expérimental}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}p{2.6cm}cLp{3.6cm}@{}}
+\toprule
+\textbf{Jeu} & \textbf{N} & \textbf{Construction} & \textbf{Rôle} \\
+\midrule
+Fourni & 4 & cas du kit, labels des organisateurs & développement + test obligatoire \\
+Perturbé & 49 & 20 familles : date hors période, pièce supprimée, fichier illisible, montant gonflé, devis antérieur à l'accident\dots ; labels écrits depuis la \emph{spécification} de chaque perturbation & robustesse (partiellement circulaire) \\
+\textbf{Held-out} & 18 & 5 groupes : normaux, limites de couverture, pièces manquantes, suspects, pièges (texte français, deux devis, extension \code{.PNG}) & \textbf{test indépendant} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\keybox{Protocole du jeu held-out}{%
+\begin{enumerate}
+\item Les 18 situations sont rédigées sans les réponses.
+\item Lina Azougagh, qui n'a pas écrit les règles, écrit les labels \textbf{uniquement à partir du contrat et des polices}, \textbf{avant} toute exécution.
+\item Règles et seuils figés ; une seule exécution ; les labels ne sont jamais modifiés après coup.
+\item Le premier passage est le \textbf{résultat officiel} (\code{results/metrics-before-fixes.md}). Les corrections qui suivent sont rapportées à part, car le jeu n'est alors plus inédit.
+\end{enumerate}}
+
+\textbf{Tests unitaires} (29, sans clé API) : les 4 cas obligatoires, franchise, absence d'accusation, fichier
+manquant, date hors période, document illisible, image corrompue, image sans modèle jamais approuvée
+automatiquement, sortie de modèle invalide rejetée, rejeu du cache, citation/clause/montant inventés rejetés,
+arbitre aveugle, conformité au schéma, et 5 tests de non-régression issus du held-out.
+
+% ================================================================== 8
+\section{Résultats et métriques}
+
+\subsection{Pipeline complet \mes}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}LCCCC@{}}
+\toprule
+\textbf{Métrique} & \textbf{Fourni (4)} & \textbf{Perturbé (49)} & \textbf{Held-out officiel} & \textbf{Held-out corrigé} \\
+\midrule
+Exactitude décision + route & 100\,\% & 100\,\% & \textbf{77,8\,\%} & 100\,\% \\
+Rappel des clauses requises & 100\,\% & 100\,\% & 72,2\,\% & 100\,\% \\
+Précision des décisions automatiques & 100\,\% & 100\,\% & 72,7\,\% & 100\,\% \\
+Taux de revue humaine & 50\,\% & 49\,\% & 38,9\,\% & 50\,\% \\
+Rappel de la revue (cas à revoir envoyés) & 100\,\% & 100\,\% & 66,7\,\% & 100\,\% \\
+\textbf{Citations invalides} & \textbf{0\,\%} & \textbf{0\,\%} & \textbf{0\,\%} & \textbf{0\,\%} \\
+Montant éligible exact & — & 18/18 & 8/9 & 8/9 \\
+Extraction montant / date du devis & 3/3 · 3/3 & 43/43 · 43/43 & 11/11 · 11/11 & 11/11 · 11/11 \\
+Latence moyenne / p95 (ms) & 6,3 / 9,8 & 3,2 / 5,4 & 3,2 / 4,3 & 3,0 / 5,3 \\
+Coût par dossier & 0 \$ & 0 \$ & 0 \$ & 0 \$ \\
+\bottomrule
+\end{tabularx}
+\caption{Hors ligne, sans clé API. Le held-out corrigé n'est plus une mesure indépendante.}
+\end{table}
+
+\subsection{Agent vision \mes}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}LL@{}}
+\toprule
+\textbf{Images du kit} (3, Kimi K3.1 Pro) & \textbf{VehiDE} (100 vraies photos de validation, graine 0) \\
+\midrule
+3/3 correctes, stables sur 2 exécutions & dommage détecté \textbf{92\,\%} (indécis 2\,\%, « aucun dommage » 6\,\%) \\
+mêmes décisions qu'en mode hors ligne (4/4) & type de dommage nommé \textbf{87\,\%} (vitre 93, rayure 82, bosse 78, trou 42\,\%) \\
+$\approx$1\,300 jetons en entrée, 110–230 en sortie & classes graves notées modérée/grave : 82,6\,\% (46 photos) \\
+22–45 s par image (file gratuite) & $\approx$2\,000 / 195 jetons ; 22–27 s au calme, 74 s en moyenne sous charge \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Interface}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\linewidth]{screenshots/01-automatic-case.png}\hfill
+\includegraphics[width=0.49\linewidth]{screenshots/03-review-queue.png}
+\caption{À gauche : CLM-SYN-001 couvert automatiquement (1\,550~€, C-01 et C-05, chaque affirmation citée).
+À droite : la file de revue humaine du jeu held-out (9 dossiers) avec la vérification du label.}
+\end{figure}
+
+% ================================================================== 9
+\section{Exemples de décisions, d'erreurs et de faux positifs / négatifs}
+
+\subsection{Les quatre cas obligatoires}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lp{3.2cm}p{3.2cm}L@{}}
+\toprule
+\textbf{Cas} & \textbf{Attendu} & \textbf{Obtenu} & \textbf{Justification} \\
+\midrule
+CLM-SYN-001 & couvert, auto, C-01 C-05 & couvert 1\,550~€, risque 0,00 & cohérent ; 1\,850 $-$ 300 de franchise \\
+CLM-SYN-002 & revue humaine, C-03 & revue humaine (D4) & devis manquant : aucun montant inventé \\
+CLM-SYN-003 & revue fraude, C-04 & revue fraude, risque 0,95 & devis daté avant l'accident, montant $\times$5,3 ; « un signal n'est pas une preuve » \\
+CLM-SYN-004 & non couvert, C-02 & non couvert (D3), risque 0,00 & panne mécanique exclue ; signaux informatifs \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{screenshots/02-fraud-case.png}
+\caption{CLM-SYN-003 : revue fraude. Chaque signal a un poids, une raison et ses preuves ; l'explication rappelle que le score n'est pas une preuve de fraude.}
+\end{figure}
+
+\subsection{Erreurs révélées par le held-out (premier passage)}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lp{2.2cm}p{2.2cm}L>{\raggedright\arraybackslash}p{2.1cm}@{}}
+\toprule
+\textbf{Cas} & \textbf{Attendu} & \textbf{Obtenu} & \textbf{Cause et correction} & \textbf{Type} \\
+\midrule
+HO-003 & couvert, auto & revue humaine & déclaré 1\,500 < devis 1\,850 traité comme ambigu ; déclarer \emph{moins} n'est plus suspect (C-05) & excès de prudence \\
+HO-014 & revue fraude & couvert 1\,550 & « choc avant » jugé compatible avec une portière avant gauche ; contradiction déclaration/devis/photo devenue grave (C-04) & faux négatif \\
+HO-015 & revue fraude & couvert 1\,100 & sinistre 4 jours après le début de la police, signal trop faible (0,15) ; nouveau signal < 7 jours (0,60) & faux négatif \\
+HO-017 & revue humaine & couvert 1\,350 & deuxième devis (2\,400~€) non comparé ; devis divergents $\rightarrow$ revue (C-03) & contradiction manquée \\
+HO-008 & non couvert, C-01 & non couvert, C-02 & bonne décision, mauvaise clause pour un vol ; C-02 réservée aux pannes mécaniques & citation \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Aucun faux positif de fraude} n'a été observé (aucun dossier sain envoyé en revue fraude). Une différence
+d'interprétation subsiste : pour HO-003, le système paie $\min(1\,500,\ 1\,850) - 300 = 1\,200$~€ alors que le label
+retient $1\,850 - 300 = 1\,550$~€. La lecture de C-05 est documentée et laissée telle quelle.
+
+% ================================================================== 10
+\section{Performance de la détection de fraude}
+
+\subsection{Sur les dossiers VeriClaim \mes}
+
+Positif = dossier envoyé en revue fraude ; seuils figés à 0,3 (moyen) et 0,6 (élevé).
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+\textbf{Jeu} & \textbf{VP} & \textbf{FP} & \textbf{FN} & \textbf{VN} & \textbf{Précision} & \textbf{Rappel} & \textbf{F1} \\
+\midrule
+Fourni & 1 & 0 & 0 & 3 & 1,00 & 1,00 & 1,00 \\
+Perturbé (avant révision d'un label) & 9 & 0 & 1 & 39 & 1,00 & 0,90 & 0,947 \\
+Perturbé (final) & 10 & 0 & 0 & 39 & 1,00 & 1,00 & 1,00 \\
+\textbf{Held-out officiel} & 2 & 0 & 2 & 14 & 1,00 & \textbf{0,50} & \textbf{0,667} \\
+Held-out corrigé & 4 & 0 & 0 & 14 & 1,00 & 1,00 & 1,00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Choix du seuil} (jeu perturbé) : à 0,1 la précision tombe à 0,71 ; à 0,3 précision et rappel valent 1,00 ;
+au-delà de 0,5 le rappel chute à 0,30. Score moyen : 0,56 pour les dossiers suspects contre 0,02 pour les dossiers sains.
+
+\subsection{Sur 15\,420 vrais sinistres (Kaggle) \mes}
+
+Découpage temporel : entraînement 1994–1995, test 1996 ; seuil choisi sur une validation des années d'entraînement.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Modèle} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{Préc.} & \textbf{Rappel} & \textbf{F1} & \textbf{VP/FP/FN/VN} & \textbf{AUC 5 plis} \\
+\midrule
+Régr. logistique & 0,739 & 0,096 & 0,083 & 0,239 & 0,124 & 51/561/162/3\,309 & 0,805 \\
+Gradient boosting & \textbf{0,763} & \textbf{0,142} & 0,104 & \textbf{0,582} & \textbf{0,177} & 124/1\,063/89/2\,807 & 0,819 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Référence (tout signaler) : précision 0,052. Variables les plus utiles : responsabilité de l'assuré, changement
+d'adresse récent, type de police. Les sinistres survenus moins de 15 jours après la souscription présentent 1,2 à 2,7
+fois le taux de fraude moyen, ce qui \textbf{confirme empiriquement} nos signaux « sinistre précoce ».
+
+\keybox{Conclusion}{Même le meilleur modèle n'atteint que 10\,\% de précision : la fraude ne peut pas être décidée
+automatiquement. Le score déclenche une revue humaine, jamais un refus. Le modèle n'est pas branché sur l'arbitre :
+les dossiers VeriClaim ne contiennent pas ces variables, et chaque signal d'une décision doit citer une preuve du dossier.}
+
+% ================================================================== 11
+\section{Exactitude des décisions et taux de revue humaine}
+
+\begin{itemize}
+\item \textbf{Exactitude} : 100\,\% sur les jeux fourni et perturbé ; \textbf{77,8\,\%} sur le held-out indépendant (premier passage), 100\,\% après correction.
+\item \textbf{Taux de revue} : environ 50\,\%, par construction (la moitié des cas de test sont dégradés ou suspects). Sur les dossiers propres du jeu perturbé, 18/18 sont décidés automatiquement avec le montant exact.
+\item \textbf{Sécurité} : aucune décision automatique erronée sur les jeux fourni et perturbé. Les erreurs du held-out officiel sont surtout des faux négatifs de fraude (HO-014, HO-015), aujourd'hui corrigés et couverts par des tests.
+\item \textbf{Cas toujours envoyés à un humain} : police inconnue, pièce manquante ou illisible, image non lue par un modèle, contradiction, confiance inférieure à 0,7.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{screenshots/04-metrics.png}
+\caption{Page « Metrics » de l'interface : tableau de bord des résultats mesurés.}
+\end{figure}
+
+% ================================================================== 12
+\section{Temps de traitement, coût et limites}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}p{4.2cm}L@{}}
+\toprule
+\textbf{Mesure} & \textbf{Valeur} \\
+\midrule
+Pipeline hors ligne & 3 à 6 ms par dossier en moyenne, p95 < 10 ms \mes \\
+Vision en direct & 22–27 s par image au calme, 74 s en moyenne / 148 s p95 sous charge (file gratuite) \mes \\
+Vision rejouée (cache) & < 10 ms \mes \\
+Coût & 0 \$ hors ligne ; vision sur crédits d'essai NVIDIA \mes ; $\approx$0,008 \$ par image avec Claude Opus 5.5 \est \\
+Indisponibilité du modèle & 3 nouvelles tentatives (5 / 15 / 30 s), puis repli \code{fallback-no-model} $\rightarrow$ revue humaine, jamais d'approbation automatique \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Limites connues}
+\begin{itemize}
+\item Les images du kit contiennent des légendes textuelles que le modèle lit : le 3/3 sur le kit surestime la perception réelle, d'où la mesure sur VehiDE.
+\item VehiDE ne contient que des véhicules endommagés : le taux de fausses alertes de la vision n'est pas mesuré.
+\item Le held-out est petit (18 cas) et n'est plus indépendant après correction ; il faudrait un nouveau jeu inédit.
+\item Le jeu perturbé est partiellement circulaire (mêmes auteurs pour les règles et les labels).
+\item Poids de fraude fixés à la main ; le modèle Kaggle sert de validation, pas de calibration.
+\item Contrat de 5 clauses : BM25 classe les clauses, mais le choix de la clause reste une règle.
+\item Pas de PDF scannés (OCR), pas d'audio, pas de projet de lettre (optionnel dans le sujet).
+\end{itemize}
+
+% ================================================================== 13
+\section{Difficultés rencontrées et améliorations futures}
+
+\textbf{Difficultés}
+\begin{itemize}
+\item Conventions contradictoires du kit (format des citations, deux formats de dossier, police manquante), résolues par des choix documentés.
+\item Images SVG refusées par les API de vision : conversion PNG et lecteur d'annotations.
+\item File gratuite du modèle saturée : 95 appels sur 100 coupés lors d'un premier passage VehiDE ; corrigé par des tentatives avec attente, puis 100/100.
+\item Garder les 4 cas obligatoires réussis sans clé API : pipeline déterministe et rejeu des réponses du modèle.
+\end{itemize}
+
+\textbf{Améliorations futures}
+\begin{itemize}
+\item Mesurer les fausses alertes de la vision avec des photos de véhicules intacts, et ajouter un second avis (détecteur YOLO entraîné sur VehiDE).
+\item OCR pour les devis scannés, déclarations audio, et génération d'un projet de lettre au client.
+\item Nouveau jeu held-out plus large, étiqueté par un expert sinistres.
+\item Calibrer les poids de fraude sur des labels réels portant sur les mêmes signaux.
+\item Brancher le portail de revue sur une base de données et réutiliser les corrections humaines pour améliorer les règles.
+\end{itemize}
+
+% ================================================================== annexes
+\appendix
+\section{Reproduire les résultats}
+
+\begin{lstlisting}
+git clone -b BRANCH_elevate https://github.com/zouhairi1/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge.git
+cd HackShield-Graduate-Hackathon-2026-Data-AI-Challenge
+python -m venv .venv ; .\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt -r requirements-optional.txt
+python -m pytest -q                                          # 29 tests
+python -m vericlaim run data/synthetic-dataset/claims.json   # 4 cas obligatoires
+python scripts/evaluate.py                                   # fourni + perturbé + held-out
+streamlit run app.py                                         # interface
+\end{lstlisting}
+
+Études optionnelles : \code{scripts/train\_fraud\_model.py} (CSV Kaggle dans \code{data/kaggle-fraud/}) et
+\code{scripts/eval\_vehide.py} (VehiDE dans \code{data/vehide/}, réponses déjà enregistrées dans le dépôt).
+
+\section{Conformité à la checklist de rendu}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}Lp{6.4cm}@{}}
+\toprule
+\textbf{Exigence (\code{SUBMISSION.md})} & \textbf{Où la vérifier} \\
+\midrule
+Dépôt lisible avec instructions d'installation & \code{README.md}, annexe A \\
+Prototype exécutable sur un dossier complet & \code{python -m vericlaim run …}, interface \\
+Schéma de l'EvidenceStore & \code{contracts/}, \code{vericlaim/models.py} \\
+Décision avec citations vérifiables & \code{results/example-decision.json}, \code{citations.py} \\
+Score de fraude et explication des signaux & section 10, interface \\
+Cas d'erreur ou de revue humaine & CLM-SYN-002, page « Review queue » \\
+Évaluation avec protocole et chiffres & sections 7 à 11, \code{results/} \\
+Limites, coût, latence et risques & section 12 \\
+Aucune donnée personnelle ni secret dans le dépôt & \code{.gitignore} (\code{.env}, jeux Kaggle/VehiDE exclus) ; seuls les e-mails de l'équipe exigés dans ce rapport \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}

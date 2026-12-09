@@ -8,6 +8,8 @@ score and verified citations of evidence and contract clauses.
 - Runs **without GPU and without API key** (all required cases pass offline). An optional vision model
   (Kimi K3.1 Pro via NVIDIA, or Claude) analyses real photos.
 - The organisers' original README is kept in [docs/README-starter-kit.md](docs/README-starter-kit.md).
+- **PDF report (French):** [report/VeriClaim-Rapport-Elevate.pdf](report/VeriClaim-Rapport-Elevate.pdf) — LaTeX source
+  `report/rapport.tex`, build with `report/build.ps1`. It contains the team e-mails, as required by the organisers.
 
 ---
 
@@ -249,6 +251,7 @@ scripts/              perturb.py, evaluate.py, smoke_vision.py, train_fraud_mode
 data/perturbed/       generated test split          data/vision-cache/   recorded model outputs (replay)
 data/team-cases/      held-out split (independent labels)
 data/sample-claim-png/ PNG kit images               data/synthetic-dataset-png/ required cases with PNG photos
+report/               technical report (PDF + LaTeX source + build script), screenshots/
 results/              metrics.md/json, metrics-before-fixes.md/json, fraud_model_metrics.md/json, example-decision.json
 contracts/            EvidenceStore JSON schema (starter kit)
 ```
