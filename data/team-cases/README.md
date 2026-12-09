@@ -20,4 +20,5 @@ Independent test set, used to measure VeriClaim on cases **not used to build or 
                "family": "A1"}
 ```
 `eligible_amount_eur` is a number only for covered claims (otherwise `null`).
-Start from `expected.TEMPLATE.json`, replace every `TODO`, delete the `_scenario` lines if you want, save as `expected.json`.
+`expected.json` holds the 18 labels written by Lina (field `_scenario` = the situation tested). The first evaluation run
+is frozen in `../../results/metrics-before-fixes.md` (official held-out result).
