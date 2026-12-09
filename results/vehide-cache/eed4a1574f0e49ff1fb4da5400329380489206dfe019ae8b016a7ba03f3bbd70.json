@@ -1,0 +1,8 @@
+{
+  "damage_present": true,
+  "zone": "front, including hood, front bumper, headlights area, and front-left fender",
+  "severity": "severe",
+  "image_quality": "good",
+  "confidence": 0.99,
+  "description": "Severe front-end damage is visible: the hood is heavily crumpled and raised, the front bumper is detached and displaced, and the headlight areas and internal front components are exposed. The front-left fender is also damaged. The photo is clear and usable."
+}

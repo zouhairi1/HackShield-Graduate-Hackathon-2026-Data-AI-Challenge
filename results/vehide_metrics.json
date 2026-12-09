@@ -1,0 +1,82 @@
+{
+  "dataset": "VehiDE validation (Kaggle hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection, Apache 2.0)",
+  "model": "nvidia:moonshotai/kimi-k3.1-pro",
+  "sample": {
+    "n": 100,
+    "seed": 0,
+    "population": 2324
+  },
+  "answered_by_model": 100,
+  "failed_or_no_model": 0,
+  "damage_detection": {
+    "recall_damage_present_true": 0.92,
+    "inconclusive_null": 0.02,
+    "said_no_damage": 0.06
+  },
+  "damage_type_named_rate": 0.87,
+  "per_class": {
+    "tray_son": {
+      "name": "scratch / paint damage",
+      "images": 45,
+      "named_rate": 0.822
+    },
+    "mop_lom": {
+      "name": "dent",
+      "images": 36,
+      "named_rate": 0.778
+    },
+    "rach": {
+      "name": "tear / crack",
+      "images": 29,
+      "named_rate": 0.586
+    },
+    "be_den": {
+      "name": "broken lamp",
+      "images": 20,
+      "named_rate": 0.7
+    },
+    "mat_bo_phan": {
+      "name": "missing part",
+      "images": 21,
+      "named_rate": 0.714
+    },
+    "thung": {
+      "name": "hole / puncture",
+      "images": 12,
+      "named_rate": 0.417
+    },
+    "vo_kinh": {
+      "name": "broken glass",
+      "images": 15,
+      "named_rate": 0.933
+    }
+  },
+  "severity_distribution": {
+    "none": 6,
+    "minor": 27,
+    "moderate": 49,
+    "severe": 16,
+    "unknown": 2
+  },
+  "severe_classes_not_minor_rate": 0.826,
+  "severe_class_images": 46,
+  "latency_s": {
+    "mean": 74.0,
+    "p95": 147.6,
+    "wall_clock_total": 2293.7,
+    "workers": 1
+  },
+  "tokens": {
+    "input_total": 61867,
+    "output_total": 6052,
+    "input_per_image": 1996,
+    "output_per_image": 195,
+    "live_calls": 31,
+    "cached": 69
+  },
+  "cost_usd": 0.0,
+  "limitations": [
+    "VehiDE contains only damaged cars: no negatives, so precision / false-positive rate cannot be measured here",
+    "damage type agreement is a keyword match on free text"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "damage_present": true,
+  "zone": "front bumper and grille area",
+  "severity": "moderate",
+  "image_quality": "good",
+  "confidence": 0.96,
+  "description": "The front bumper cover and grille are missing, exposing the condenser, front reinforcement bar, and internal mounting components. No clear deformation of the hood is visible."
+}

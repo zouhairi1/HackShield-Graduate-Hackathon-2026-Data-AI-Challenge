@@ -1,0 +1,8 @@
+{
+  "damage_present": true,
+  "zone": "rear windshield",
+  "severity": "moderate",
+  "image_quality": "good",
+  "confidence": 0.96,
+  "description": "The rear windshield has a visible network of cracks concentrated in the lower-left area, with additional crack lines extending across the glass. The white body panels visible around it show no clear damage."
+}

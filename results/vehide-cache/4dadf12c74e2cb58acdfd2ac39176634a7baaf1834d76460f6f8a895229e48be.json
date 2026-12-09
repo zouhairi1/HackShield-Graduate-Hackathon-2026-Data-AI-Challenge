@@ -1,0 +1,8 @@
+{
+  "damage_present": true,
+  "zone": "front windshield",
+  "severity": "severe",
+  "image_quality": "good",
+  "confidence": 0.96,
+  "description": "The windshield has a central impact point with extensive radiating and branching cracks across much of the visible glass. The photo is clear enough to assess the damage despite some glare and reflections."
+}

@@ -1,0 +1,8 @@
+{
+  "damage_present": true,
+  "zone": "side mirror",
+  "severity": "moderate",
+  "image_quality": "good",
+  "confidence": 0.99,
+  "description": "The side mirror is badly damaged: the mirror glass is missing, internal components are exposed and broken, and the housing is cracked. The photo is clear and usable."
+}
