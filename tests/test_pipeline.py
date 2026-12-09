@@ -1,0 +1,197 @@
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+
+from vericlaim import arbiter
+from vericlaim.agents import image_agent
+from vericlaim.citations import enforce, validate
+from vericlaim.ingest import load_claims
+from vericlaim.models import Evidence, EvidenceStore
+from vericlaim.pipeline import process
+
+ROOT = Path(__file__).resolve().parents[1]
+SYN = ROOT / "data" / "synthetic-dataset"
+EXPECTED = {x["claim_id"]: x for x in json.loads((SYN / "expected-results.json").read_text(encoding="utf-8"))}
+
+
+@pytest.fixture(autouse=True)
+def no_llm(monkeypatch):
+    """Tests must pass without an API key (judges' machines)."""
+    for k in ["LLM_API_KEY", "ANTHROPIC_API_KEY", "VERICLAIM_USE_CLAUDE"]:
+        monkeypatch.delenv(k, raising=False)
+
+
+def run(claim_id=None, raw=None, base=SYN):
+    if raw is None:
+        raw = next(c for c in load_claims(SYN / "claims.json") if c["claim_id"] == claim_id)
+    return process(raw, base)
+
+
+# ---------- the 4 required cases ----------
+@pytest.mark.parametrize("cid", sorted(EXPECTED))
+def test_required_case(cid):
+    store, dec, _ = run(cid)
+    exp = EXPECTED[cid]
+    assert dec.decision == exp["coverage_decision"]
+    assert dec.route == exp["route"]
+    assert dec.fraud_risk == exp["fraud_risk"]
+    assert set(exp["required_citations"]) <= set(dec.citations.clause_ids)
+    assert dec.status == "accepted"
+    assert validate(dec, store) == []
+
+
+def test_case_001_deductible_applied():
+    _, dec, _ = run("CLM-SYN-001")
+    assert dec.eligible_amount_eur == 1550
+    assert not dec.needs_human_review
+
+
+def test_case_003_no_accusation():
+    _, dec, _ = run("CLM-SYN-003")
+    assert "not proof" in dec.explanation
+    assert "fraud detected" not in dec.explanation.lower()
+    assert {s.code for s in dec.fraud_signals} >= {"estimate_predates_incident", "amount_mismatch"}
+
+
+def test_case_004_mismatch_recorded_but_informational():
+    _, dec, _ = run("CLM-SYN-004")
+    assert dec.fraud_signals and all(s.informational for s in dec.fraud_signals)
+
+
+# ---------- perturbations ----------
+def base_claim():
+    return json.loads(json.dumps(next(c for c in load_claims(SYN / "claims.json") if c["claim_id"] == "CLM-SYN-001")))
+
+
+def test_missing_attachment_file():
+    raw = base_claim()
+    raw["attachments"][1] = "../sample-claim/missing-estimate.txt"
+    store, dec, _ = run(raw=raw)
+    assert dec.route == "human_review" and "C-03" in dec.citations.clause_ids
+    assert any(e.code == "invalid_input" for e in store.errors)
+
+
+def test_date_outside_policy_period():
+    raw = base_claim()
+    raw["incident"]["date"] = "2027-02-01"
+    _, dec, _ = run(raw=raw)
+    assert (dec.decision, dec.route, dec.rule) == ("not_covered", "automatic", "D2")
+
+
+def test_unreadable_document(tmp_path):
+    shutil.copy(ROOT / "data/sample-claim/damage-left-side.svg", tmp_path / "img.svg")
+    (tmp_path / "estimate.txt").write_bytes(bytes(range(256)) * 3)
+    raw = base_claim()
+    raw["attachments"] = ["img.svg", "estimate.txt"]
+    store, dec, _ = run(raw=raw, base=tmp_path)
+    assert dec.route == "human_review"
+    assert any(e.code == "low_quality" for e in store.errors)
+
+
+def test_corrupted_image(tmp_path):
+    (tmp_path / "photo.png").write_bytes(b"not a png at all")
+    shutil.copy(ROOT / "data/sample-claim/repair-estimate.txt", tmp_path / "estimate.txt")
+    raw = base_claim()
+    raw["attachments"] = ["photo.png", "estimate.txt"]
+    store, dec, _ = run(raw=raw, base=tmp_path)
+    assert dec.route == "human_review"
+    assert any(e.code == "low_quality" and e.step == "image_agent" for e in store.errors)
+
+
+def test_raster_without_model_never_auto_approved(tmp_path):
+    (tmp_path / "photo.png").write_bytes(b"\x89PNG\r\n\x1a\n" + b"\x00" * 64)
+    shutil.copy(ROOT / "data/sample-claim/repair-estimate.txt", tmp_path / "estimate.txt")
+    raw = base_claim()
+    raw["attachments"] = ["photo.png", "estimate.txt"]
+    _, dec, meta = run(raw=raw, base=tmp_path)
+    assert dec.route == "human_review"
+    assert list(meta["image_provenance"].values()) == ["fallback-no-model"]
+
+
+def test_invalid_model_output_rejected(tmp_path, monkeypatch):
+    """A cached/model output that does not match the schema is rejected and logged, never used."""
+    (tmp_path / "photo.png").write_bytes(b"\x89PNG\r\n\x1a\n" + b"\x01" * 64)
+    monkeypatch.setattr(image_agent, "CACHE_DIR", tmp_path / "cache")
+    (tmp_path / "cache").mkdir()
+    digest = image_agent.sha256(tmp_path / "photo.png")
+    (tmp_path / "cache" / f"{digest}.json").write_text('{"damage_present": "maybe", "confidence": 7}')
+    shutil.copy(ROOT / "data/sample-claim/repair-estimate.txt", tmp_path / "estimate.txt")
+    raw = base_claim()
+    raw["attachments"] = ["photo.png", "estimate.txt"]
+    store, dec, _ = run(raw=raw, base=tmp_path)
+    assert any(e.code == "extraction_failed" and "rejected" in e.message for e in store.errors)
+    assert dec.route == "human_review"
+
+
+def test_cached_vision_is_replayed(tmp_path, monkeypatch):
+    (tmp_path / "photo.png").write_bytes(b"\x89PNG\r\n\x1a\n" + b"\x02" * 64)
+    monkeypatch.setattr(image_agent, "CACHE_DIR", tmp_path / "cache")
+    (tmp_path / "cache").mkdir()
+    digest = image_agent.sha256(tmp_path / "photo.png")
+    (tmp_path / "cache" / f"{digest}.json").write_text(json.dumps({
+        "damage_present": True, "zone": "front left door", "severity": "moderate", "image_quality": "good",
+        "confidence": 0.9, "description": "dent on the front left door"}))
+    shutil.copy(ROOT / "data/sample-claim/repair-estimate.txt", tmp_path / "estimate.txt")
+    raw = base_claim()
+    raw["attachments"] = ["photo.png", "estimate.txt"]
+    _, dec, meta = run(raw=raw, base=tmp_path)
+    assert list(meta["image_provenance"].values()) == ["cached-claude-vision"]
+    assert dec.decision == "covered" and dec.eligible_amount_eur == 1550
+
+
+# ---------- traceability ----------
+def test_invented_citation_rejected():
+    store, dec, _ = run("CLM-SYN-001")
+    bad = dec.model_copy(deep=True)
+    bad.citations.evidence_ids.append("ev-pdf-invented-proof")
+    out, problems = enforce(bad, store)
+    assert problems and out.status == "rejected" and out.route == "human_review"
+    assert any(e.code == "citation_invalid" for e in out.errors)
+
+
+def test_invented_clause_rejected():
+    store, dec, _ = run("CLM-SYN-001")
+    bad = dec.model_copy(deep=True)
+    bad.citations.clause_ids.append("C-99")
+    assert any("C-99" in p for p in validate(bad, store))
+
+
+def test_unsupported_amount_rejected():
+    store, dec, _ = run("CLM-SYN-001")
+    bad = dec.model_copy(deep=True)
+    bad.eligible_amount_eur = 1850
+    assert any("not supported" in p for p in validate(bad, store))
+
+
+def test_blind_arbiter_same_decision_without_raw_files(tmp_path):
+    """Run the arbiter on a serialized EvidenceStore after the raw files are gone."""
+    sample = ROOT / "data" / "sample-claim"
+    copy = tmp_path / "sample-claim"
+    shutil.copytree(sample, copy)
+    (tmp_path / "ds").mkdir()
+    raw = base_claim()
+    store, dec, _ = run(raw=raw, base=tmp_path / "ds")
+    serialized = store.model_dump_json()
+    shutil.rmtree(copy)  # raw evidence no longer exists
+    dec2 = arbiter.decide(EvidenceStore.model_validate_json(serialized))
+    assert (dec2.decision, dec2.route, dec2.eligible_amount_eur) == (dec.decision, dec.route, dec.eligible_amount_eur)
+
+
+def test_arbiter_signature_is_blind():
+    import inspect
+    assert list(inspect.signature(arbiter.decide).parameters) == ["store"]
+
+
+def test_evidence_store_matches_starter_schema():
+    jsonschema = pytest.importorskip("jsonschema")
+    schema = json.loads((ROOT / "contracts/evidence-store.schema.json").read_text(encoding="utf-8"))
+    for cid in EXPECTED:
+        store, _, _ = run(cid)
+        jsonschema.validate(json.loads(store.model_dump_json()), schema)
+
+
+def test_bad_evidence_id_rejected_by_contract():
+    with pytest.raises(Exception):
+        Evidence(evidence_id="Bad Id", source_type="form", claim="x", confidence=1)

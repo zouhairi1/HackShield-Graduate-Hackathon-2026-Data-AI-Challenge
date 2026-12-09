@@ -1,0 +1,734 @@
+[
+  {
+    "claim_id": "CLM-PRT-001",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-07-10",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-002",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-07-10",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1900,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-003",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-09-02",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-004",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-09-02",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1900,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-005",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-006",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1900,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-007",
+    "policy_id": "POL-SYN-AUTO-002",
+    "incident": {
+      "date": "2026-07-10",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-008",
+    "policy_id": "POL-SYN-AUTO-002",
+    "incident": {
+      "date": "2026-07-10",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1900,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-009",
+    "policy_id": "POL-SYN-AUTO-002",
+    "incident": {
+      "date": "2026-09-02",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-010",
+    "policy_id": "POL-SYN-AUTO-002",
+    "incident": {
+      "date": "2026-09-02",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1900,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-011",
+    "policy_id": "POL-SYN-AUTO-002",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-012",
+    "policy_id": "POL-SYN-AUTO-002",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1900,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-013",
+    "policy_id": "POL-SYN-AUTO-003",
+    "incident": {
+      "date": "2026-07-10",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-014",
+    "policy_id": "POL-SYN-AUTO-003",
+    "incident": {
+      "date": "2026-07-10",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1900,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-015",
+    "policy_id": "POL-SYN-AUTO-003",
+    "incident": {
+      "date": "2026-09-02",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-016",
+    "policy_id": "POL-SYN-AUTO-003",
+    "incident": {
+      "date": "2026-09-02",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1900,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-017",
+    "policy_id": "POL-SYN-AUTO-003",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-018",
+    "policy_id": "POL-SYN-AUTO-003",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1900,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-019",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2025-12-20",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-020",
+    "policy_id": "POL-SYN-AUTO-003",
+    "incident": {
+      "date": "2026-05-15",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-021",
+    "policy_id": "POL-SYN-AUTO-002",
+    "incident": {
+      "date": "2027-01-05",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-022",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "mechanical_failure",
+      "description": "Engine failure without a collision."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-023",
+    "policy_id": "POL-SYN-AUTO-003",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "mechanical_failure",
+      "description": "Engine failure without a collision."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-024",
+    "policy_id": "POL-SYN-AUTO-004",
+    "incident": {
+      "date": "2026-08-01",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-025",
+    "policy_id": "POL-SYN-AUTO-004",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-026",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-027",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-028",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "files/../does-not-exist.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-029",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../perturbed/files/empty-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-030",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../perturbed/files/binary-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-031",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../perturbed/files/corrupted.png",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-032",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../perturbed/files/broken.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-033",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../perturbed/files/claim-form.docx"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-034",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../perturbed/files/invoice.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-035",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-front-bumper.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-036",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-rear-view.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-037",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-front-bumper.svg",
+      "../sample-claim/damage-rear-view.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-038",
+    "policy_id": "POL-DOES-NOT-EXIST",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-039",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 7400,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-040",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-24",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-041",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-26",
+      "type": "collision",
+      "description": "Major damage reported after an alleged overnight incident."
+    },
+    "estimated_amount_eur": 6100,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-042",
+    "policy_id": "POL-SYN-AUTO-002",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 7400,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-043",
+    "policy_id": "POL-SYN-AUTO-002",
+    "incident": {
+      "date": "2026-11-24",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-044",
+    "policy_id": "POL-SYN-AUTO-002",
+    "incident": {
+      "date": "2026-11-26",
+      "type": "collision",
+      "description": "Major damage reported after an alleged overnight incident."
+    },
+    "estimated_amount_eur": 6100,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-045",
+    "policy_id": "POL-SYN-AUTO-003",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 7400,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-046",
+    "policy_id": "POL-SYN-AUTO-003",
+    "incident": {
+      "date": "2026-11-24",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-047",
+    "policy_id": "POL-SYN-AUTO-003",
+    "incident": {
+      "date": "2026-11-26",
+      "type": "collision",
+      "description": "Major damage reported after an alleged overnight incident."
+    },
+    "estimated_amount_eur": 6100,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-048",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Rear impact while parked."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-PRT-049",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact on the left front door while parking."
+    },
+    "estimated_amount_eur": 2200,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  }
+]
