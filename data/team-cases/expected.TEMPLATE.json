@@ -1,0 +1,200 @@
+{
+  "CLM-HO-001": {
+    "_scenario": "A1 normal collision, POL-002",
+    "coverage_decision": "TODO covered|not_covered|undetermined",
+    "route": "TODO automatic|human_review|fraud_review",
+    "required_citations": [
+      "TODO C-0x"
+    ],
+    "fraud_suspicious": "TODO true|false",
+    "eligible_amount_eur": "TODO number or null",
+    "family": "A1"
+  },
+  "CLM-HO-002": {
+    "_scenario": "A2 normal collision, POL-003 (other deductible)",
+    "coverage_decision": "TODO covered|not_covered|undetermined",
+    "route": "TODO automatic|human_review|fraud_review",
+    "required_citations": [
+      "TODO C-0x"
+    ],
+    "fraud_suspicious": "TODO true|false",
+    "eligible_amount_eur": "TODO number or null",
+    "family": "A2"
+  },
+  "CLM-HO-003": {
+    "_scenario": "A3 declared amount lower than the estimate",
+    "coverage_decision": "TODO covered|not_covered|undetermined",
+    "route": "TODO automatic|human_review|fraud_review",
+    "required_citations": [
+      "TODO C-0x"
+    ],
+    "fraud_suspicious": "TODO true|false",
+    "eligible_amount_eur": "TODO number or null",
+    "family": "A3"
+  },
+  "CLM-HO-004": {
+    "_scenario": "A4 incident on the last day of the policy",
+    "coverage_decision": "TODO covered|not_covered|undetermined",
+    "route": "TODO automatic|human_review|fraud_review",
+    "required_citations": [
+      "TODO C-0x"
+    ],
+    "fraud_suspicious": "TODO true|false",
+    "eligible_amount_eur": "TODO number or null",
+    "family": "A4"
+  },
+  "CLM-HO-005": {
+    "_scenario": "B5 incident one day after the policy ends",
+    "coverage_decision": "TODO covered|not_covered|undetermined",
+    "route": "TODO automatic|human_review|fraud_review",
+    "required_citations": [
+      "TODO C-0x"
+    ],
+    "fraud_suspicious": "TODO true|false",
+    "eligible_amount_eur": "TODO number or null",
+    "family": "B5"
+  },
+  "CLM-HO-006": {
+    "_scenario": "B6 incident one day before the policy starts",
+    "coverage_decision": "TODO covered|not_covered|undetermined",
+    "route": "TODO automatic|human_review|fraud_review",
+    "required_citations": [
+      "TODO C-0x"
+    ],
+    "fraud_suspicious": "TODO true|false",
+    "eligible_amount_eur": "TODO number or null",
+    "family": "B6"
+  },
+  "CLM-HO-007": {
+    "_scenario": "B7 glass claim on a policy covering glass (no windshield photo available)",
+    "coverage_decision": "TODO covered|not_covered|undetermined",
+    "route": "TODO automatic|human_review|fraud_review",
+    "required_citations": [
+      "TODO C-0x"
+    ],
+    "fraud_suspicious": "TODO true|false",
+    "eligible_amount_eur": "TODO number or null",
+    "family": "B7"
+  },
+  "CLM-HO-008": {
+    "_scenario": "B8 theft on a collision-only policy, no attachments",
+    "coverage_decision": "TODO covered|not_covered|undetermined",
+    "route": "TODO automatic|human_review|fraud_review",
+    "required_citations": [
+      "TODO C-0x"
+    ],
+    "fraud_suspicious": "TODO true|false",
+    "eligible_amount_eur": "TODO number or null",
+    "family": "B8"
+  },
+  "CLM-HO-009": {
+    "_scenario": "C9 estimate only, no photo",
+    "coverage_decision": "TODO covered|not_covered|undetermined",
+    "route": "TODO automatic|human_review|fraud_review",
+    "required_citations": [
+      "TODO C-0x"
+    ],
+    "fraud_suspicious": "TODO true|false",
+    "eligible_amount_eur": "TODO number or null",
+    "family": "C9"
+  },
+  "CLM-HO-010": {
+    "_scenario": "C10 empty estimate file",
+    "coverage_decision": "TODO covered|not_covered|undetermined",
+    "route": "TODO automatic|human_review|fraud_review",
+    "required_citations": [
+      "TODO C-0x"
+    ],
+    "fraud_suspicious": "TODO true|false",
+    "eligible_amount_eur": "TODO number or null",
+    "family": "C10"
+  },
+  "CLM-HO-011": {
+    "_scenario": "C11 policy id that does not exist",
+    "coverage_decision": "TODO covered|not_covered|undetermined",
+    "route": "TODO automatic|human_review|fraud_review",
+    "required_citations": [
+      "TODO C-0x"
+    ],
+    "fraud_suspicious": "TODO true|false",
+    "eligible_amount_eur": "TODO number or null",
+    "family": "C11"
+  },
+  "CLM-HO-012": {
+    "_scenario": "D12 estimate dated before the incident",
+    "coverage_decision": "TODO covered|not_covered|undetermined",
+    "route": "TODO automatic|human_review|fraud_review",
+    "required_citations": [
+      "TODO C-0x"
+    ],
+    "fraud_suspicious": "TODO true|false",
+    "eligible_amount_eur": "TODO number or null",
+    "family": "D12"
+  },
+  "CLM-HO-013": {
+    "_scenario": "D13 declared amount 3x the estimate",
+    "coverage_decision": "TODO covered|not_covered|undetermined",
+    "route": "TODO automatic|human_review|fraud_review",
+    "required_citations": [
+      "TODO C-0x"
+    ],
+    "fraud_suspicious": "TODO true|false",
+    "eligible_amount_eur": "TODO number or null",
+    "family": "D13"
+  },
+  "CLM-HO-014": {
+    "_scenario": "D14 declared front impact, photo shows left side",
+    "coverage_decision": "TODO covered|not_covered|undetermined",
+    "route": "TODO automatic|human_review|fraud_review",
+    "required_citations": [
+      "TODO C-0x"
+    ],
+    "fraud_suspicious": "TODO true|false",
+    "eligible_amount_eur": "TODO number or null",
+    "family": "D14"
+  },
+  "CLM-HO-015": {
+    "_scenario": "D15 incident a few days after policy start",
+    "coverage_decision": "TODO covered|not_covered|undetermined",
+    "route": "TODO automatic|human_review|fraud_review",
+    "required_citations": [
+      "TODO C-0x"
+    ],
+    "fraud_suspicious": "TODO true|false",
+    "eligible_amount_eur": "TODO number or null",
+    "family": "D15"
+  },
+  "CLM-HO-016": {
+    "_scenario": "E16 description in French",
+    "coverage_decision": "TODO covered|not_covered|undetermined",
+    "route": "TODO automatic|human_review|fraud_review",
+    "required_citations": [
+      "TODO C-0x"
+    ],
+    "fraud_suspicious": "TODO true|false",
+    "eligible_amount_eur": "TODO number or null",
+    "family": "E16"
+  },
+  "CLM-HO-017": {
+    "_scenario": "E17 two different estimates in one claim",
+    "coverage_decision": "TODO covered|not_covered|undetermined",
+    "route": "TODO automatic|human_review|fraud_review",
+    "required_citations": [
+      "TODO C-0x"
+    ],
+    "fraud_suspicious": "TODO true|false",
+    "eligible_amount_eur": "TODO number or null",
+    "family": "E17"
+  },
+  "CLM-HO-018": {
+    "_scenario": "E18 image extension in capitals (.PNG)",
+    "coverage_decision": "TODO covered|not_covered|undetermined",
+    "route": "TODO automatic|human_review|fraud_review",
+    "required_citations": [
+      "TODO C-0x"
+    ],
+    "fraud_suspicious": "TODO true|false",
+    "eligible_amount_eur": "TODO number or null",
+    "family": "E18"
+  }
+}

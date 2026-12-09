@@ -1,0 +1,286 @@
+[
+  {
+    "claim_id": "CLM-HO-001",
+    "policy_id": "POL-SYN-AUTO-002",
+    "incident": {
+      "date": "2026-10-12",
+      "type": "collision",
+      "description": "Side impact on the left front door in a supermarket car park."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim-png/damage-left-side.png",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder",
+    "_scenario": "A1 normal collision, POL-002"
+  },
+  {
+    "claim_id": "CLM-HO-002",
+    "policy_id": "POL-SYN-AUTO-003",
+    "incident": {
+      "date": "2026-09-20",
+      "type": "collision",
+      "description": "Scraped the left front door against a pillar while parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim-png/damage-left-side.png",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder",
+    "_scenario": "A2 normal collision, POL-003 (other deductible)"
+  },
+  {
+    "claim_id": "CLM-HO-003",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-10",
+      "type": "collision",
+      "description": "Left front door dented by a reversing van."
+    },
+    "estimated_amount_eur": 1500,
+    "attachments": [
+      "../sample-claim-png/damage-left-side.png",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder",
+    "_scenario": "A3 declared amount lower than the estimate"
+  },
+  {
+    "claim_id": "CLM-HO-004",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-12-31",
+      "type": "collision",
+      "description": "Left side impact at a roundabout."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim-png/damage-left-side.png",
+      "files/estimate-2027-01-02.txt"
+    ],
+    "reported_by": "policyholder",
+    "_scenario": "A4 incident on the last day of the policy"
+  },
+  {
+    "claim_id": "CLM-HO-005",
+    "policy_id": "POL-SYN-AUTO-002",
+    "incident": {
+      "date": "2027-01-01",
+      "type": "collision",
+      "description": "Left side impact at a roundabout."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim-png/damage-left-side.png",
+      "files/estimate-2027-01-02.txt"
+    ],
+    "reported_by": "policyholder",
+    "_scenario": "B5 incident one day after the policy ends"
+  },
+  {
+    "claim_id": "CLM-HO-006",
+    "policy_id": "POL-SYN-AUTO-003",
+    "incident": {
+      "date": "2026-05-31",
+      "type": "collision",
+      "description": "Left front door hit by a bicycle."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim-png/damage-left-side.png",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder",
+    "_scenario": "B6 incident one day before the policy starts"
+  },
+  {
+    "claim_id": "CLM-HO-007",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-10-15",
+      "type": "glass",
+      "description": "Windshield cracked by a stone on the motorway."
+    },
+    "estimated_amount_eur": 650,
+    "attachments": [
+      "files/estimate-glass.txt"
+    ],
+    "reported_by": "policyholder",
+    "_scenario": "B7 glass claim on a policy covering glass (no windshield photo available)"
+  },
+  {
+    "claim_id": "CLM-HO-008",
+    "policy_id": "POL-SYN-AUTO-003",
+    "incident": {
+      "date": "2026-10-20",
+      "type": "theft",
+      "description": "Vehicle stolen from the street overnight."
+    },
+    "estimated_amount_eur": 12000,
+    "attachments": [],
+    "reported_by": "policyholder",
+    "_scenario": "B8 theft on a collision-only policy, no attachments"
+  },
+  {
+    "claim_id": "CLM-HO-009",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-05",
+      "type": "collision",
+      "description": "Left front door hit in a car park."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder",
+    "_scenario": "C9 estimate only, no photo"
+  },
+  {
+    "claim_id": "CLM-HO-010",
+    "policy_id": "POL-SYN-AUTO-002",
+    "incident": {
+      "date": "2026-11-05",
+      "type": "collision",
+      "description": "Left front door hit in a car park."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim-png/damage-left-side.png",
+      "files/estimate-empty.txt"
+    ],
+    "reported_by": "policyholder",
+    "_scenario": "C10 empty estimate file"
+  },
+  {
+    "claim_id": "CLM-HO-011",
+    "policy_id": "POL-SYN-AUTO-999",
+    "incident": {
+      "date": "2026-11-05",
+      "type": "collision",
+      "description": "Left front door hit in a car park."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim-png/damage-left-side.png",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder",
+    "_scenario": "C11 policy id that does not exist"
+  },
+  {
+    "claim_id": "CLM-HO-012",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-10-05",
+      "type": "collision",
+      "description": "Left front door damaged in a car park."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim-png/damage-left-side.png",
+      "files/estimate-2026-10-01.txt"
+    ],
+    "reported_by": "policyholder",
+    "_scenario": "D12 estimate dated before the incident"
+  },
+  {
+    "claim_id": "CLM-HO-013",
+    "policy_id": "POL-SYN-AUTO-002",
+    "incident": {
+      "date": "2026-11-12",
+      "type": "collision",
+      "description": "Left front door damaged in a car park."
+    },
+    "estimated_amount_eur": 5550,
+    "attachments": [
+      "../sample-claim-png/damage-left-side.png",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder",
+    "_scenario": "D13 declared amount 3x the estimate"
+  },
+  {
+    "claim_id": "CLM-HO-014",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-08",
+      "type": "collision",
+      "description": "Front impact against a pole at low speed."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim-png/damage-left-side.png",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder",
+    "_scenario": "D14 declared front impact, photo shows left side"
+  },
+  {
+    "claim_id": "CLM-HO-015",
+    "policy_id": "POL-SYN-AUTO-003",
+    "incident": {
+      "date": "2026-06-05",
+      "type": "collision",
+      "description": "Left front door damaged in a car park."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim-png/damage-left-side.png",
+      "files/estimate-2026-06-07.txt"
+    ],
+    "reported_by": "policyholder",
+    "_scenario": "D15 incident a few days after policy start"
+  },
+  {
+    "claim_id": "CLM-HO-016",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-14",
+      "type": "collision",
+      "description": "Choc lateral gauche contre un poteau en sortant du parking."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim-png/damage-left-side.png",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder",
+    "_scenario": "E16 description in French"
+  },
+  {
+    "claim_id": "CLM-HO-017",
+    "policy_id": "POL-SYN-AUTO-002",
+    "incident": {
+      "date": "2026-11-14",
+      "type": "collision",
+      "description": "Left front door hit in a car park."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim-png/damage-left-side.png",
+      "../sample-claim/repair-estimate.txt",
+      "files/estimate-second.txt"
+    ],
+    "reported_by": "policyholder",
+    "_scenario": "E17 two different estimates in one claim"
+  },
+  {
+    "claim_id": "CLM-HO-018",
+    "policy_id": "POL-SYN-AUTO-001",
+    "incident": {
+      "date": "2026-11-14",
+      "type": "collision",
+      "description": "Left front door hit in a car park."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "files/DAMAGE-LEFT.PNG",
+      "../sample-claim/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder",
+    "_scenario": "E18 image extension in capitals (.PNG)"
+  }
+]

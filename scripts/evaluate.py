@@ -87,6 +87,7 @@ def metrics(rows: list[dict]) -> dict:
         c = sum(r["fraud_suspicious"] and r["fraud_score"] < t for r in rows)
         sweep[str(t)] = dict(zip(["precision", "recall", "f1"], [round(x, 3) for x in prf(a, b, c)]))
     amount_rows = [r for r in rows if r["expected_amount"] is not None]
+    same_amount = lambda r: (r["amount"] or 0) == (r["expected_amount"] or 0)  # "nothing to pay": null == 0
     extr = [r for r in rows if r["has_kit_estimate"] and r["extracted_amount"] is not None]
     err_steps = Counter(e.split("@")[1] for r in rows for e in r["errors"])
     fam = defaultdict(lambda: [0, 0])
@@ -104,7 +105,7 @@ def metrics(rows: list[dict]) -> dict:
         "review_recall": round(review_caught / len(exp_review), 3) if exp_review else None,
         "invalid_citation_rate": round(sum(bool(r["citation_problems"]) for r in rows) / n, 3),
         "rejected_decisions": sum(r["status"] == "rejected" for r in rows),
-        "eligible_amount_exact": f"{sum(r['amount'] == r['expected_amount'] for r in amount_rows)}/{len(amount_rows)}",
+        "eligible_amount_exact": f"{sum(same_amount(r) for r in amount_rows)}/{len(amount_rows)}",
         "extraction_exact_match": {
             "estimate_amount": f"{sum(r['extracted_amount'] == 1850 for r in extr)}/{len(extr)}",
             "estimate_date": f"{sum(r['extracted_date'] == '2026-11-18' for r in extr)}/{len(extr)}"},
