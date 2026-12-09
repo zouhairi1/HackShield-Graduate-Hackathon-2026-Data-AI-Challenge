@@ -251,7 +251,7 @@
     "coverage_decision": "not_covered",
     "route": "automatic",
     "required_citations": [
-      "C-02"
+      "C-01"
     ],
     "fraud_suspicious": false,
     "eligible_amount_eur": null,
@@ -261,7 +261,7 @@
     "coverage_decision": "not_covered",
     "route": "automatic",
     "required_citations": [
-      "C-02"
+      "C-01"
     ],
     "fraud_suspicious": false,
     "eligible_amount_eur": null,
@@ -498,9 +498,10 @@
   },
   "CLM-PRT-048": {
     "coverage_decision": "undetermined",
-    "route": "human_review",
+    "route": "fraud_review",
     "required_citations": [
-      "C-03"
+      "C-01",
+      "C-04"
     ],
     "fraud_suspicious": true,
     "eligible_amount_eur": null,

@@ -72,7 +72,9 @@ def build() -> tuple[list[dict], dict]:
         add(base(cid(), pol, typ="mechanical_failure", desc="Engine failure without a collision.", atts=(EST,)),
             exp("not_covered", "automatic", ["C-02"], False, family="excluded_type"))
     for date in ["2026-08-01", "2026-11-17"]:
-        add(base(cid(), "POL-SYN-AUTO-004", date), exp("not_covered", "automatic", ["C-02"], False,
+        # label revised 2026-12-09: C-02 is specific to mechanical failure; an event outside the policy's
+        # guarantees is not covered under C-01 (same reading as the independent held-out label HO-008)
+        add(base(cid(), "POL-SYN-AUTO-004", date), exp("not_covered", "automatic", ["C-01"], False,
                                                        family="no_collision_coverage"))
     # D. missing / unusable evidence -> human review
     for atts, fam in [((IMG_DMG,), "missing_estimate"), ((EST,), "missing_image"),
@@ -100,8 +102,9 @@ def build() -> tuple[list[dict], dict]:
                  desc="Major damage reported after an alleged overnight incident."),
             exp("undetermined", "fraud_review", ["C-01", "C-04"], True, family="combined_contradictions"))
     # H. hard cases (subtle signals; expected = human review, fraud-suspicious)
+    # label revised 2026-12-09: declaration contradicts both estimate and photo = material contradiction (C-04)
     add(base(cid(), desc="Rear impact while parked.", atts=(IMG_DMG, EST)),
-        exp("undetermined", "human_review", ["C-03"], True, family="zone_contradiction"))
+        exp("undetermined", "fraud_review", ["C-01", "C-04"], True, family="zone_contradiction"))
     add(base(cid(), amount=2200), exp("undetermined", "human_review", ["C-03"], False, family="amount_gap"))
     return claims, labels
 

@@ -35,9 +35,9 @@ python -m vericlaim run data/synthetic-dataset/claims.json --only CLM-SYN-003
 # the sample claim of the kit (policy POL-SYN-001 is not in policies.json -> human review)
 python -m vericlaim run data/sample-claim/claim.json
 
-# tests (24) and full evaluation (provided + 49 perturbed cases)
-python -m pytest -q
-python scripts/evaluate.py            # -> results/metrics.md, results/metrics.json, results/example-decision.json
+# tests and full evaluation (provided + 49 perturbed + 18 held-out cases)
+python -m pytest -q                   # 29 tests
+python scripts/evaluate.py            # provided + perturbed + held-out -> results/metrics.md, metrics.json, example-decision.json
 ```
 
 Each claim writes `results/runs/<claim_id>/evidence-store.json`, `decision.json`, `trace.json`.
@@ -74,14 +74,23 @@ so the with-vision results are reproducible by anyone.
 
 Same 4/4 with the vision model (Kimi K3.1 Pro on the PNG images).
 
-| Metric | Provided (4) | Perturbed (49) |
-|---|---|---|
-| Decision + routing accuracy | 100 % | 100 % |
-| Required clause recall | 100 % | 100 % |
-| Human-review rate | 50 % | 49 % |
-| Decisions with an invalid citation | 0 % | 0 % |
-| Fraud precision / recall / F1 (positive = fraud review) | 1.00 / 1.00 / 1.00 | 1.00 / 0.90 / 0.947 |
-| Latency p95 (offline) | ~8 ms | ~20 ms |
+| Metric | Provided (4) | Perturbed (49) | **Held-out (18) — official, first run** | Held-out after fixes |
+|---|---|---|---|---|
+| Decision + routing accuracy | 100 % | 100 % | **77.8 %** | 100 % |
+| Required clause recall | 100 % | 100 % | **72.2 %** | 100 % |
+| Human-review rate | 50 % | 49 % | 38.9 % | 50 % |
+| Decisions with an invalid citation | 0 % | 0 % | **0 %** | 0 % |
+| Fraud precision / recall / F1 (positive = fraud review) | 1.00 / 1.00 / 1.00 | 1.00 / 1.00 / 1.00 | **1.00 / 0.50 / 0.667** | 1.00 / 1.00 / 1.00 |
+| Latency p95 (offline) | ~10 ms | ~5 ms | ~4 ms | ~5 ms |
+
+**Held-out split** ([data/team-cases/](data/team-cases/README.md)): 18 claims whose expected outcomes were written by a
+team member who did not write the rules, from the contract and policies only, before the first run. The **first run is
+the official result** (frozen in [results/metrics-before-fixes.md](results/metrics-before-fixes.md)). We then fixed the
+4 errors it revealed (declared amount lower than the estimate treated as ambiguous; frontal declaration vs lateral
+damage not detected; incident 4 days after policy start not escalated; two conflicting estimates not compared) and the
+clause cited for non-mechanical uncovered events. "After fixes" is no longer an independent measure — it shows the
+errors are corrected (5 regression tests added). One remaining difference: HO-003 eligible amount, system
+min(declared, estimate) − deductible = 1,200 EUR vs label estimate − deductible = 1,550 EUR (reading of clause C-05).
 
 Vision (Kimi K3.1 Pro, NVIDIA): 3/3 kit images correct, ~1.3K input / 110–190 output tokens, 22–24 s per image,
 $0 on NVIDIA trial credits *(measured)*. Full tables: [results/metrics.md](results/metrics.md).
@@ -117,7 +126,7 @@ low-confidence finding that forces human review.
 |---|---|---|---|---|
 | D1 | invalid input / unknown policy | undetermined | human_review | C-03 |
 | D2 | incident outside the policy period | not_covered | automatic | C-01 |
-| D3 | event type not covered (mechanical failure, no collision coverage) | not_covered | automatic | C-02 |
+| D3 | event type not covered | not_covered | automatic | C-02 (mechanical failure) · C-01 (other guarantee missing) |
 | D4 | key evidence missing (repair estimate or usable image) | undetermined | human_review | C-03 |
 | D5 | material contradiction or fraud score ≥ 0.6 | undetermined | fraud_review | C-01, C-04 |
 | D6 | ambiguity, confidence < 0.7, or no image confirms the damage | undetermined | human_review | C-03 |
@@ -126,8 +135,9 @@ low-confidence finding that forces human review.
 ### Fraud score — `vericlaim/fraud.py`
 
 Sum of weighted signals (capped at 1): estimate predates incident 0.40 · declared/estimate ratio > 1.5 0.30 ·
-gap 10–50 % 0.10 · damage not visible 0.20 · zone mismatch 0.15 · severity mismatch 0.15 · estimate does not match
-the event 0.20 · amount > 5000 EUR 0.10 · incident < 30 days after policy start 0.15.
+declared exceeds estimate by 10–50 % 0.10 · damage not visible 0.20 · zone mismatch 0.15 · declaration contradicts
+estimate and photos 0.30 (material, C-04) · severity mismatch 0.15 · estimate does not match the event 0.20 ·
+conflicting estimates 0.15 · amount > 5000 EUR 0.10 · incident < 7 days after policy start 0.60 · < 30 days 0.15.
 Risk: < 0.3 low · 0.3–0.6 medium · ≥ 0.6 high · `unknown` when key evidence or the policy is missing.
 When nothing can be paid (D2/D3) the signals are still reported but marked informational.
 **A high score sends the claim to a human; it is never presented as proof of fraud** (clause C-04).
@@ -178,9 +188,10 @@ No personal data, no API key and no third-party dataset are committed.
 
 ```text
 vericlaim/            pipeline package (models, ingest, agents/, consistency, fraud, arbiter, citations, pipeline, CLI)
-tests/                pytest suite (required cases, perturbations, traceability, providers mocked)
+tests/                pytest suite, 29 tests (required cases, perturbations, traceability, providers mocked, regressions)
 scripts/              perturb.py, evaluate.py, smoke_vision.py
 data/perturbed/       generated test split          data/vision-cache/   recorded model outputs (replay)
+data/team-cases/      held-out split (independent labels)
 data/sample-claim-png/ PNG kit images               data/synthetic-dataset-png/ required cases with PNG photos
 results/              metrics.md, metrics.json, example-decision.json
 contracts/            EvidenceStore JSON schema (starter kit)
@@ -191,7 +202,8 @@ contracts/            EvidenceStore JSON schema (starter kit)
 - The offline SVG reader relies on the synthetic annotations of the kit images; it is not real perception
   (real photos go to the vision model, or to human review if none is available).
 - Fraud weights are hand-set and frozen; no model trained on real fraud labels yet.
-- The perturbed split is partly circular (same authors for rules and labels); a held-out set is in progress.
+- The perturbed split is partly circular (same authors for rules and labels); the held-out split is small (18 claims)
+  and, after fixing its errors, is no longer independent — a new unseen set would be needed for a fresh measure.
 - BM25 only ranks the clauses; which clause is cited is decided by the rules. The contract has 5 clauses.
 - Vision latency on the free NVIDIA queue is 20–75 s per image and the service can be overloaded (handled by
   backoff, then fallback to human review).

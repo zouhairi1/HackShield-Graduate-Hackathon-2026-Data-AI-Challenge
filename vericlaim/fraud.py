@@ -16,11 +16,15 @@ WEIGHTS = {
     "zone_mismatch": 0.15,
     "severity_mismatch": 0.15,
     "estimate_event_mismatch": 0.20,
+    "conflicting_estimates": 0.15,
+    "declaration_contradicts_evidence": 0.30,
     "high_amount": 0.10,
     "early_claim": 0.15,
+    "very_early_claim": 0.60,
 }
 HIGH_AMOUNT_EUR = 5000
 EARLY_CLAIM_DAYS = 30
+VERY_EARLY_CLAIM_DAYS = 7  # damage that may pre-date the policy: classic red flag -> fraud review
 THRESHOLDS = {"medium": 0.3, "high": 0.6}
 
 
@@ -42,7 +46,13 @@ def score(store: EvidenceStore) -> Fraud:
     d, p = facts.incident_date(store), facts.first(store, "policy_period")
     if d and p:
         start = date.fromisoformat(p.attributes["effective_from"])
-        if 0 <= (d - start).days < EARLY_CLAIM_DAYS:
+        days = (d - start).days
+        if 0 <= days < VERY_EARLY_CLAIM_DAYS:
+            signals.append(FraudSignal(code="very_early_claim", weight=WEIGHTS["very_early_claim"],
+                                       evidence_ids=["ev-form-incident-date", p.evidence_id],
+                                       signal=f"Incident {days} day(s) after policy start (< {VERY_EARLY_CLAIM_DAYS}): "
+                                              f"damage may pre-date the policy."))
+        elif 0 <= days < EARLY_CLAIM_DAYS:
             signals.append(FraudSignal(code="early_claim", weight=WEIGHTS["early_claim"],
                                        evidence_ids=["ev-form-incident-date", p.evidence_id],
                                        signal=f"Incident within {EARLY_CLAIM_DAYS} days of policy start."))

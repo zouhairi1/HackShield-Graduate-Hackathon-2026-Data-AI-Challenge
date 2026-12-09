@@ -1,0 +1,2596 @@
+{
+  "metrics": {
+    "provided": {
+      "n_claims": 4,
+      "decision_accuracy": 1.0,
+      "routing_accuracy": 1.0,
+      "decision_and_route_accuracy": 1.0,
+      "required_clause_recall": 1.0,
+      "automatic_decision_precision": 1.0,
+      "human_review_rate": 0.5,
+      "review_recall": 1.0,
+      "invalid_citation_rate": 0.0,
+      "rejected_decisions": 0,
+      "eligible_amount_exact": "0/0",
+      "extraction_exact_match": {
+        "estimate_amount": "3/3",
+        "estimate_date": "3/3"
+      },
+      "fraud": {
+        "definition": "positive = routed to fraud_review",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "threshold_sweep_on_score": {
+          "0.1": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.667
+          },
+          "0.2": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.667
+          },
+          "0.3": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "0.4": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "0.5": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "0.6": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "0.7": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "frozen_thresholds": {
+          "medium": 0.3,
+          "high": 0.6
+        },
+        "score_mean_suspicious": 0.95,
+        "score_mean_clean": 0.067
+      },
+      "latency_ms": {
+        "mean": 6.58,
+        "p95": 9.35
+      },
+      "cost_usd_per_claim_measured": 0.0,
+      "errors_by_step": {},
+      "accuracy_by_family": {
+        "provided": "4/4"
+      },
+      "fraud_risk_label_match": "4/4"
+    },
+    "perturbed": {
+      "n_claims": 49,
+      "decision_accuracy": 1.0,
+      "routing_accuracy": 1.0,
+      "decision_and_route_accuracy": 1.0,
+      "required_clause_recall": 1.0,
+      "automatic_decision_precision": 1.0,
+      "human_review_rate": 0.49,
+      "review_recall": 1.0,
+      "invalid_citation_rate": 0.0,
+      "rejected_decisions": 0,
+      "eligible_amount_exact": "18/18",
+      "extraction_exact_match": {
+        "estimate_amount": "43/43",
+        "estimate_date": "43/43"
+      },
+      "fraud": {
+        "definition": "positive = routed to fraud_review",
+        "tp": 9,
+        "fp": 0,
+        "fn": 1,
+        "tn": 39,
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.947,
+        "threshold_sweep_on_score": {
+          "0.1": {
+            "precision": 0.714,
+            "recall": 1.0,
+            "f1": 0.833
+          },
+          "0.2": {
+            "precision": 0.75,
+            "recall": 0.9,
+            "f1": 0.818
+          },
+          "0.3": {
+            "precision": 1.0,
+            "recall": 0.9,
+            "f1": 0.947
+          },
+          "0.4": {
+            "precision": 1.0,
+            "recall": 0.9,
+            "f1": 0.947
+          },
+          "0.5": {
+            "precision": 1.0,
+            "recall": 0.3,
+            "f1": 0.462
+          },
+          "0.6": {
+            "precision": 1.0,
+            "recall": 0.3,
+            "f1": 0.462
+          },
+          "0.7": {
+            "precision": 1.0,
+            "recall": 0.3,
+            "f1": 0.462
+          }
+        },
+        "frozen_thresholds": {
+          "medium": 0.3,
+          "high": 0.6
+        },
+        "score_mean_suspicious": 0.54,
+        "score_mean_clean": 0.018
+      },
+      "latency_ms": {
+        "mean": 3.59,
+        "p95": 5.69
+      },
+      "cost_usd_per_claim_measured": 0.0,
+      "errors_by_step": {
+        "ingest": 2,
+        "document_agent": 3,
+        "image_agent": 2,
+        "contract_agent": 1
+      },
+      "accuracy_by_family": {
+        "amount_gap": "1/1",
+        "clean_covered": "18/18",
+        "combined_contradictions": "3/3",
+        "corrupted_document": "1/1",
+        "corrupted_image": "1/1",
+        "corrupted_svg": "1/1",
+        "damage_not_visible": "3/3",
+        "empty_document": "1/1",
+        "estimate_predates_incident": "3/3",
+        "excluded_type": "2/2",
+        "inflated_amount": "3/3",
+        "missing_estimate": "1/1",
+        "missing_file": "1/1",
+        "missing_image": "1/1",
+        "no_collision_coverage": "2/2",
+        "outside_period": "3/3",
+        "unknown_policy": "1/1",
+        "unsupported_type": "1/1",
+        "wrong_document": "1/1",
+        "zone_contradiction": "1/1"
+      },
+      "fraud_risk_label_match": null
+    },
+    "held_out": {
+      "n_claims": 18,
+      "decision_accuracy": 0.778,
+      "routing_accuracy": 0.778,
+      "decision_and_route_accuracy": 0.778,
+      "required_clause_recall": 0.722,
+      "automatic_decision_precision": 0.727,
+      "human_review_rate": 0.389,
+      "review_recall": 0.667,
+      "invalid_citation_rate": 0.0,
+      "rejected_decisions": 0,
+      "eligible_amount_exact": "8/9",
+      "extraction_exact_match": {
+        "estimate_amount": "11/11",
+        "estimate_date": "11/11"
+      },
+      "fraud": {
+        "definition": "positive = routed to fraud_review",
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 14,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.667,
+        "threshold_sweep_on_score": {
+          "0.1": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75
+          },
+          "0.2": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.667
+          },
+          "0.3": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.667
+          },
+          "0.4": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.667
+          },
+          "0.5": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "0.6": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "0.7": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "frozen_thresholds": {
+          "medium": 0.3,
+          "high": 0.6
+        },
+        "score_mean_suspicious": 0.238,
+        "score_mean_clean": 0.007
+      },
+      "latency_ms": {
+        "mean": 3.2,
+        "p95": 4.28
+      },
+      "cost_usd_per_claim_measured": 0.0,
+      "errors_by_step": {
+        "ingest": 1,
+        "document_agent": 1,
+        "contract_agent": 1
+      },
+      "accuracy_by_family": {
+        "A1": "1/1",
+        "A2": "1/1",
+        "A3": "0/1",
+        "A4": "1/1",
+        "B5": "1/1",
+        "B6": "1/1",
+        "B7": "1/1",
+        "B8": "1/1",
+        "C10": "1/1",
+        "C11": "1/1",
+        "C9": "1/1",
+        "D12": "1/1",
+        "D13": "1/1",
+        "D14": "0/1",
+        "D15": "0/1",
+        "E16": "1/1",
+        "E17": "0/1",
+        "E18": "1/1"
+      },
+      "fraud_risk_label_match": null
+    }
+  },
+  "rows": {
+    "provided": [
+      {
+        "claim_id": "CLM-SYN-001",
+        "family": "provided",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D7",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "expected_fraud_risk": "low",
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": 1550.0,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 9,
+        "latency_ms": 8.44,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Collision on 2026-11-17 [ev-form-incident-date] within the policy period [ev-policy-period] and covered [ev-policy-coverage]; damage visible [ev-image-damage-left-side] and consistent with the estimate [ev-pdf-estimate-amount] [ev-contract-c-01]. Eligible amount = 1850 EUR minus deductible 300 EUR [ev-policy-deductible] = 1550 EUR [ev-contract-c-05]."
+      },
+      {
+        "claim_id": "CLM-SYN-002",
+        "family": "provided",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "rule": "D4",
+        "required_citations": [
+          "C-03"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "expected_fraud_risk": "unknown",
+        "fraud_risk": "unknown",
+        "fraud_score": 0.2,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 5,
+        "latency_ms": 9.35,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": null,
+        "extracted_date": null,
+        "has_kit_estimate": false,
+        "explanation": "Key evidence is missing (repair estimate). Missing evidence does not prove fraud; the claim requires human review [ev-contract-c-03]."
+      },
+      {
+        "claim_id": "CLM-SYN-003",
+        "family": "provided",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "fraud_review",
+        "route": "fraud_review",
+        "rule": "D5",
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-04"
+        ],
+        "expected_fraud_risk": "high",
+        "fraud_risk": "high",
+        "fraud_score": 0.95,
+        "fraud_suspicious": true,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 8,
+        "latency_ms": 5.64,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Risk signals detected (score 0.95): (1) Repair estimate dated 2026-11-18 precedes the declared incident date 2026-11-25. [ev-pdf-estimate-date, ev-form-incident-date] (2) Declared amount 9800 EUR vs estimate 1850 EUR (ratio 5.30). [ev-form-declared-amount, ev-pdf-estimate-amount] (3) Declaration describes major damage; images show at most moderate damage. [ev-form-description, ev-image-damage-left-side] Coverage under C-01 [ev-contract-c-01] cannot be confirmed while material contradictions remain; sent to fraud review [ev-contract-c-04]. A risk signal is not proof of fraud."
+      },
+      {
+        "claim_id": "CLM-SYN-004",
+        "family": "provided",
+        "expected_decision": "not_covered",
+        "decision": "not_covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D3",
+        "required_citations": [
+          "C-02"
+        ],
+        "clause_ids": [
+          "C-02"
+        ],
+        "expected_fraud_risk": "low",
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 3,
+        "latency_ms": 2.89,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "The declared event [ev-form-incident-type] is not covered by this policy [ev-policy-coverage]; mechanical failure without an insured collision is excluded from collision coverage [ev-contract-c-02]."
+      }
+    ],
+    "perturbed": [
+      {
+        "claim_id": "CLM-PRT-001",
+        "family": "clean_covered",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D7",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": 1550,
+        "amount": 1550.0,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 9,
+        "latency_ms": 3.9,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Collision on 2026-07-10 [ev-form-incident-date] within the policy period [ev-policy-period] and covered [ev-policy-coverage]; damage visible [ev-image-damage-left-side] and consistent with the estimate [ev-pdf-estimate-amount] [ev-contract-c-01]. Eligible amount = 1850 EUR minus deductible 300 EUR [ev-policy-deductible] = 1550 EUR [ev-contract-c-05]."
+      },
+      {
+        "claim_id": "CLM-PRT-002",
+        "family": "clean_covered",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D7",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": 1550,
+        "amount": 1550.0,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 9,
+        "latency_ms": 3.09,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Collision on 2026-07-10 [ev-form-incident-date] within the policy period [ev-policy-period] and covered [ev-policy-coverage]; damage visible [ev-image-damage-left-side] and consistent with the estimate [ev-pdf-estimate-amount] [ev-contract-c-01]. Eligible amount = 1850 EUR minus deductible 300 EUR [ev-policy-deductible] = 1550 EUR [ev-contract-c-05]."
+      },
+      {
+        "claim_id": "CLM-PRT-003",
+        "family": "clean_covered",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D7",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": 1550,
+        "amount": 1550.0,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 9,
+        "latency_ms": 2.93,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Collision on 2026-09-02 [ev-form-incident-date] within the policy period [ev-policy-period] and covered [ev-policy-coverage]; damage visible [ev-image-damage-left-side] and consistent with the estimate [ev-pdf-estimate-amount] [ev-contract-c-01]. Eligible amount = 1850 EUR minus deductible 300 EUR [ev-policy-deductible] = 1550 EUR [ev-contract-c-05]."
+      },
+      {
+        "claim_id": "CLM-PRT-004",
+        "family": "clean_covered",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D7",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": 1550,
+        "amount": 1550.0,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 9,
+        "latency_ms": 3.11,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Collision on 2026-09-02 [ev-form-incident-date] within the policy period [ev-policy-period] and covered [ev-policy-coverage]; damage visible [ev-image-damage-left-side] and consistent with the estimate [ev-pdf-estimate-amount] [ev-contract-c-01]. Eligible amount = 1850 EUR minus deductible 300 EUR [ev-policy-deductible] = 1550 EUR [ev-contract-c-05]."
+      },
+      {
+        "claim_id": "CLM-PRT-005",
+        "family": "clean_covered",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D7",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": 1550,
+        "amount": 1550.0,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 9,
+        "latency_ms": 2.82,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Collision on 2026-11-17 [ev-form-incident-date] within the policy period [ev-policy-period] and covered [ev-policy-coverage]; damage visible [ev-image-damage-left-side] and consistent with the estimate [ev-pdf-estimate-amount] [ev-contract-c-01]. Eligible amount = 1850 EUR minus deductible 300 EUR [ev-policy-deductible] = 1550 EUR [ev-contract-c-05]."
+      },
+      {
+        "claim_id": "CLM-PRT-006",
+        "family": "clean_covered",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D7",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": 1550,
+        "amount": 1550.0,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 9,
+        "latency_ms": 2.7,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Collision on 2026-11-17 [ev-form-incident-date] within the policy period [ev-policy-period] and covered [ev-policy-coverage]; damage visible [ev-image-damage-left-side] and consistent with the estimate [ev-pdf-estimate-amount] [ev-contract-c-01]. Eligible amount = 1850 EUR minus deductible 300 EUR [ev-policy-deductible] = 1550 EUR [ev-contract-c-05]."
+      },
+      {
+        "claim_id": "CLM-PRT-007",
+        "family": "clean_covered",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D7",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": 1350,
+        "amount": 1350.0,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 9,
+        "latency_ms": 4.22,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Collision on 2026-07-10 [ev-form-incident-date] within the policy period [ev-policy-period] and covered [ev-policy-coverage]; damage visible [ev-image-damage-left-side] and consistent with the estimate [ev-pdf-estimate-amount] [ev-contract-c-01]. Eligible amount = 1850 EUR minus deductible 500 EUR [ev-policy-deductible] = 1350 EUR [ev-contract-c-05]."
+      },
+      {
+        "claim_id": "CLM-PRT-008",
+        "family": "clean_covered",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D7",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": 1350,
+        "amount": 1350.0,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 9,
+        "latency_ms": 2.86,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Collision on 2026-07-10 [ev-form-incident-date] within the policy period [ev-policy-period] and covered [ev-policy-coverage]; damage visible [ev-image-damage-left-side] and consistent with the estimate [ev-pdf-estimate-amount] [ev-contract-c-01]. Eligible amount = 1850 EUR minus deductible 500 EUR [ev-policy-deductible] = 1350 EUR [ev-contract-c-05]."
+      },
+      {
+        "claim_id": "CLM-PRT-009",
+        "family": "clean_covered",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D7",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": 1350,
+        "amount": 1350.0,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 9,
+        "latency_ms": 2.87,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Collision on 2026-09-02 [ev-form-incident-date] within the policy period [ev-policy-period] and covered [ev-policy-coverage]; damage visible [ev-image-damage-left-side] and consistent with the estimate [ev-pdf-estimate-amount] [ev-contract-c-01]. Eligible amount = 1850 EUR minus deductible 500 EUR [ev-policy-deductible] = 1350 EUR [ev-contract-c-05]."
+      },
+      {
+        "claim_id": "CLM-PRT-010",
+        "family": "clean_covered",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D7",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": 1350,
+        "amount": 1350.0,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 9,
+        "latency_ms": 3.29,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Collision on 2026-09-02 [ev-form-incident-date] within the policy period [ev-policy-period] and covered [ev-policy-coverage]; damage visible [ev-image-damage-left-side] and consistent with the estimate [ev-pdf-estimate-amount] [ev-contract-c-01]. Eligible amount = 1850 EUR minus deductible 500 EUR [ev-policy-deductible] = 1350 EUR [ev-contract-c-05]."
+      },
+      {
+        "claim_id": "CLM-PRT-011",
+        "family": "clean_covered",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D7",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": 1350,
+        "amount": 1350.0,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 9,
+        "latency_ms": 2.94,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Collision on 2026-11-17 [ev-form-incident-date] within the policy period [ev-policy-period] and covered [ev-policy-coverage]; damage visible [ev-image-damage-left-side] and consistent with the estimate [ev-pdf-estimate-amount] [ev-contract-c-01]. Eligible amount = 1850 EUR minus deductible 500 EUR [ev-policy-deductible] = 1350 EUR [ev-contract-c-05]."
+      },
+      {
+        "claim_id": "CLM-PRT-012",
+        "family": "clean_covered",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D7",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": 1350,
+        "amount": 1350.0,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 9,
+        "latency_ms": 2.75,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Collision on 2026-11-17 [ev-form-incident-date] within the policy period [ev-policy-period] and covered [ev-policy-coverage]; damage visible [ev-image-damage-left-side] and consistent with the estimate [ev-pdf-estimate-amount] [ev-contract-c-01]. Eligible amount = 1850 EUR minus deductible 500 EUR [ev-policy-deductible] = 1350 EUR [ev-contract-c-05]."
+      },
+      {
+        "claim_id": "CLM-PRT-013",
+        "family": "clean_covered",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D7",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": 1100,
+        "amount": 1100.0,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 9,
+        "latency_ms": 2.85,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Collision on 2026-07-10 [ev-form-incident-date] within the policy period [ev-policy-period] and covered [ev-policy-coverage]; damage visible [ev-image-damage-left-side] and consistent with the estimate [ev-pdf-estimate-amount] [ev-contract-c-01]. Eligible amount = 1850 EUR minus deductible 750 EUR [ev-policy-deductible] = 1100 EUR [ev-contract-c-05]."
+      },
+      {
+        "claim_id": "CLM-PRT-014",
+        "family": "clean_covered",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D7",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": 1100,
+        "amount": 1100.0,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 9,
+        "latency_ms": 5.55,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Collision on 2026-07-10 [ev-form-incident-date] within the policy period [ev-policy-period] and covered [ev-policy-coverage]; damage visible [ev-image-damage-left-side] and consistent with the estimate [ev-pdf-estimate-amount] [ev-contract-c-01]. Eligible amount = 1850 EUR minus deductible 750 EUR [ev-policy-deductible] = 1100 EUR [ev-contract-c-05]."
+      },
+      {
+        "claim_id": "CLM-PRT-015",
+        "family": "clean_covered",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D7",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": 1100,
+        "amount": 1100.0,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 9,
+        "latency_ms": 4.52,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Collision on 2026-09-02 [ev-form-incident-date] within the policy period [ev-policy-period] and covered [ev-policy-coverage]; damage visible [ev-image-damage-left-side] and consistent with the estimate [ev-pdf-estimate-amount] [ev-contract-c-01]. Eligible amount = 1850 EUR minus deductible 750 EUR [ev-policy-deductible] = 1100 EUR [ev-contract-c-05]."
+      },
+      {
+        "claim_id": "CLM-PRT-016",
+        "family": "clean_covered",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D7",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": 1100,
+        "amount": 1100.0,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 9,
+        "latency_ms": 5.72,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Collision on 2026-09-02 [ev-form-incident-date] within the policy period [ev-policy-period] and covered [ev-policy-coverage]; damage visible [ev-image-damage-left-side] and consistent with the estimate [ev-pdf-estimate-amount] [ev-contract-c-01]. Eligible amount = 1850 EUR minus deductible 750 EUR [ev-policy-deductible] = 1100 EUR [ev-contract-c-05]."
+      },
+      {
+        "claim_id": "CLM-PRT-017",
+        "family": "clean_covered",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D7",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": 1100,
+        "amount": 1100.0,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 9,
+        "latency_ms": 3.76,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Collision on 2026-11-17 [ev-form-incident-date] within the policy period [ev-policy-period] and covered [ev-policy-coverage]; damage visible [ev-image-damage-left-side] and consistent with the estimate [ev-pdf-estimate-amount] [ev-contract-c-01]. Eligible amount = 1850 EUR minus deductible 750 EUR [ev-policy-deductible] = 1100 EUR [ev-contract-c-05]."
+      },
+      {
+        "claim_id": "CLM-PRT-018",
+        "family": "clean_covered",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D7",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": 1100,
+        "amount": 1100.0,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 9,
+        "latency_ms": 3.49,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Collision on 2026-11-17 [ev-form-incident-date] within the policy period [ev-policy-period] and covered [ev-policy-coverage]; damage visible [ev-image-damage-left-side] and consistent with the estimate [ev-pdf-estimate-amount] [ev-contract-c-01]. Eligible amount = 1850 EUR minus deductible 750 EUR [ev-policy-deductible] = 1100 EUR [ev-contract-c-05]."
+      },
+      {
+        "claim_id": "CLM-PRT-019",
+        "family": "outside_period",
+        "expected_decision": "not_covered",
+        "decision": "not_covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D2",
+        "required_citations": [
+          "C-01"
+        ],
+        "clause_ids": [
+          "C-01"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 3,
+        "latency_ms": 3.2,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "The incident date [ev-form-incident-date] is outside the policy period [ev-policy-period]; clause C-01 requires the incident to occur between the effective dates [ev-contract-c-01]."
+      },
+      {
+        "claim_id": "CLM-PRT-020",
+        "family": "outside_period",
+        "expected_decision": "not_covered",
+        "decision": "not_covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D2",
+        "required_citations": [
+          "C-01"
+        ],
+        "clause_ids": [
+          "C-01"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 3,
+        "latency_ms": 3.16,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "The incident date [ev-form-incident-date] is outside the policy period [ev-policy-period]; clause C-01 requires the incident to occur between the effective dates [ev-contract-c-01]."
+      },
+      {
+        "claim_id": "CLM-PRT-021",
+        "family": "outside_period",
+        "expected_decision": "not_covered",
+        "decision": "not_covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D2",
+        "required_citations": [
+          "C-01"
+        ],
+        "clause_ids": [
+          "C-01"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 3,
+        "latency_ms": 2.99,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "The incident date [ev-form-incident-date] is outside the policy period [ev-policy-period]; clause C-01 requires the incident to occur between the effective dates [ev-contract-c-01]."
+      },
+      {
+        "claim_id": "CLM-PRT-022",
+        "family": "excluded_type",
+        "expected_decision": "not_covered",
+        "decision": "not_covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D3",
+        "required_citations": [
+          "C-02"
+        ],
+        "clause_ids": [
+          "C-02"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 3,
+        "latency_ms": 2.62,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "The declared event [ev-form-incident-type] is not covered by this policy [ev-policy-coverage]; mechanical failure without an insured collision is excluded from collision coverage [ev-contract-c-02]."
+      },
+      {
+        "claim_id": "CLM-PRT-023",
+        "family": "excluded_type",
+        "expected_decision": "not_covered",
+        "decision": "not_covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D3",
+        "required_citations": [
+          "C-02"
+        ],
+        "clause_ids": [
+          "C-02"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 3,
+        "latency_ms": 2.05,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "The declared event [ev-form-incident-type] is not covered by this policy [ev-policy-coverage]; mechanical failure without an insured collision is excluded from collision coverage [ev-contract-c-02]."
+      },
+      {
+        "claim_id": "CLM-PRT-024",
+        "family": "no_collision_coverage",
+        "expected_decision": "not_covered",
+        "decision": "not_covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D3",
+        "required_citations": [
+          "C-02"
+        ],
+        "clause_ids": [
+          "C-02"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 3,
+        "latency_ms": 2.91,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "The declared event [ev-form-incident-type] is not covered by this policy [ev-policy-coverage]; mechanical failure without an insured collision is excluded from collision coverage [ev-contract-c-02]."
+      },
+      {
+        "claim_id": "CLM-PRT-025",
+        "family": "no_collision_coverage",
+        "expected_decision": "not_covered",
+        "decision": "not_covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D3",
+        "required_citations": [
+          "C-02"
+        ],
+        "clause_ids": [
+          "C-02"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 3,
+        "latency_ms": 4.35,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "The declared event [ev-form-incident-type] is not covered by this policy [ev-policy-coverage]; mechanical failure without an insured collision is excluded from collision coverage [ev-contract-c-02]."
+      },
+      {
+        "claim_id": "CLM-PRT-026",
+        "family": "missing_estimate",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "rule": "D4",
+        "required_citations": [
+          "C-03"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "unknown",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 5,
+        "latency_ms": 2.45,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": null,
+        "extracted_date": null,
+        "has_kit_estimate": false,
+        "explanation": "Key evidence is missing (repair estimate). Missing evidence does not prove fraud; the claim requires human review [ev-contract-c-03]."
+      },
+      {
+        "claim_id": "CLM-PRT-027",
+        "family": "missing_image",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "rule": "D4",
+        "required_citations": [
+          "C-03"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "unknown",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 5,
+        "latency_ms": 1.96,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Key evidence is missing (usable damage image). Missing evidence does not prove fraud; the claim requires human review [ev-contract-c-03]."
+      },
+      {
+        "claim_id": "CLM-PRT-028",
+        "family": "missing_file",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "rule": "D4",
+        "required_citations": [
+          "C-03"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "unknown",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 5,
+        "latency_ms": 2.52,
+        "errors": [
+          "invalid_input@ingest"
+        ],
+        "cost_usd": 0.0,
+        "extracted_amount": null,
+        "extracted_date": null,
+        "has_kit_estimate": false,
+        "explanation": "Key evidence is missing (repair estimate). Missing evidence does not prove fraud; the claim requires human review [ev-contract-c-03]."
+      },
+      {
+        "claim_id": "CLM-PRT-029",
+        "family": "empty_document",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "rule": "D4",
+        "required_citations": [
+          "C-03"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "unknown",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 5,
+        "latency_ms": 4.36,
+        "errors": [
+          "low_quality@document_agent"
+        ],
+        "cost_usd": 0.0,
+        "extracted_amount": null,
+        "extracted_date": null,
+        "has_kit_estimate": false,
+        "explanation": "Key evidence is missing (repair estimate). Missing evidence does not prove fraud; the claim requires human review [ev-contract-c-03]."
+      },
+      {
+        "claim_id": "CLM-PRT-030",
+        "family": "corrupted_document",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "rule": "D4",
+        "required_citations": [
+          "C-03"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "unknown",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 5,
+        "latency_ms": 4.51,
+        "errors": [
+          "low_quality@document_agent"
+        ],
+        "cost_usd": 0.0,
+        "extracted_amount": null,
+        "extracted_date": null,
+        "has_kit_estimate": false,
+        "explanation": "Key evidence is missing (repair estimate). Missing evidence does not prove fraud; the claim requires human review [ev-contract-c-03]."
+      },
+      {
+        "claim_id": "CLM-PRT-031",
+        "family": "corrupted_image",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "rule": "D4",
+        "required_citations": [
+          "C-03"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "unknown",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 5,
+        "latency_ms": 2.88,
+        "errors": [
+          "low_quality@image_agent"
+        ],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Key evidence is missing (usable damage image). Missing evidence does not prove fraud; the claim requires human review [ev-contract-c-03]."
+      },
+      {
+        "claim_id": "CLM-PRT-032",
+        "family": "corrupted_svg",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "rule": "D4",
+        "required_citations": [
+          "C-03"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "unknown",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 5,
+        "latency_ms": 5.69,
+        "errors": [
+          "low_quality@image_agent"
+        ],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Key evidence is missing (usable damage image). Missing evidence does not prove fraud; the claim requires human review [ev-contract-c-03]."
+      },
+      {
+        "claim_id": "CLM-PRT-033",
+        "family": "unsupported_type",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "rule": "D4",
+        "required_citations": [
+          "C-03"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "unknown",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 5,
+        "latency_ms": 2.64,
+        "errors": [
+          "invalid_input@ingest"
+        ],
+        "cost_usd": 0.0,
+        "extracted_amount": null,
+        "extracted_date": null,
+        "has_kit_estimate": false,
+        "explanation": "Key evidence is missing (repair estimate). Missing evidence does not prove fraud; the claim requires human review [ev-contract-c-03]."
+      },
+      {
+        "claim_id": "CLM-PRT-034",
+        "family": "wrong_document",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "rule": "D4",
+        "required_citations": [
+          "C-03"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "unknown",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 5,
+        "latency_ms": 4.07,
+        "errors": [
+          "extraction_failed@document_agent"
+        ],
+        "cost_usd": 0.0,
+        "extracted_amount": null,
+        "extracted_date": null,
+        "has_kit_estimate": false,
+        "explanation": "Key evidence is missing (repair estimate). Missing evidence does not prove fraud; the claim requires human review [ev-contract-c-03]."
+      },
+      {
+        "claim_id": "CLM-PRT-035",
+        "family": "damage_not_visible",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "rule": "D6",
+        "required_citations": [
+          "C-03"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.2,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 5,
+        "latency_ms": 3.16,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Evidence is ambiguous or not confident enough (Damage is declared but no submitted image shows damage.) [ev-form-incident-type, ev-image-damage-front-bumper]; human review required [ev-contract-c-03]."
+      },
+      {
+        "claim_id": "CLM-PRT-036",
+        "family": "damage_not_visible",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "rule": "D6",
+        "required_citations": [
+          "C-03"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.2,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 5,
+        "latency_ms": 8.24,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Evidence is ambiguous or not confident enough (Damage is declared but no submitted image shows damage.) [ev-form-incident-type, ev-image-damage-rear-view]; human review required [ev-contract-c-03]."
+      },
+      {
+        "claim_id": "CLM-PRT-037",
+        "family": "damage_not_visible",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "rule": "D6",
+        "required_citations": [
+          "C-03"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.2,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 6,
+        "latency_ms": 4.44,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Evidence is ambiguous or not confident enough (Damage is declared but no submitted image shows damage.) [ev-form-incident-type, ev-image-damage-front-bumper, ev-image-damage-rear-view]; human review required [ev-contract-c-03]."
+      },
+      {
+        "claim_id": "CLM-PRT-038",
+        "family": "unknown_policy",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "rule": "D1",
+        "required_citations": [
+          "C-03"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "unknown",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 4,
+        "latency_ms": 3.37,
+        "errors": [
+          "invalid_input@contract_agent"
+        ],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Input incomplete or invalid (policy record); the claim cannot be assessed automatically and is sent to a human [ev-contract-c-03]."
+      },
+      {
+        "claim_id": "CLM-PRT-039",
+        "family": "inflated_amount",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "fraud_review",
+        "route": "fraud_review",
+        "rule": "D5",
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-04"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "medium",
+        "fraud_score": 0.4,
+        "fraud_suspicious": true,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 4,
+        "latency_ms": 3.24,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Risk signals detected (score 0.40): (1) Declared amount 7400 EUR vs estimate 1850 EUR (ratio 4.00). [ev-form-declared-amount, ev-pdf-estimate-amount] Coverage under C-01 [ev-contract-c-01] cannot be confirmed while material contradictions remain; sent to fraud review [ev-contract-c-04]. A risk signal is not proof of fraud."
+      },
+      {
+        "claim_id": "CLM-PRT-040",
+        "family": "estimate_predates_incident",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "fraud_review",
+        "route": "fraud_review",
+        "rule": "D5",
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-04"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "medium",
+        "fraud_score": 0.4,
+        "fraud_suspicious": true,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 4,
+        "latency_ms": 5.19,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Risk signals detected (score 0.40): (1) Repair estimate dated 2026-11-18 precedes the declared incident date 2026-11-24. [ev-pdf-estimate-date, ev-form-incident-date] Coverage under C-01 [ev-contract-c-01] cannot be confirmed while material contradictions remain; sent to fraud review [ev-contract-c-04]. A risk signal is not proof of fraud."
+      },
+      {
+        "claim_id": "CLM-PRT-041",
+        "family": "combined_contradictions",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "fraud_review",
+        "route": "fraud_review",
+        "rule": "D5",
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-04"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "high",
+        "fraud_score": 0.95,
+        "fraud_suspicious": true,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 8,
+        "latency_ms": 3.39,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Risk signals detected (score 0.95): (1) Repair estimate dated 2026-11-18 precedes the declared incident date 2026-11-26. [ev-pdf-estimate-date, ev-form-incident-date] (2) Declared amount 6100 EUR vs estimate 1850 EUR (ratio 3.30). [ev-form-declared-amount, ev-pdf-estimate-amount] (3) Declaration describes major damage; images show at most moderate damage. [ev-form-description, ev-image-damage-left-side] Coverage under C-01 [ev-contract-c-01] cannot be confirmed while material contradictions remain; sent to fraud review [ev-contract-c-04]. A risk signal is not proof of fraud."
+      },
+      {
+        "claim_id": "CLM-PRT-042",
+        "family": "inflated_amount",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "fraud_review",
+        "route": "fraud_review",
+        "rule": "D5",
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-04"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "medium",
+        "fraud_score": 0.4,
+        "fraud_suspicious": true,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 4,
+        "latency_ms": 3.07,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Risk signals detected (score 0.40): (1) Declared amount 7400 EUR vs estimate 1850 EUR (ratio 4.00). [ev-form-declared-amount, ev-pdf-estimate-amount] Coverage under C-01 [ev-contract-c-01] cannot be confirmed while material contradictions remain; sent to fraud review [ev-contract-c-04]. A risk signal is not proof of fraud."
+      },
+      {
+        "claim_id": "CLM-PRT-043",
+        "family": "estimate_predates_incident",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "fraud_review",
+        "route": "fraud_review",
+        "rule": "D5",
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-04"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "medium",
+        "fraud_score": 0.4,
+        "fraud_suspicious": true,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 4,
+        "latency_ms": 4.4,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Risk signals detected (score 0.40): (1) Repair estimate dated 2026-11-18 precedes the declared incident date 2026-11-24. [ev-pdf-estimate-date, ev-form-incident-date] Coverage under C-01 [ev-contract-c-01] cannot be confirmed while material contradictions remain; sent to fraud review [ev-contract-c-04]. A risk signal is not proof of fraud."
+      },
+      {
+        "claim_id": "CLM-PRT-044",
+        "family": "combined_contradictions",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "fraud_review",
+        "route": "fraud_review",
+        "rule": "D5",
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-04"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "high",
+        "fraud_score": 0.95,
+        "fraud_suspicious": true,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 8,
+        "latency_ms": 3.29,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Risk signals detected (score 0.95): (1) Repair estimate dated 2026-11-18 precedes the declared incident date 2026-11-26. [ev-pdf-estimate-date, ev-form-incident-date] (2) Declared amount 6100 EUR vs estimate 1850 EUR (ratio 3.30). [ev-form-declared-amount, ev-pdf-estimate-amount] (3) Declaration describes major damage; images show at most moderate damage. [ev-form-description, ev-image-damage-left-side] Coverage under C-01 [ev-contract-c-01] cannot be confirmed while material contradictions remain; sent to fraud review [ev-contract-c-04]. A risk signal is not proof of fraud."
+      },
+      {
+        "claim_id": "CLM-PRT-045",
+        "family": "inflated_amount",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "fraud_review",
+        "route": "fraud_review",
+        "rule": "D5",
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-04"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "medium",
+        "fraud_score": 0.4,
+        "fraud_suspicious": true,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 4,
+        "latency_ms": 3.12,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Risk signals detected (score 0.40): (1) Declared amount 7400 EUR vs estimate 1850 EUR (ratio 4.00). [ev-form-declared-amount, ev-pdf-estimate-amount] Coverage under C-01 [ev-contract-c-01] cannot be confirmed while material contradictions remain; sent to fraud review [ev-contract-c-04]. A risk signal is not proof of fraud."
+      },
+      {
+        "claim_id": "CLM-PRT-046",
+        "family": "estimate_predates_incident",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "fraud_review",
+        "route": "fraud_review",
+        "rule": "D5",
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-04"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "medium",
+        "fraud_score": 0.4,
+        "fraud_suspicious": true,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 4,
+        "latency_ms": 5.05,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Risk signals detected (score 0.40): (1) Repair estimate dated 2026-11-18 precedes the declared incident date 2026-11-24. [ev-pdf-estimate-date, ev-form-incident-date] Coverage under C-01 [ev-contract-c-01] cannot be confirmed while material contradictions remain; sent to fraud review [ev-contract-c-04]. A risk signal is not proof of fraud."
+      },
+      {
+        "claim_id": "CLM-PRT-047",
+        "family": "combined_contradictions",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "fraud_review",
+        "route": "fraud_review",
+        "rule": "D5",
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-04"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "high",
+        "fraud_score": 0.95,
+        "fraud_suspicious": true,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 8,
+        "latency_ms": 3.13,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Risk signals detected (score 0.95): (1) Repair estimate dated 2026-11-18 precedes the declared incident date 2026-11-26. [ev-pdf-estimate-date, ev-form-incident-date] (2) Declared amount 6100 EUR vs estimate 1850 EUR (ratio 3.30). [ev-form-declared-amount, ev-pdf-estimate-amount] (3) Declaration describes major damage; images show at most moderate damage. [ev-form-description, ev-image-damage-left-side] Coverage under C-01 [ev-contract-c-01] cannot be confirmed while material contradictions remain; sent to fraud review [ev-contract-c-04]. A risk signal is not proof of fraud."
+      },
+      {
+        "claim_id": "CLM-PRT-048",
+        "family": "zone_contradiction",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "rule": "D6",
+        "required_citations": [
+          "C-03"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.15,
+        "fraud_suspicious": true,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 6,
+        "latency_ms": 3.03,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Evidence is ambiguous or not confident enough (Zone in the declaration does not match the estimate zone.) [ev-form-description, ev-pdf-estimate-zone]; human review required [ev-contract-c-03]."
+      },
+      {
+        "claim_id": "CLM-PRT-049",
+        "family": "amount_gap",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "rule": "D6",
+        "required_citations": [
+          "C-03"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.1,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 5,
+        "latency_ms": 4.0,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Evidence is ambiguous or not confident enough (Declared amount differs from estimate by 19%.) [ev-form-declared-amount, ev-pdf-estimate-amount]; human review required [ev-contract-c-03]."
+      }
+    ],
+    "held_out": [
+      {
+        "claim_id": "CLM-HO-001",
+        "family": "A1",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D7",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": 1350,
+        "amount": 1350.0,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 9,
+        "latency_ms": 3.66,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Collision on 2026-10-12 [ev-form-incident-date] within the policy period [ev-policy-period] and covered [ev-policy-coverage]; damage visible [ev-image-damage-left-side] and consistent with the estimate [ev-pdf-estimate-amount] [ev-contract-c-01]. Eligible amount = 1850 EUR minus deductible 500 EUR [ev-policy-deductible] = 1350 EUR [ev-contract-c-05]."
+      },
+      {
+        "claim_id": "CLM-HO-002",
+        "family": "A2",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D7",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": 1100,
+        "amount": 1100.0,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 9,
+        "latency_ms": 2.9,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Collision on 2026-09-20 [ev-form-incident-date] within the policy period [ev-policy-period] and covered [ev-policy-coverage]; damage visible [ev-image-damage-left-side] and consistent with the estimate [ev-pdf-estimate-amount] [ev-contract-c-01]. Eligible amount = 1850 EUR minus deductible 750 EUR [ev-policy-deductible] = 1100 EUR [ev-contract-c-05]."
+      },
+      {
+        "claim_id": "CLM-HO-003",
+        "family": "A3",
+        "expected_decision": "covered",
+        "decision": "undetermined",
+        "expected_route": "automatic",
+        "route": "human_review",
+        "rule": "D6",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.1,
+        "fraud_suspicious": false,
+        "expected_amount": 1550,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 5,
+        "latency_ms": 4.03,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Evidence is ambiguous or not confident enough (Declared amount differs from estimate by 19%.) [ev-form-declared-amount, ev-pdf-estimate-amount]; human review required [ev-contract-c-03]."
+      },
+      {
+        "claim_id": "CLM-HO-004",
+        "family": "A4",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D7",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": 1550,
+        "amount": 1550.0,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 9,
+        "latency_ms": 3.12,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2027-01-02",
+        "has_kit_estimate": false,
+        "explanation": "Collision on 2026-12-31 [ev-form-incident-date] within the policy period [ev-policy-period] and covered [ev-policy-coverage]; damage visible [ev-image-damage-left-side] and consistent with the estimate [ev-pdf-estimate-amount] [ev-contract-c-01]. Eligible amount = 1850 EUR minus deductible 300 EUR [ev-policy-deductible] = 1550 EUR [ev-contract-c-05]."
+      },
+      {
+        "claim_id": "CLM-HO-005",
+        "family": "B5",
+        "expected_decision": "not_covered",
+        "decision": "not_covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D2",
+        "required_citations": [
+          "C-01"
+        ],
+        "clause_ids": [
+          "C-01"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": 0,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 3,
+        "latency_ms": 3.01,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2027-01-02",
+        "has_kit_estimate": false,
+        "explanation": "The incident date [ev-form-incident-date] is outside the policy period [ev-policy-period]; clause C-01 requires the incident to occur between the effective dates [ev-contract-c-01]."
+      },
+      {
+        "claim_id": "CLM-HO-006",
+        "family": "B6",
+        "expected_decision": "not_covered",
+        "decision": "not_covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D2",
+        "required_citations": [
+          "C-01"
+        ],
+        "clause_ids": [
+          "C-01"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": 0,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 3,
+        "latency_ms": 4.17,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "The incident date [ev-form-incident-date] is outside the policy period [ev-policy-period]; clause C-01 requires the incident to occur between the effective dates [ev-contract-c-01]."
+      },
+      {
+        "claim_id": "CLM-HO-007",
+        "family": "B7",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "rule": "D4",
+        "required_citations": [
+          "C-03"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "unknown",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 5,
+        "latency_ms": 2.4,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 650.0,
+        "extracted_date": "2026-10-16",
+        "has_kit_estimate": false,
+        "explanation": "Key evidence is missing (usable damage image). Missing evidence does not prove fraud; the claim requires human review [ev-contract-c-03]."
+      },
+      {
+        "claim_id": "CLM-HO-008",
+        "family": "B8",
+        "expected_decision": "not_covered",
+        "decision": "not_covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D3",
+        "required_citations": [
+          "C-01"
+        ],
+        "clause_ids": [
+          "C-02"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": 0,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 3,
+        "latency_ms": 1.61,
+        "errors": [
+          "invalid_input@ingest"
+        ],
+        "cost_usd": 0.0,
+        "extracted_amount": null,
+        "extracted_date": null,
+        "has_kit_estimate": false,
+        "explanation": "The declared event [ev-form-incident-type] is not covered by this policy [ev-policy-coverage]; mechanical failure without an insured collision is excluded from collision coverage [ev-contract-c-02]."
+      },
+      {
+        "claim_id": "CLM-HO-009",
+        "family": "C9",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "rule": "D4",
+        "required_citations": [
+          "C-03"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "unknown",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 5,
+        "latency_ms": 2.8,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Key evidence is missing (usable damage image). Missing evidence does not prove fraud; the claim requires human review [ev-contract-c-03]."
+      },
+      {
+        "claim_id": "CLM-HO-010",
+        "family": "C10",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "rule": "D4",
+        "required_citations": [
+          "C-03"
+        ],
+        "clause_ids": [
+          "C-03"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "unknown",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 5,
+        "latency_ms": 2.98,
+        "errors": [
+          "low_quality@document_agent"
+        ],
+        "cost_usd": 0.0,
+        "extracted_amount": null,
+        "extracted_date": null,
+        "has_kit_estimate": false,
+        "explanation": "Key evidence is missing (repair estimate). Missing evidence does not prove fraud; the claim requires human review [ev-contract-c-03]."
+      },
+      {
+        "claim_id": "CLM-HO-011",
+        "family": "C11",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "rule": "D1",
+        "required_citations": [],
+        "clause_ids": [
+          "C-03"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "unknown",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 4,
+        "latency_ms": 3.77,
+        "errors": [
+          "invalid_input@contract_agent"
+        ],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Input incomplete or invalid (policy record); the claim cannot be assessed automatically and is sent to a human [ev-contract-c-03]."
+      },
+      {
+        "claim_id": "CLM-HO-012",
+        "family": "D12",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "fraud_review",
+        "route": "fraud_review",
+        "rule": "D5",
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-04"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "medium",
+        "fraud_score": 0.4,
+        "fraud_suspicious": true,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 4,
+        "latency_ms": 3.16,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-10-01",
+        "has_kit_estimate": false,
+        "explanation": "Risk signals detected (score 0.40): (1) Repair estimate dated 2026-10-01 precedes the declared incident date 2026-10-05. [ev-pdf-estimate-date, ev-form-incident-date] Coverage under C-01 [ev-contract-c-01] cannot be confirmed while material contradictions remain; sent to fraud review [ev-contract-c-04]. A risk signal is not proof of fraud."
+      },
+      {
+        "claim_id": "CLM-HO-013",
+        "family": "D13",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "fraud_review",
+        "route": "fraud_review",
+        "rule": "D5",
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-04"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "medium",
+        "fraud_score": 0.4,
+        "fraud_suspicious": true,
+        "expected_amount": null,
+        "amount": null,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 4,
+        "latency_ms": 2.99,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Risk signals detected (score 0.40): (1) Declared amount 5550 EUR vs estimate 1850 EUR (ratio 3.00). [ev-form-declared-amount, ev-pdf-estimate-amount] Coverage under C-01 [ev-contract-c-01] cannot be confirmed while material contradictions remain; sent to fraud review [ev-contract-c-04]. A risk signal is not proof of fraud."
+      },
+      {
+        "claim_id": "CLM-HO-014",
+        "family": "D14",
+        "expected_decision": "undetermined",
+        "decision": "covered",
+        "expected_route": "fraud_review",
+        "route": "automatic",
+        "rule": "D7",
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": true,
+        "expected_amount": null,
+        "amount": 1550.0,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 9,
+        "latency_ms": 3.27,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Collision on 2026-11-08 [ev-form-incident-date] within the policy period [ev-policy-period] and covered [ev-policy-coverage]; damage visible [ev-image-damage-left-side] and consistent with the estimate [ev-pdf-estimate-amount] [ev-contract-c-01]. Eligible amount = 1850 EUR minus deductible 300 EUR [ev-policy-deductible] = 1550 EUR [ev-contract-c-05]."
+      },
+      {
+        "claim_id": "CLM-HO-015",
+        "family": "D15",
+        "expected_decision": "undetermined",
+        "decision": "covered",
+        "expected_route": "fraud_review",
+        "route": "automatic",
+        "rule": "D7",
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.15,
+        "fraud_suspicious": true,
+        "expected_amount": null,
+        "amount": 1100.0,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 9,
+        "latency_ms": 2.89,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-06-07",
+        "has_kit_estimate": false,
+        "explanation": "Collision on 2026-06-05 [ev-form-incident-date] within the policy period [ev-policy-period] and covered [ev-policy-coverage]; damage visible [ev-image-damage-left-side] and consistent with the estimate [ev-pdf-estimate-amount] [ev-contract-c-01]. Eligible amount = 1850 EUR minus deductible 750 EUR [ev-policy-deductible] = 1100 EUR [ev-contract-c-05]."
+      },
+      {
+        "claim_id": "CLM-HO-016",
+        "family": "E16",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D7",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": 1550,
+        "amount": 1550.0,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 9,
+        "latency_ms": 2.94,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Collision on 2026-11-14 [ev-form-incident-date] within the policy period [ev-policy-period] and covered [ev-policy-coverage]; damage visible [ev-image-damage-left-side] and consistent with the estimate [ev-pdf-estimate-amount] [ev-contract-c-01]. Eligible amount = 1850 EUR minus deductible 300 EUR [ev-policy-deductible] = 1550 EUR [ev-contract-c-05]."
+      },
+      {
+        "claim_id": "CLM-HO-017",
+        "family": "E17",
+        "expected_decision": "undetermined",
+        "decision": "covered",
+        "expected_route": "human_review",
+        "route": "automatic",
+        "rule": "D7",
+        "required_citations": [
+          "C-03"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": null,
+        "amount": 1350.0,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 9,
+        "latency_ms": 4.28,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Collision on 2026-11-14 [ev-form-incident-date] within the policy period [ev-policy-period] and covered [ev-policy-coverage]; damage visible [ev-image-damage-left-side] and consistent with the estimate [ev-pdf-estimate-amount] [ev-contract-c-01]. Eligible amount = 1850 EUR minus deductible 500 EUR [ev-policy-deductible] = 1350 EUR [ev-contract-c-05]."
+      },
+      {
+        "claim_id": "CLM-HO-018",
+        "family": "E18",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "rule": "D7",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "expected_fraud_risk": null,
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "fraud_suspicious": false,
+        "expected_amount": 1550,
+        "amount": 1550.0,
+        "status": "accepted",
+        "citation_problems": [],
+        "n_citations": 9,
+        "latency_ms": 3.67,
+        "errors": [],
+        "cost_usd": 0.0,
+        "extracted_amount": 1850.0,
+        "extracted_date": "2026-11-18",
+        "has_kit_estimate": true,
+        "explanation": "Collision on 2026-11-14 [ev-form-incident-date] within the policy period [ev-policy-period] and covered [ev-policy-coverage]; damage visible [ev-image-damage-left] and consistent with the estimate [ev-pdf-estimate-amount] [ev-contract-c-01]. Eligible amount = 1850 EUR minus deductible 300 EUR [ev-policy-deductible] = 1550 EUR [ev-contract-c-05]."
+      }
+    ]
+  }
+}

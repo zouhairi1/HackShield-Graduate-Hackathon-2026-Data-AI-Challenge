@@ -61,6 +61,10 @@ def compatible(a: dict, b: dict) -> bool | None:
         return False
     if (ea and not sa) and (sb and not eb) or (eb and not sb) and (sa and not ea):
         return False
+    # pure front/rear impact (no side mentioned) vs damage on a side panel (door) of the vehicle
+    if (ea and not sa and "door" not in a.get("parts", []) and "door" in b.get("parts", [])) or \
+       (eb and not sb and "door" not in b.get("parts", []) and "door" in a.get("parts", [])):
+        return False
     pa, pb = set(a.get("parts", [])), set(b.get("parts", []))
     if pa and pb and not (pa & pb) and not (sa and sb):
         return False

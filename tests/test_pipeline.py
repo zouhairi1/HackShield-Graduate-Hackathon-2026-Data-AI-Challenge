@@ -240,3 +240,48 @@ def test_nvidia_provider_http_error(tmp_path, monkeypatch):
     store, dec, _ = _nvidia_setup(tmp_path, monkeypatch, "", status=401)
     assert any("HTTP 401" in e.message for e in store.errors)
     assert dec.route == "human_review"
+
+
+# ---------- regression tests for the held-out fixes (2026-12-09) ----------
+def _variant(**changes):
+    raw = base_claim()
+    for k, v in changes.items():
+        if k == "attachments":
+            raw["attachments"] = v
+        elif k in ("date", "description", "type"):
+            raw["incident"][k] = v
+        else:
+            raw[k] = v
+    return raw
+
+
+def test_declared_lower_than_estimate_is_not_ambiguous():
+    _, dec, _ = run(raw=_variant(estimated_amount_eur=1500))
+    assert dec.decision == "covered" and dec.eligible_amount_eur == 1200  # min(1500, 1850) - 300
+
+
+def test_frontal_declaration_vs_lateral_evidence_goes_to_fraud_review():
+    _, dec, _ = run(raw=_variant(description="Front impact against a pole at low speed."))
+    assert dec.route == "fraud_review"
+    assert any(s.code == "declaration_contradicts_evidence" for s in dec.fraud_signals)
+
+
+def test_very_early_claim_goes_to_fraud_review():
+    raw = _variant(policy_id="POL-SYN-AUTO-003", date="2026-06-03")
+    raw["attachments"] = ["../team-cases/files/DAMAGE-LEFT.PNG", "../team-cases/files/estimate-2026-06-07.txt"]
+    _, dec, _ = run(raw=raw)
+    assert dec.route == "fraud_review"
+    assert any(s.code == "very_early_claim" for s in dec.fraud_signals)
+
+
+def test_conflicting_estimates_go_to_human_review():
+    raw = _variant()
+    raw["attachments"].append("../team-cases/files/estimate-second.txt")
+    store, dec, _ = run(raw=raw)
+    assert dec.route == "human_review"
+    assert any(i.code == "conflicting_estimates" for i in store.consistency.issue_details)
+
+
+def test_uncovered_non_mechanical_event_cites_c01():
+    _, dec, _ = run(raw=_variant(type="theft", policy_id="POL-SYN-AUTO-003", date="2026-10-20"))
+    assert dec.decision == "not_covered" and dec.citations.clause_ids == ["C-01"]

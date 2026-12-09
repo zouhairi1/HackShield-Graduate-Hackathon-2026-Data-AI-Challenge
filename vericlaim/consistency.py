@@ -33,15 +33,25 @@ def audit(store: EvidenceStore) -> Consistency:
     # 2. declared amount vs estimate amount
     if f_amt and d_amt and d_amt.attributes["amount_eur"] > 0:
         ratio = f_amt.attributes["amount_eur"] / d_amt.attributes["amount_eur"]
-        if ratio > 1.5 or ratio < 0.5:
+        if ratio > 1.5:
             issues.append(Issue(code="amount_mismatch", severity="material",
                                 message=f"Declared amount {f_amt.attributes['amount_eur']:g} EUR vs estimate "
                                         f"{d_amt.attributes['amount_eur']:g} EUR (ratio {ratio:.2f}).",
                                 evidence_ids=[f_amt.evidence_id, d_amt.evidence_id]))
-        elif ratio > 1.1 or ratio < 0.9:
+        elif ratio > 1.1:  # declaring LESS than the estimate is not suspicious: the payout uses min(declared, estimate)
             issues.append(Issue(code="amount_gap", severity="minor",
-                                message=f"Declared amount differs from estimate by {abs(ratio - 1):.0%}.",
+                                message=f"Declared amount exceeds the estimate by {ratio - 1:.0%}.",
                                 evidence_ids=[f_amt.evidence_id, d_amt.evidence_id]))
+
+    # 2b. several repair estimates that disagree (C-03: evidence must be reasonable and consistent)
+    ests = store.by_kind("estimate_amount")
+    if len(ests) > 1:
+        amounts = [e.attributes["amount_eur"] for e in ests]
+        if max(amounts) > 1.1 * min(amounts):
+            issues.append(Issue(code="conflicting_estimates", severity="minor",
+                                message=f"{len(ests)} repair estimates with different totals "
+                                        f"({', '.join(f'{a:g}' for a in amounts)} EUR).",
+                                evidence_ids=[e.evidence_id for e in ests]))
 
     # 3. damage declared but no image shows damage
     known = [i for i in imgs if i.attributes.get("damage_present") is not None]
@@ -58,9 +68,17 @@ def audit(store: EvidenceStore) -> Consistency:
                                     message=f"Damaged zone in {img.evidence_id} does not match the estimate zone.",
                                     evidence_ids=[img.evidence_id, d_zone.evidence_id]))
         if f_desc and compatible(f_desc.attributes["zone"], d_zone.attributes["zone"]) is False:
-            issues.append(Issue(code="zone_mismatch", severity="minor",
-                                message="Zone in the declaration does not match the estimate zone.",
-                                evidence_ids=[f_desc.evidence_id, d_zone.evidence_id]))
+            img_conflict = [i for i in damaged if compatible(f_desc.attributes["zone"], i.attributes["zone"]) is False]
+            if img_conflict:  # C-04: damage description contradicts both the estimate and the photos
+                issues.append(Issue(code="declaration_contradicts_evidence", severity="material",
+                                    message="The declared damage zone contradicts both the repair estimate and the "
+                                            "damage photos.",
+                                    evidence_ids=[f_desc.evidence_id, d_zone.evidence_id] +
+                                                 [i.evidence_id for i in img_conflict]))
+            else:
+                issues.append(Issue(code="zone_mismatch", severity="minor",
+                                    message="Zone in the declaration does not match the estimate zone.",
+                                    evidence_ids=[f_desc.evidence_id, d_zone.evidence_id]))
 
     # 5. declared severity vs image severity
     if f_desc and f_desc.attributes.get("severity") == "major" and damaged:

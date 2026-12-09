@@ -53,10 +53,15 @@ def decide(store: EvidenceStore) -> Decision:
 
     # D3 event type not covered
     if facts.coverage_status(store) == "excluded":
-        return _decision(store, "D3", "not_covered", "automatic", _ids(f_type, p_cov), ["C-02"],
-                         f"The declared event [{f_type.evidence_id}] is not covered by this policy "
-                         f"[{p_cov.evidence_id}]; mechanical failure without an insured collision is excluded "
-                         f"from collision coverage [{clause_evidence_id('C-02')}].")
+        if f_type.attributes["incident_type"] == "mechanical_failure":
+            return _decision(store, "D3", "not_covered", "automatic", _ids(f_type, p_cov), ["C-02"],
+                             f"The declared event [{f_type.evidence_id}] is a mechanical failure without an insured "
+                             f"collision, excluded from collision coverage [{clause_evidence_id('C-02')}] "
+                             f"[{p_cov.evidence_id}].")
+        return _decision(store, "D3", "not_covered", "automatic", _ids(f_type, p_cov), ["C-01"],
+                         f"The declared event [{f_type.evidence_id}] is not a guarantee of this policy "
+                         f"[{p_cov.evidence_id}]; cover only applies to the guarantees and conditions of the "
+                         f"policy [{clause_evidence_id('C-01')}].")
     if facts.coverage_status(store) == "unknown":
         return _decision(store, "D1", "undetermined", "human_review", _ids(f_type, p_cov), ["C-03"],
                          f"The event type [{f_type.evidence_id}] cannot be mapped to a coverage line "
