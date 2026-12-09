@@ -1,3 +1,4 @@
 # optional: live Claude vision (raster photos) and the demo UI
 anthropic
 streamlit
+requests

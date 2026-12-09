@@ -1,8 +1,9 @@
 """Image agent: damage evidence from photos.
 
 Perception order (first that succeeds):
-  1. vision cache  data/vision-cache/<sha256>.json  (recorded Claude-vision outputs, replayable without a key)
-  2. Claude vision (raster images, only if an API key / VERICLAIM_USE_CLAUDE=1 is configured)
+  1. vision cache  data/vision-cache/<sha256>.json  (recorded vision-model outputs, replayable without a key)
+  2. remote vision model on raster images (VISION_PROVIDER=anthropic -> Claude, =nvidia -> e.g. Kimi on NVIDIA),
+     only if an API key is configured
   3. SVG annotation reader (synthetic starter-kit images: reads <title>/<desc>/<text> + red damage markers)
   4. fallback: image readable but not analysed -> damage unknown, low confidence -> human review
 Every model output is validated with Pydantic; invalid output -> extraction_failed -> next fallback.
@@ -50,8 +51,76 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
+PROMPT = (
+    "You are a vehicle-damage perception module for an insurance prototype. Describe only what is visible: "
+    "is there body damage, on which zone of the vehicle, how severe, and is the photo usable. Do not guess; "
+    "if unclear set damage_present to null and lower confidence."
+)
+
+
+def provider() -> str:
+    """VISION_PROVIDER = anthropic (default) | nvidia"""
+    return (os.getenv("VISION_PROVIDER") or "anthropic").strip().lower()
+
+
 def claude_enabled() -> bool:
+    """True when a remote vision model is configured (name kept for backward compatibility)."""
+    if provider() == "nvidia":
+        return bool(os.getenv("LLM_API_KEY") or os.getenv("NVIDIA_API_KEY"))
     return bool(os.getenv("LLM_API_KEY") or os.getenv("ANTHROPIC_API_KEY") or os.getenv("VERICLAIM_USE_CLAUDE") == "1")
+
+
+def _extract_json(text: str) -> str:
+    """Models served through OpenAI-compatible APIs may wrap JSON in prose or ``` fences."""
+    m = re.search(r"\{.*\}", text, re.S)
+    if not m:
+        raise ValueError("no JSON object in model output")
+    return m.group(0)
+
+
+def _nvidia_vision(path: Path) -> ImageFinding:
+    """OpenAI-compatible chat completions on NVIDIA's API catalog (e.g. moonshotai/kimi-k3.1-pro)."""
+    import requests  # optional dependency
+
+    key = os.getenv("LLM_API_KEY") or os.getenv("NVIDIA_API_KEY")
+    model = os.getenv("LLM_MODEL") or "moonshotai/kimi-k3.1-pro"
+    data = base64.standard_b64encode(path.read_bytes()).decode()
+    fields = ('{"damage_present": true|false|null, "zone": string, '
+              '"severity": "none"|"minor"|"moderate"|"severe"|"unknown", '
+              '"image_quality": "good"|"poor"|"unusable", "confidence": number 0..1, "description": string}')
+    payload = {
+        "model": model,
+        "messages": [{"role": "user", "content": [
+            {"type": "text", "text": f"{PROMPT}\nAnswer with ONLY one JSON object with exactly these keys: {fields}"},
+            {"type": "image_url", "image_url": {"url": f"data:{RASTER[path.suffix.lower()]};base64,{data}"}},
+        ]}],
+        "max_tokens": 4096,
+        "seed": 0,
+        "stream": False,
+        "reasoning_effort": "low",
+    }
+    t0 = time.perf_counter()
+    for wait in (5, 15, 30, None):  # back off on overload / rate limit (shared free queue)
+        r = requests.post(os.getenv("LLM_BASE_URL") or NVIDIA_URL, json=payload, timeout=180,
+                          headers={"Authorization": f"Bearer {key}", "Accept": "application/json"})
+        if r.status_code not in (429, 502, 503, 504) or wait is None:
+            break
+        time.sleep(wait if os.getenv("VERICLAIM_NO_SLEEP") != "1" else 0)
+    if r.status_code != 200:
+        raise RuntimeError(f"HTTP {r.status_code}: {r.text[:200]}")
+    body = r.json()
+    usage = body.get("usage") or {}
+    USAGE_LOG.append({"file": path.name, "model": model, "input_tokens": usage.get("prompt_tokens", 0),
+                      "output_tokens": usage.get("completion_tokens", 0), "latency_s": time.perf_counter() - t0})
+    text = body["choices"][0]["message"].get("content") or ""
+    return ImageFinding.model_validate_json(_extract_json(text))  # raises on invalid output
+
+
+def _vision(path: Path) -> tuple[ImageFinding, str]:
+    if provider() == "nvidia":
+        return _nvidia_vision(path), "nvidia-" + (os.getenv("LLM_MODEL") or "moonshotai/kimi-k3.1-pro").split("/")[-1]
+    return _claude_vision(path), "claude-vision"
 
 
 def _claude_vision(path: Path) -> ImageFinding:
@@ -131,7 +200,7 @@ def analyse(att: Attachment) -> tuple[Optional[Evidence], list[PipelineError]]:
     if cached.is_file():
         try:
             finding = ImageFinding.model_validate_json(cached.read_text(encoding="utf-8"))
-            provenance = "cached-claude-vision"
+            provenance = "cached-vision"
         except ValidationError as e:
             errs.append(PipelineError(code="extraction_failed", step="image_agent",
                                       message=f"invalid cached output rejected: {e.error_count()} errors", ref=att.ref))
@@ -139,14 +208,13 @@ def analyse(att: Attachment) -> tuple[Optional[Evidence], list[PipelineError]]:
     if finding is None and ext in RASTER and claude_enabled():
         for attempt in range(2):  # one retry on invalid output
             try:
-                finding = _claude_vision(path)
-                provenance = "claude-vision"
+                finding, provenance = _vision(path)
                 CACHE_DIR.mkdir(parents=True, exist_ok=True)
                 cached.write_text(finding.model_dump_json(indent=2), encoding="utf-8")
                 break
             except Exception as e:  # API error, refusal, invalid JSON/schema
                 errs.append(PipelineError(code="extraction_failed", step="image_agent",
-                                          message=f"claude vision attempt {attempt + 1}: {type(e).__name__}: {e}"[:300],
+                                          message=f"{provider()} vision attempt {attempt + 1}: {type(e).__name__}: {e}"[:300],
                                           ref=att.ref))
 
     if finding is None and ext == ".svg":

@@ -19,7 +19,7 @@ EXPECTED = {x["claim_id"]: x for x in json.loads((SYN / "expected-results.json")
 @pytest.fixture(autouse=True)
 def no_llm(monkeypatch):
     """Tests must pass without an API key (judges' machines)."""
-    for k in ["LLM_API_KEY", "ANTHROPIC_API_KEY", "VERICLAIM_USE_CLAUDE"]:
+    for k in ["LLM_API_KEY", "ANTHROPIC_API_KEY", "NVIDIA_API_KEY", "VERICLAIM_USE_CLAUDE"]:
         monkeypatch.delenv(k, raising=False)
 
 
@@ -137,7 +137,7 @@ def test_cached_vision_is_replayed(tmp_path, monkeypatch):
     raw = base_claim()
     raw["attachments"] = ["photo.png", "estimate.txt"]
     _, dec, meta = run(raw=raw, base=tmp_path)
-    assert list(meta["image_provenance"].values()) == ["cached-claude-vision"]
+    assert list(meta["image_provenance"].values()) == ["cached-vision"]
     assert dec.decision == "covered" and dec.eligible_amount_eur == 1550
 
 
@@ -195,3 +195,48 @@ def test_evidence_store_matches_starter_schema():
 def test_bad_evidence_id_rejected_by_contract():
     with pytest.raises(Exception):
         Evidence(evidence_id="Bad Id", source_type="form", claim="x", confidence=1)
+
+
+# ---------- NVIDIA / Kimi provider (mocked HTTP, no key needed) ----------
+class _FakeResp:
+    def __init__(self, status, body):
+        self.status_code, self._body, self.text = status, body, json.dumps(body)
+
+    def json(self):
+        return self._body
+
+
+def _nvidia_setup(tmp_path, monkeypatch, content, status=200):
+    import requests
+    (tmp_path / "photo.png").write_bytes(b"\x89PNG\r\n\x1a\n" + b"\x03" * 64)
+    shutil.copy(ROOT / "data/sample-claim/repair-estimate.txt", tmp_path / "estimate.txt")
+    monkeypatch.setattr(image_agent, "CACHE_DIR", tmp_path / "cache")
+    monkeypatch.setenv("VISION_PROVIDER", "nvidia")
+    monkeypatch.setenv("LLM_API_KEY", "test-key")
+    monkeypatch.setenv("VERICLAIM_NO_SLEEP", "1")
+    body = {"choices": [{"message": {"content": content}}], "usage": {"prompt_tokens": 900, "completion_tokens": 80}}
+    monkeypatch.setattr(requests, "post", lambda *a, **k: _FakeResp(status, body))
+    raw = base_claim()
+    raw["attachments"] = ["photo.png", "estimate.txt"]
+    return run(raw=raw, base=tmp_path)
+
+
+def test_nvidia_provider_valid_json_in_fences(tmp_path, monkeypatch):
+    content = 'Here is the result:\n```json\n{"damage_present": true, "zone": "front left door", "severity": ' \
+              '"moderate", "image_quality": "good", "confidence": 0.9, "description": "dent"}\n```'
+    _, dec, meta = _nvidia_setup(tmp_path, monkeypatch, content)
+    assert list(meta["image_provenance"].values()) == ["nvidia-kimi-k3.1-pro"]
+    assert dec.decision == "covered" and dec.eligible_amount_eur == 1550
+    assert meta["llm_usage"][0]["input_tokens"] == 900
+
+
+def test_nvidia_provider_invalid_output_falls_back(tmp_path, monkeypatch):
+    store, dec, _ = _nvidia_setup(tmp_path, monkeypatch, "I think there is a dent somewhere.")
+    assert sum(e.code == "extraction_failed" for e in store.errors) == 2  # first try + one retry
+    assert dec.route == "human_review"
+
+
+def test_nvidia_provider_http_error(tmp_path, monkeypatch):
+    store, dec, _ = _nvidia_setup(tmp_path, monkeypatch, "", status=401)
+    assert any("HTTP 401" in e.message for e in store.errors)
+    assert dec.route == "human_review"
