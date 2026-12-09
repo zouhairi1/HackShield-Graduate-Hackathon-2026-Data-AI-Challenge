@@ -1,8 +1,8 @@
 {
   "damage_present": true,
-  "zone": "front left door (portière avant gauche)",
+  "zone": "front left door",
   "severity": "unknown",
   "image_quality": "good",
   "confidence": 0.96,
-  "description": "Synthetic side-view diagram clearly highlights lateral damage on the front left door with a red marked area; no physical deformation is depicted, so severity cannot be assessed."
+  "description": "Clear synthetic side-view illustration explicitly indicating lateral damage on the front left door, highlighted in red; no physical damage severity is visually assessable."
 }
