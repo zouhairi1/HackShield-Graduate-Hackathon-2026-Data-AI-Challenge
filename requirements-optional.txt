@@ -2,3 +2,5 @@
 anthropic
 streamlit
 requests
+scikit-learn   # scripts/train_fraud_model.py only
+pandas

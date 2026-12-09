@@ -1,0 +1,300 @@
+{
+  "dataset": {
+    "file": "fraud_oracle.csv",
+    "source": "https://www.kaggle.com/datasets/shivamb/vehicle-claim-fraud-detection",
+    "license": "CC0 1.0",
+    "rows": 15420,
+    "features": 29,
+    "fraud_rate": 0.06
+  },
+  "split": {
+    "train": "1994-1995 (9069 rows, threshold chosen on 2268 validation rows)",
+    "test": "1996 (4083 rows, 213 frauds)"
+  },
+  "baseline_flag_all": {
+    "precision": 0.052,
+    "recall": 1.0
+  },
+  "models": {
+    "logistic_regression": {
+      "roc_auc": 0.739,
+      "pr_auc": 0.096,
+      "threshold": 0.7013,
+      "precision": 0.083,
+      "recall": 0.239,
+      "f1": 0.124,
+      "flagged_rate": 0.15,
+      "confusion": {
+        "tp": 51,
+        "fp": 561,
+        "fn": 162,
+        "tn": 3309
+      },
+      "fit_seconds": 0.14,
+      "predict_ms_per_claim": 0.0039,
+      "top_features_permutation_pr_auc": [
+        {
+          "feature": "Fault",
+          "importance": 0.0144
+        },
+        {
+          "feature": "BasePolicy",
+          "importance": 0.0101
+        },
+        {
+          "feature": "AddressChange_Claim",
+          "importance": 0.0046
+        },
+        {
+          "feature": "PolicyType",
+          "importance": 0.004
+        },
+        {
+          "feature": "Age",
+          "importance": 0.0022
+        },
+        {
+          "feature": "MonthClaimed",
+          "importance": 0.0018
+        },
+        {
+          "feature": "AgeOfVehicle",
+          "importance": 0.0017
+        },
+        {
+          "feature": "Make",
+          "importance": 0.0013
+        }
+      ],
+      "random_5fold_roc_auc": {
+        "mean": 0.805,
+        "std": 0.008
+      }
+    },
+    "gradient_boosting": {
+      "roc_auc": 0.763,
+      "pr_auc": 0.142,
+      "threshold": 0.4216,
+      "precision": 0.104,
+      "recall": 0.582,
+      "f1": 0.177,
+      "flagged_rate": 0.291,
+      "confusion": {
+        "tp": 124,
+        "fp": 1063,
+        "fn": 89,
+        "tn": 2807
+      },
+      "fit_seconds": 0.78,
+      "predict_ms_per_claim": 0.0093,
+      "top_features_permutation_pr_auc": [
+        {
+          "feature": "Fault",
+          "importance": 0.0674
+        },
+        {
+          "feature": "AddressChange_Claim",
+          "importance": 0.0456
+        },
+        {
+          "feature": "BasePolicy",
+          "importance": 0.0395
+        },
+        {
+          "feature": "Age",
+          "importance": 0.0306
+        },
+        {
+          "feature": "Deductible",
+          "importance": 0.0279
+        },
+        {
+          "feature": "PolicyType",
+          "importance": 0.0041
+        },
+        {
+          "feature": "AgeOfVehicle",
+          "importance": 0.0034
+        },
+        {
+          "feature": "Make",
+          "importance": 0.0014
+        }
+      ],
+      "random_5fold_roc_auc": {
+        "mean": 0.819,
+        "std": 0.002
+      }
+    }
+  },
+  "red_flags": [
+    {
+      "column": "Days_Policy_Accident",
+      "value": "1 to 7",
+      "n": 14,
+      "fraud_rate": 0.071,
+      "lift": 1.19,
+      "vericlaim_signal": "early_claim / very_early_claim"
+    },
+    {
+      "column": "Days_Policy_Accident",
+      "value": "15 to 30",
+      "n": 49,
+      "fraud_rate": 0.061,
+      "lift": 1.02,
+      "vericlaim_signal": "early_claim / very_early_claim"
+    },
+    {
+      "column": "Days_Policy_Accident",
+      "value": "8 to 15",
+      "n": 55,
+      "fraud_rate": 0.091,
+      "lift": 1.52,
+      "vericlaim_signal": "early_claim / very_early_claim"
+    },
+    {
+      "column": "Days_Policy_Accident",
+      "value": "more than 30",
+      "n": 15247,
+      "fraud_rate": 0.059,
+      "lift": 0.99,
+      "vericlaim_signal": "early_claim / very_early_claim"
+    },
+    {
+      "column": "Days_Policy_Accident",
+      "value": "none",
+      "n": 55,
+      "fraud_rate": 0.164,
+      "lift": 2.73,
+      "vericlaim_signal": "early_claim / very_early_claim"
+    },
+    {
+      "column": "Days_Policy_Claim",
+      "value": "15 to 30",
+      "n": 56,
+      "fraud_rate": 0.107,
+      "lift": 1.79,
+      "vericlaim_signal": "early_claim"
+    },
+    {
+      "column": "Days_Policy_Claim",
+      "value": "8 to 15",
+      "n": 21,
+      "fraud_rate": 0.143,
+      "lift": 2.39,
+      "vericlaim_signal": "early_claim"
+    },
+    {
+      "column": "Days_Policy_Claim",
+      "value": "more than 30",
+      "n": 15342,
+      "fraud_rate": 0.06,
+      "lift": 1.0,
+      "vericlaim_signal": "early_claim"
+    },
+    {
+      "column": "Days_Policy_Claim",
+      "value": "none",
+      "n": 1,
+      "fraud_rate": 0.0,
+      "lift": 0.0,
+      "vericlaim_signal": "early_claim"
+    },
+    {
+      "column": "AddressChange_Claim",
+      "value": "1 year",
+      "n": 170,
+      "fraud_rate": 0.065,
+      "lift": 1.08,
+      "vericlaim_signal": "(not modelled)"
+    },
+    {
+      "column": "AddressChange_Claim",
+      "value": "2 to 3 years",
+      "n": 291,
+      "fraud_rate": 0.175,
+      "lift": 2.93,
+      "vericlaim_signal": "(not modelled)"
+    },
+    {
+      "column": "AddressChange_Claim",
+      "value": "4 to 8 years",
+      "n": 631,
+      "fraud_rate": 0.052,
+      "lift": 0.87,
+      "vericlaim_signal": "(not modelled)"
+    },
+    {
+      "column": "AddressChange_Claim",
+      "value": "no change",
+      "n": 14324,
+      "fraud_rate": 0.058,
+      "lift": 0.96,
+      "vericlaim_signal": "(not modelled)"
+    },
+    {
+      "column": "AddressChange_Claim",
+      "value": "under 6 months",
+      "n": 4,
+      "fraud_rate": 0.75,
+      "lift": 12.53,
+      "vericlaim_signal": "(not modelled)"
+    },
+    {
+      "column": "Fault",
+      "value": "Policy Holder",
+      "n": 11230,
+      "fraud_rate": 0.079,
+      "lift": 1.32,
+      "vericlaim_signal": "(not modelled)"
+    },
+    {
+      "column": "Fault",
+      "value": "Third Party",
+      "n": 4190,
+      "fraud_rate": 0.009,
+      "lift": 0.15,
+      "vericlaim_signal": "(not modelled)"
+    },
+    {
+      "column": "BasePolicy",
+      "value": "All Perils",
+      "n": 4449,
+      "fraud_rate": 0.102,
+      "lift": 1.7,
+      "vericlaim_signal": "coverage (D3)"
+    },
+    {
+      "column": "BasePolicy",
+      "value": "Collision",
+      "n": 5962,
+      "fraud_rate": 0.073,
+      "lift": 1.22,
+      "vericlaim_signal": "coverage (D3)"
+    },
+    {
+      "column": "BasePolicy",
+      "value": "Liability",
+      "n": 5009,
+      "fraud_rate": 0.007,
+      "lift": 0.12,
+      "vericlaim_signal": "coverage (D3)"
+    },
+    {
+      "column": "PoliceReportFiled",
+      "value": "No",
+      "n": 14992,
+      "fraud_rate": 0.06,
+      "lift": 1.01,
+      "vericlaim_signal": "(not modelled)"
+    },
+    {
+      "column": "PoliceReportFiled",
+      "value": "Yes",
+      "n": 428,
+      "fraud_rate": 0.037,
+      "lift": 0.62,
+      "vericlaim_signal": "(not modelled)"
+    }
+  ]
+}
