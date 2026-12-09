@@ -101,9 +101,15 @@ def _nvidia_vision(path: Path) -> ImageFinding:
         "reasoning_effort": "low",
     }
     t0 = time.perf_counter()
-    for wait in (5, 15, 30, None):  # back off on overload / rate limit (shared free queue)
-        r = requests.post(os.getenv("LLM_BASE_URL") or NVIDIA_URL, json=payload, timeout=180,
-                          headers={"Authorization": f"Bearer {key}", "Accept": "application/json"})
+    for wait in (5, 15, 30, None):  # back off on overload / rate limit / dropped connection (shared free queue)
+        try:
+            r = requests.post(os.getenv("LLM_BASE_URL") or NVIDIA_URL, json=payload, timeout=180,
+                              headers={"Authorization": f"Bearer {key}", "Accept": "application/json"})
+        except (requests.ConnectionError, requests.Timeout):
+            if wait is None:
+                raise
+            time.sleep(wait if os.getenv("VERICLAIM_NO_SLEEP") != "1" else 0)
+            continue
         if r.status_code not in (429, 502, 503, 504) or wait is None:
             break
         time.sleep(wait if os.getenv("VERICLAIM_NO_SLEEP") != "1" else 0)

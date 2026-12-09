@@ -19,3 +19,5 @@ data/vehide/*
 report.md
 results/runs-vision/
 data/kaggle-fraud/
+results/vehide_run.log
+results/review-log.jsonl
