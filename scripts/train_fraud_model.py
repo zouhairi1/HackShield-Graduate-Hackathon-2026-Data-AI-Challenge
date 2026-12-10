@@ -6,6 +6,10 @@ Purpose (see README, "Fraud model on real labels"):
 The model is NOT used by the arbiter: the synthetic claims do not carry the Kaggle features
 (fault, base policy, driver profile...), so a model score would be unsupported by cited evidence.
 
+Fairness: the dataset holds personal attributes (Sex, Age, AgeOfPolicyHolder, MaritalStatus). The main
+models keep every column (reference numbers); the same models are retrained without these attributes and
+the flag rate by sex is reported for both, so the cost of removing them is measured.
+
 Split: temporal — train on 1994-1995, test on 1996 (no future leakage); the decision threshold is
 chosen on a validation part of the training years (stratified 20 %), never on the test year.
 
@@ -37,6 +41,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TARGET = "FraudFound_P"
 DROP = ["PolicyNumber", "RepNumber", "Year"]  # identifiers / split variable
 SEED = 42
+PERSONAL = ["Sex", "Age", "AgeOfPolicyHolder", "MaritalStatus"]  # protected / personal attributes
 
 
 def load(path: Path) -> pd.DataFrame:
@@ -144,6 +149,37 @@ def main() -> int:
               f"P/R/F1 {m['precision']}/{m['recall']}/{m['f1']} (t={m['threshold']}) | random 5-fold ROC-AUC "
               f"{m['random_5fold_roc_auc']['mean']}")
 
+    # same models without personal attributes; flag rate by sex for both variants (fairness check)
+    cat_np = [c for c in cat_cols if c not in PERSONAL]
+    num_np = [c for c in num_cols if c not in PERSONAL]
+    Xnp = lambda d: d[cat_np + num_np]
+    full = models(cat_cols, num_cols)
+    out["without_personal_attributes"] = {"removed": PERSONAL, "models": {}}
+    for name, pipe in models(cat_np, num_np).items():
+        pipe.fit(Xnp(train), train[TARGET])
+        t = best_threshold(val[TARGET].to_numpy(), pipe.predict_proba(Xnp(val))[:, 1])
+        pipe.fit(Xnp(train_all), train_all[TARGET])
+        p = pipe.predict_proba(Xnp(test))[:, 1]
+        m = scores(test[TARGET].to_numpy(), p, t)
+        cv = cross_val_score(pipe, Xnp(df), df[TARGET], scoring="roc_auc",
+                             cv=StratifiedKFold(5, shuffle=True, random_state=SEED))
+        m["random_5fold_roc_auc"] = {"mean": round(float(cv.mean()), 3), "std": round(float(cv.std()), 3)}
+        ref = full[name]
+        ref.fit(X(train), train[TARGET])
+        t_ref = best_threshold(val[TARGET].to_numpy(), ref.predict_proba(X(val))[:, 1])
+        ref.fit(X(train_all), train_all[TARGET])
+        p_ref = ref.predict_proba(X(test))[:, 1]
+        m["flag_rate_by_sex"] = {
+            "with_personal": {str(g): round(float((p_ref[(test.Sex == g).to_numpy()] >= t_ref).mean()), 3)
+                              for g in sorted(test.Sex.unique())},
+            "without_personal": {str(g): round(float((p[(test.Sex == g).to_numpy()] >= t).mean()), 3)
+                                 for g in sorted(test.Sex.unique())},
+            "fraud_rate": {str(g): round(float(test[TARGET][test.Sex == g].mean()), 3) for g in sorted(test.Sex.unique())}}
+        out["without_personal_attributes"]["models"][name] = m
+        print(f"[{name} without {'/'.join(PERSONAL)}] test 1996: ROC-AUC {m['roc_auc']} PR-AUC {m['pr_auc']} "
+              f"P/R/F1 {m['precision']}/{m['recall']}/{m['f1']} | random 5-fold {m['random_5fold_roc_auc']['mean']} "
+              f"| flag rate by sex {m['flag_rate_by_sex']}")
+
     out["red_flags"] = red_flags(df)
     res = ROOT / "results"
     res.mkdir(exist_ok=True)
@@ -166,6 +202,19 @@ def main() -> int:
     for n, m in out["models"].items():
         md += ["", f"Top features ({n}, permutation importance on PR-AUC): " +
                ", ".join(f"{x['feature']} ({x['importance']})" for x in m["top_features_permutation_pr_auc"])]
+    w = out["without_personal_attributes"]
+    md += ["", f"## Without personal attributes ({', '.join(w['removed'])})", "",
+           "Same models, same split and threshold rule, retrained without the personal attributes. "
+           "Flag rate by sex = share of test claims flagged, with all columns vs without personal attributes "
+           "(observed fraud rate by sex in the last column).", "",
+           "| Model | ROC-AUC | PR-AUC | Precision | Recall | F1 | Random 5-fold ROC-AUC | Flag rate by sex: all columns | Flag rate by sex: without personal | Fraud rate by sex |",
+           "|---|---|---|---|---|---|---|---|---|---|"]
+    fmt = lambda d: " · ".join(f"{k} {v:.1%}" for k, v in d.items())
+    for n, m in w["models"].items():
+        f = m["flag_rate_by_sex"]
+        md.append(f"| {n} | {m['roc_auc']} | {m['pr_auc']} | {m['precision']} | {m['recall']} | {m['f1']} | "
+                  f"{m['random_5fold_roc_auc']['mean']} ± {m['random_5fold_roc_auc']['std']} | "
+                  f"{fmt(f['with_personal'])} | {fmt(f['without_personal'])} | {fmt(f['fraud_rate'])} |")
     md += ["", "## Red flags: observed fraud rate (all years)", "",
            "| Column | Value | n | Fraud rate | Lift | VeriClaim signal |", "|---|---|---|---|---|---|"]
     md += [f"| {r['column']} | {r['value']} | {r['n']} | {r['fraud_rate']:.1%} | {r['lift']} | {r['vericlaim_signal']} |"

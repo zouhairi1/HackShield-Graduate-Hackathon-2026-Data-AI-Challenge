@@ -20,7 +20,7 @@ git clone -b BRANCH_elevate https://github.com/zouhairi1/HackShield-Graduate-Hac
 cd HackShield-Graduate-Hackathon-2026-Data-AI-Challenge
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1          # if blocked: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
-pip install -r requirements.txt       # pydantic, jsonschema, python-dotenv, pypdf, pytest
+pip install -r requirements.txt       # pydantic, jsonschema, python-dotenv, pypdf, pytest, streamlit, pandas
 ```
 
 Python 3.11 recommended (tested on 3.11.9).
@@ -47,7 +47,6 @@ Each claim writes `results/runs/<claim_id>/evidence-store.json`, `decision.json`
 ### Demo UI (Streamlit)
 
 ```powershell
-pip install -r requirements-optional.txt
 streamlit run app.py                  # opens http://localhost:8501
 ```
 
@@ -141,6 +140,14 @@ fraud rate, which supports VeriClaim's `early_claim` / `very_early_claim` signal
 precision: **fraud cannot be decided automatically from such scores** — it confirms our design, where fraud signals
 route a claim to a human (fraud review) and never reject it. The model is not wired into the arbiter: the synthetic
 claims do not carry these features, and every signal in a decision must cite evidence from the claim.
+
+**Fairness.** The dataset contains personal attributes (*Sex*, *Age*, *AgeOfPolicyHolder*, *MaritalStatus*), and the
+models above use them (Age is among the top features). We retrained the same models without them *(measured)*:
+gradient boosting keeps the same ranking quality (ROC-AUC **0.762** vs 0.763, PR-AUC 0.144 vs 0.142, 5-fold 0.819), and
+the gap between men and women in flagged claims shrinks (flagged men / flagged women: ×1.39 → ×1.17, observed fraud rate
+ratio ×1.32). Removing them costs nothing, so a production model must be trained without personal attributes, and
+then audited for proxies (other columns can still carry the same information). VeriClaim's own fraud score uses no
+personal attribute: only claim evidence (dates, amounts, damage, documents).
 Full tables: [results/fraud_model_metrics.md](results/fraud_model_metrics.md).
 
 ### Image agent on real photos — VehiDE *(measured)*
@@ -267,7 +274,9 @@ contracts/            EvidenceStore JSON schema (starter kit)
 
 - The offline SVG reader relies on the synthetic annotations of the kit images; it is not real perception
   (real photos go to the vision model, or to human review if none is available).
-- Fraud weights are hand-set and frozen; no model trained on real fraud labels yet.
+- Fraud weights are hand-set and frozen; the Kaggle model validates the red flags but does not calibrate the weights.
+- The Kaggle fraud model was trained with personal attributes (sex, age, marital status); removing them costs nothing
+  (measured above), so a production version must drop them and be audited for proxy variables.
 - The perturbed split is partly circular (same authors for rules and labels); the held-out split is small (18 claims)
   and, after fixing its errors, is no longer independent — a new unseen set would be needed for a fresh measure.
 - BM25 only ranks the clauses; which clause is cited is decided by the rules. The contract has 5 clauses.

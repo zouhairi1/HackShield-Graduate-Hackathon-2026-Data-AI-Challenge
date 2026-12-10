@@ -482,6 +482,14 @@ Référence (tout signaler) : précision 0,052. Variables les plus utiles : resp
 d'adresse récent, type de police. Les sinistres survenus moins de 15 jours après la souscription présentent 1,2 à 2,7
 fois le taux de fraude moyen, ce qui \textbf{confirme empiriquement} nos signaux « sinistre précoce ».
 
+\textbf{Équité} \mes. Ce jeu contient des attributs personnels (sexe, âge, situation familiale) et les modèles
+ci-dessus les utilisent (l'âge fait partie des variables utiles). Réentraîné sans eux, le gradient boosting garde la
+même qualité (ROC-AUC 0,762 contre 0,763, PR-AUC 0,144 contre 0,142) et l'écart entre hommes et femmes parmi les
+dossiers signalés diminue (rapport hommes/femmes ×1,39 → ×1,17, pour un taux de fraude observé ×1,32). Les retirer ne
+coûte rien : un modèle en production doit être entraîné sans attributs personnels, puis audité pour les variables qui
+les remplacent indirectement. Le score de fraude de VeriClaim n'utilise aucun attribut personnel, seulement des preuves
+du dossier (dates, montants, dommages, pièces).
+
 \keybox{Conclusion}{Même le meilleur modèle n'atteint que 10\,\% de précision : la fraude ne peut pas être décidée
 automatiquement. Le score déclenche une revue humaine, jamais un refus. Le modèle n'est pas branché sur l'arbitre :
 les dossiers VeriClaim ne contiennent pas ces variables, et chaque signal d'une décision doit citer une preuve du dossier.}
@@ -493,7 +501,7 @@ les dossiers VeriClaim ne contiennent pas ces variables, et chaque signal d'une 
 \item \textbf{Exactitude} : 100\,\% sur les jeux fourni et perturbé ; \textbf{77,8\,\%} sur le held-out indépendant (premier passage), 100\,\% après correction.
 \item \textbf{Taux de revue} : environ 50\,\%, par construction (la moitié des cas de test sont dégradés ou suspects). Sur les dossiers propres du jeu perturbé, 18/18 sont décidés automatiquement avec le montant exact.
 \item \textbf{Sécurité} : aucune décision automatique erronée sur les jeux fourni et perturbé. Les erreurs du held-out officiel sont surtout des faux négatifs de fraude (HO-014, HO-015), aujourd'hui corrigés et couverts par des tests.
-\item \textbf{Cas toujours envoyés à un humain} : police inconnue, pièce manquante ou illisible, image non lue par un modèle, contradiction, confiance inférieure à 0,7.
+\item \textbf{Cas toujours envoyés à un humain} : police inconnue, pièce manquante ou illisible, photo réelle sans modèle de vision disponible, contradiction, confiance inférieure à 0,7.
 \end{itemize}
 
 \begin{figure}[H]
@@ -527,6 +535,8 @@ Indisponibilité du modèle & 3 nouvelles tentatives (5 / 15 / 30 s), puis repli
 \item Le held-out est petit (18 cas) et n'est plus indépendant après correction ; il faudrait un nouveau jeu inédit.
 \item Le jeu perturbé est partiellement circulaire (mêmes auteurs pour les règles et les labels).
 \item Poids de fraude fixés à la main ; le modèle Kaggle sert de validation, pas de calibration.
+\item Le modèle Kaggle a été entraîné avec le sexe, l'âge et la situation familiale ; sans eux il est aussi bon (section 10) : une version en production doit les retirer.
+\item Hors ligne, l'agent image lit l'annotation texte des images SVG synthétiques : c'est un raccourci propre à ces données, pas une vraie perception. Les vraies photos passent par le modèle de vision (mêmes 4/4 sur les PNG), sinon le dossier part en revue humaine.
 \item Contrat de 5 clauses : BM25 classe les clauses, mais le choix de la clause reste une règle.
 \item Pas de PDF scannés (OCR), pas d'audio, pas de projet de lettre (optionnel dans le sujet).
 \end{itemize}

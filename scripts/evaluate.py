@@ -105,7 +105,8 @@ def metrics(rows: list[dict]) -> dict:
         "review_recall": round(review_caught / len(exp_review), 3) if exp_review else None,
         "invalid_citation_rate": round(sum(bool(r["citation_problems"]) for r in rows) / n, 3),
         "rejected_decisions": sum(r["status"] == "rejected" for r in rows),
-        "eligible_amount_exact": f"{sum(same_amount(r) for r in amount_rows)}/{len(amount_rows)}",
+        "eligible_amount_exact": (f"{sum(same_amount(r) for r in amount_rows)}/{len(amount_rows)}" if amount_rows
+                                  else "n/a (no expected amount in these labels)"),
         "extraction_exact_match": {
             "estimate_amount": f"{sum(r['extracted_amount'] == 1850 for r in extr)}/{len(extr)}",
             "estimate_date": f"{sum(r['extracted_date'] == '2026-11-18' for r in extr)}/{len(extr)}"},

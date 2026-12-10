@@ -3,3 +3,5 @@ jsonschema>=4.20
 python-dotenv>=1.0
 pypdf>=4.0
 pytest>=8.0
+streamlit>=1.50   # demo UI (app.py), also used by Streamlit Community Cloud
+pandas>=2.0

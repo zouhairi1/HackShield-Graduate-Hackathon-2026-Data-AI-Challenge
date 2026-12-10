@@ -13,6 +13,15 @@ Top features (logistic_regression, permutation importance on PR-AUC): Fault (0.0
 
 Top features (gradient_boosting, permutation importance on PR-AUC): Fault (0.0674), AddressChange_Claim (0.0456), BasePolicy (0.0395), Age (0.0306), Deductible (0.0279), PolicyType (0.0041), AgeOfVehicle (0.0034), Make (0.0014)
 
+## Without personal attributes (Sex, Age, AgeOfPolicyHolder, MaritalStatus)
+
+Same models, same split and threshold rule, retrained without the personal attributes. Flag rate by sex = share of test claims flagged, with all columns vs without personal attributes (observed fraud rate by sex in the last column).
+
+| Model | ROC-AUC | PR-AUC | Precision | Recall | F1 | Random 5-fold ROC-AUC | Flag rate by sex: all columns | Flag rate by sex: without personal | Fraud rate by sex |
+|---|---|---|---|---|---|---|---|---|---|
+| logistic_regression | 0.736 | 0.095 | 0.089 | 0.385 | 0.144 | 0.803 ± 0.009 | Female 10.2% · Male 15.9% | Female 21.0% · Male 22.9% | Female 4.1% · Male 5.4% |
+| gradient_boosting | 0.762 | 0.144 | 0.103 | 0.69 | 0.18 | 0.819 ± 0.004 | Female 21.9% · Male 30.4% | Female 30.4% · Male 35.7% | Female 4.1% · Male 5.4% |
+
 ## Red flags: observed fraud rate (all years)
 
 | Column | Value | n | Fraud rate | Lift | VeriClaim signal |
