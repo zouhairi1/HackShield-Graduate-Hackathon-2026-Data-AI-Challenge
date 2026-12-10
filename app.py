@@ -810,7 +810,10 @@ def page_queue(live: bool) -> None:
                 REVIEW_LOG.parent.mkdir(exist_ok=True)
                 with open(REVIEW_LOG, "a", encoding="utf-8") as f:
                     f.write(json.dumps(entry, ensure_ascii=False) + "\n")
-                st.success(f"Enregistré : {action} → {DECISION[entry['final_decision']][0]}")
+                ss.review_saved = f"Enregistré : {action} → {DECISION[entry['final_decision']][0]}"
+                st.rerun()  # redraw the queue table, the « Traités » card and the last-review line
+    if ss.get("review_saved"):
+        st.success(ss.pop("review_saved"))
     if cid in done:
         r = done[cid]
         st.caption(f"Dernière revue : {r['time']} · {r['reviewer']} · {r['action']} → {r['final_decision']} · {r['reason']}")
