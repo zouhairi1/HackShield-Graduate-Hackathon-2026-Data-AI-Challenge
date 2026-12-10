@@ -4,6 +4,7 @@ Prototype that processes an **automobile insurance claim** and produces an **exp
 `covered`, `not_covered`, or `undetermined` sent to **human review** / **fraud review**, with an explainable fraud-risk
 score and verified citations of evidence and contract clauses.
 
+- **Live demo (no install):** https://hackshield-graduate-hackathon-2026-data-ai-challenge-aw4hpuxcy.streamlit.app/ — offline mode, same results as a local run
 - Branch: `BRANCH_elevate` · Team: **elevate** (Omar Zouhairi, Lina Azougagh)
 - Runs **without GPU and without API key** (all required cases pass offline). An optional vision model
   (Kimi K3.1 Pro via NVIDIA, or Claude) analyses real photos.
@@ -49,6 +50,9 @@ Each claim writes `results/runs/<claim_id>/evidence-store.json`, `decision.json`
 ```powershell
 streamlit run app.py                  # opens http://localhost:8501
 ```
+
+The same interface is deployed on Streamlit Community Cloud: **https://hackshield-graduate-hackathon-2026-data-ai-challenge-aw4hpuxcy.streamlit.app/** (offline mode, no API key; the
+review log there is temporary).
 
 The interface is in French, with 6 pages:
 
