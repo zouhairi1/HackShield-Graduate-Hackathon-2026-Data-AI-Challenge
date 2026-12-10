@@ -31,9 +31,30 @@ def _infer_type(description: str) -> str | None:
     return None
 
 
+class ClaimsFileError(ValueError):
+    """The claims file itself cannot be used (missing, not JSON, wrong shape)."""
+
+
 def load_claims(path: str | Path) -> list[dict[str, Any]]:
-    data = json.loads(Path(path).read_text(encoding="utf-8"))
-    return data if isinstance(data, list) else [data]
+    path = Path(path)
+    if not path.is_file():
+        raise ClaimsFileError(f"claims file not found: {path}")
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (json.JSONDecodeError, UnicodeDecodeError) as e:
+        raise ClaimsFileError(f"claims file is not valid JSON: {path} ({e})") from e
+    claims = data if isinstance(data, list) else [data]
+    if not all(isinstance(c, dict) for c in claims):
+        raise ClaimsFileError(f"claims file must hold a claim object or a list of claim objects: {path}")
+    return claims
+
+
+def _declared_on(value: Any) -> date | None:
+    """Day the claim was declared (ISO date or datetime), or None when absent or unreadable."""
+    try:
+        return date.fromisoformat(str(value)[:10]) if value else None
+    except ValueError:
+        return None
 
 
 def normalize(raw: dict[str, Any], base_dir: Path) -> tuple[Claim, list[PipelineError]]:
@@ -59,10 +80,15 @@ def normalize(raw: dict[str, Any], base_dir: Path) -> tuple[Claim, list[Pipeline
         err("incident date is missing", "incident.date")
     else:
         try:
-            date.fromisoformat(incident_date)
-        except ValueError:
+            d = date.fromisoformat(incident_date)
+        except (ValueError, TypeError):
             err(f"incident date '{incident_date}' is not ISO-8601", "incident.date")
             incident_date = None
+        else:
+            declared = _declared_on(raw.get("declared_at"))
+            if declared and d > declared:
+                err(f"incident date {incident_date} is after the declaration date {declared}", "incident.date")
+                incident_date = None
     if amount is None:
         err("declared amount is missing")
     elif not isinstance(amount, (int, float)) or amount < 0:

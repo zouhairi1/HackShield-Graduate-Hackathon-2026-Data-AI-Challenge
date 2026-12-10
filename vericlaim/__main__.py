@@ -2,11 +2,12 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
 
-from .ingest import load_claims
+from .ingest import ClaimsFileError, load_claims
 from .pipeline import DEFAULT_CONTRACT, DEFAULT_POLICIES, process, write
 
 
@@ -23,8 +24,13 @@ def main() -> None:
     args = ap.parse_args()
 
     path = Path(args.claims)
+    try:
+        claims = load_claims(path)
+    except ClaimsFileError as e:
+        print(f"error: {e}", file=sys.stderr)
+        sys.exit(2)
     print(f"{'claim':<14}{'decision':<14}{'route':<14}{'rule':<6}{'fraud':<14}{'amount':>8}  citations")
-    for raw in load_claims(path):
+    for raw in claims:
         if args.only and raw.get("claim_id") != args.only:
             continue
         store, dec, meta = process(raw, path.parent, Path(args.policies), Path(args.contract))

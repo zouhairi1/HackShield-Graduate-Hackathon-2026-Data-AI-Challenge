@@ -293,7 +293,7 @@ Fraude & score additif de signaux pondérés, chacun citant ses preuves ; seuils
 Fraude (étude) & régression logistique et gradient boosting (scikit-learn) sur données Kaggle \\
 Orchestration & graphe fixe, 4 spécialistes en parallèle (\code{ThreadPoolExecutor}), temps par étape \\
 Interface & Streamlit : analyse, file de revue humaine, métriques \\
-Qualité & pytest : 31 tests, fournisseurs de vision simulés, aucune clé requise \\
+Qualité & pytest : 36 tests, fournisseurs de vision simulés, aucune clé requise \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -305,6 +305,7 @@ Qualité & pytest : 31 tests, fournisseurs de vision simulés, aucune clé requi
 \item \textbf{Format des citations} : le schéma exige des identifiants \code{ev-…} alors que les résultats attendus citent \code{C-01}. Les clauses sont donc stockées comme preuves \code{ev-contract-c-01…} ; une décision liste ses \code{evidence\_ids} et ses \code{clause\_ids}.
 \item \textbf{Deux formats de dossier} (exemple et pack synthétique) : un normaliseur unique.
 \item \textbf{Police \code{POL-SYN-001} absente} de \code{policies.json} : dossier invalide, revue humaine (D1) au lieu d'un plantage.
+\item \textbf{Entrées invalides} : un fichier de dossiers absent ou non JSON donne un message \code{error:} et le code de sortie 2, sans trace Python ; un sinistre daté après la déclaration (\code{declared\_at}) est une entrée invalide (D1, revue humaine) ; un dossier sans pièce jointe n'est jamais payé automatiquement, il n'est refusé automatiquement que si le formulaire et la police suffisent à prouver la non-couverture (ex. CLM-HO-008).
 \item \textbf{Le « PDF » est un \code{.txt} et les images sont en SVG} : support \code{.txt}/\code{.pdf} ; images converties en PNG pour la vision.
 \item \textbf{CLM-SYN-004} : devis de carrosserie joint à une panne moteur. Rien n'étant payable, les contradictions sont enregistrées comme signaux \emph{informatifs} : risque faible, comme attendu par le kit.
 \item \textbf{EvidenceStore étendu} de façon compatible : \code{provenance}, \code{signal\_details}, \code{issue\_details}, \code{risk}, \code{errors}.
@@ -572,7 +573,7 @@ git clone -b BRANCH_elevate https://github.com/zouhairi1/HackShield-Graduate-Hac
 cd HackShield-Graduate-Hackathon-2026-Data-AI-Challenge
 python -m venv .venv ; .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt -r requirements-optional.txt
-python -m pytest -q                                          # 31 tests
+python -m pytest -q                                          # 36 tests
 python -m vericlaim run data/synthetic-dataset/claims.json   # 4 cas obligatoires
 python scripts/evaluate.py                                   # fourni + perturbé + held-out
 streamlit run app.py                                         # interface

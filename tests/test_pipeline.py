@@ -73,6 +73,38 @@ def test_missing_attachment_file():
     assert any(e.code == "invalid_input" for e in store.errors)
 
 
+def test_no_attachments_rule():
+    """No documents: never paid automatically; refused automatically only when the form + policy alone prove it."""
+    raw = base_claim()
+    raw["attachments"] = []
+    _, dec, _ = run(raw=raw)
+    assert dec.route == "human_review" and dec.decision != "covered"
+    raw["incident"]["date"] = "2020-01-01"
+    _, dec, _ = run(raw=raw)
+    assert (dec.rule, dec.decision, dec.route) == ("D2", "not_covered", "automatic")
+
+
+def test_incident_after_declaration_is_invalid_input():
+    raw = base_claim()
+    raw["declared_at"] = "2026-06-01T10:00:00Z"
+    raw["incident"]["date"] = "2030-06-01"
+    store, dec, _ = run(raw=raw)
+    assert dec.rule == "D1" and dec.route == "human_review"
+    assert any(e.code == "invalid_input" and "after the declaration date" in e.message for e in store.errors)
+
+
+@pytest.mark.parametrize("content", [None, "{not json", "[1, 2]"])
+def test_cli_bad_claims_file_clean_error(tmp_path, content):
+    import subprocess
+    import sys
+    f = tmp_path / "claims.json"
+    if content is not None:
+        f.write_text(content, encoding="utf-8")
+    r = subprocess.run([sys.executable, "-m", "vericlaim", "run", str(f), "--out", str(tmp_path / "out")],
+                       capture_output=True, text=True, cwd=Path(__file__).resolve().parents[1])
+    assert r.returncode == 2 and r.stderr.startswith("error:") and "Traceback" not in r.stderr
+
+
 def test_date_outside_policy_period():
     raw = base_claim()
     raw["incident"]["date"] = "2027-02-01"

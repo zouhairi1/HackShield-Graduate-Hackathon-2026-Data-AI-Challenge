@@ -39,7 +39,7 @@ python -m vericlaim run data/synthetic-dataset/claims.json --only CLM-SYN-003
 python -m vericlaim run data/sample-claim/claim.json
 
 # tests and full evaluation (provided + 49 perturbed + 18 held-out cases)
-python -m pytest -q                   # 31 tests
+python -m pytest -q                   # 36 tests
 python scripts/evaluate.py            # provided + perturbed + held-out -> results/metrics.md, metrics.json, example-decision.json
 ```
 
@@ -234,6 +234,11 @@ When nothing can be paid (D2/D3) the signals are still reported but marked infor
 error state and the claim goes to human review (0 crash on the 71 test claims). An unexpected bug in the core steps
 (reception, arbiter, citation validator) would still stop it.
 
+- An unusable claims file (missing, not JSON, wrong shape) gives a one-line `error:` message and exit code 2, not a traceback.
+- An incident dated after the claim's `declared_at` is `invalid_input` → human review (D1), not a D2 refusal.
+- A claim with no attachments is never paid automatically. It is refused automatically only when the form and the
+  policy alone prove non-coverage (outside the period, excluded event, e.g. CLM-HO-008); otherwise it goes to human review.
+
 ## 5. Modifications to the starter project and choices
 
 | Starter-kit issue | Our handling |
@@ -267,7 +272,7 @@ No personal data, no API key and no third-party dataset are committed.
 ```text
 app.py                Streamlit demo (analyse, review queue, metrics)
 vericlaim/            pipeline package (models, ingest, agents/, consistency, fraud, arbiter, citations, pipeline, CLI)
-tests/                pytest suite, 31 tests (required cases, perturbations, traceability, providers mocked, regressions)
+tests/                pytest suite, 36 tests (required cases, perturbations, traceability, providers mocked, regressions)
 scripts/              perturb.py, evaluate.py, smoke_vision.py, train_fraud_model.py, eval_vehide.py
 data/perturbed/       generated test split          data/vision-cache/   recorded model outputs (replay)
 data/team-cases/      held-out split (independent labels)
