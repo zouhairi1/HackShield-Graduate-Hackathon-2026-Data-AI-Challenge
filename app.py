@@ -285,6 +285,20 @@ div[class*="st-key-clauses"] summary span[role="img"]{color:var(--ok) !important
 div[data-testid="stForm"]{background:#fff; border-radius:18px; padding:1.2rem 1.3rem; border-color:var(--line);}
 div[data-testid="stExpander"] details{background:#fff; border-radius:14px;}
 .stButton button, .stFormSubmitButton button{font-weight:650; border-radius:10px;}
+/* cards adapt to their own width (sidebar open, laptop screens, zoom), not only to the window */
+.vc-card{container-type:inline-size;}
+.vc-src{min-width:0;} .vc-src > div{min-width:0;} .vc-src-n, .vc-src-s{white-space:nowrap;}
+@container (max-width:540px){
+  .vc-srcs{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .vc-fraud{grid-template-columns:1fr; justify-items:stretch;}
+  .vc-sigs{border-left:none; padding-left:0; border-top:1px solid var(--line); padding-top:.8rem;}
+  .vc-visual{grid-template-columns:1fr;}
+  .vc-dec{grid-template-columns:1fr;}
+  .vc-dec-r{border-left:none; padding-left:0; border-top:1px solid var(--line); padding-top:.8rem;}
+  .vc-dec-v, .vc-code{padding-left:0;}
+  .vc-gauge svg{display:block; margin:0 auto;}
+}
+@container (max-width:280px){ .vc-srcs{grid-template-columns:1fr;} }
 @media (max-width:1100px){ .vc-kpis{grid-template-columns:repeat(2,minmax(0,1fr));} .vc-srcs{grid-template-columns:repeat(2,1fr);}
   .vc-fraud, .vc-visual, .vc-dec{grid-template-columns:1fr;} .vc-steps{flex-wrap:wrap;} .vc-step-line{display:none;} }
 </style>
@@ -543,11 +557,11 @@ def claim_view(res: dict, raw: dict, base_dir: Path, expected: dict | None = Non
         r_label, r_tone, r_icon = ROUTE[dec["route"]]
         amount = (f'<div class="vc-amount">Montant éligible : <b>{eur(dec["eligible_amount_eur"])}</b></div>'
                   if dec["eligible_amount_eur"] is not None else "")
-        ui(f'<div class="vc-card vc-dec"><div><div class="vc-card-h">{ic("help")} Décision proposée</div>'
+        ui(f'<div class="vc-card"><div class="vc-dec"><div><div class="vc-card-h">{ic("help")} Décision proposée</div>'
            f'<div class="vc-dec-v">{d_label}</div><div class="vc-code">{esc(dec["decision"])} · confiance '
            f'{dec.get("confidence", 0):.2f}</div></div>'
            f'<div class="vc-dec-r"><div class="vc-mini">Orientation</div><div class="vc-route {r_tone}">{ic(r_icon)} {r_label}</div>'
-           f'<span class="vc-rule">Règle : <b>{esc(dec["rule"])}</b></span>{amount}</div></div>')
+           f'<span class="vc-rule">Règle : <b>{esc(dec["rule"])}</b></span>{amount}</div></div></div>')
 
         k_label, k_tone = RISK.get(dec["fraud_risk"], (dec["fraud_risk"], "neutral"))
         sigs = sorted(dec["fraud_signals"], key=lambda s: (s["informational"], -s["weight"]))
@@ -646,7 +660,7 @@ def page_home(live: bool) -> None:
     kpi_row([
         kpi("Cas obligatoires", f"{prov.get('n_claims', 4)}/{prov.get('n_claims', 4)}", "décision et orientation correctes",
             "task_alt", "ok"),
-        kpi("Held-out officiel", f"{first.get('decision_and_route_accuracy', 0) * 100:.1f} %",
+        kpi("Held-out indépendant", f"{first.get('decision_and_route_accuracy', 0) * 100:.1f} %",
             f"{first.get('n_claims', 18)} cas étiquetés par Lina", "flag", "info"),
         kpi("Modèle fraude", f"{fraud.get('roc_auc', 0):.3f}", "ROC-AUC · 15 420 vrais sinistres", "shield", "risk"),
         kpi("Vision réelle", f"{veh.get('damage_detection', {}).get('recall_damage_present_true', 0) * 100:.0f} %",
@@ -805,7 +819,7 @@ def page_metrics() -> None:
     kpi_row([
         kpi("Cas fournis", pct(prov.get("decision_and_route_accuracy")),
             f"{prov.get('n_claims', '—')} cas obligatoires · décision et orientation", "task_alt", "ok"),
-        kpi("Held-out (officiel)", f"{first.get('decision_and_route_accuracy', 0) * 100:.1f} %",
+        kpi("Held-out · 1er passage", f"{first.get('decision_and_route_accuracy', 0) * 100:.1f} %",
             f"{first.get('n_claims', '—')} cas · 1er passage, avant correction", "flag", "info"),
         kpi("Robustesse", pct(pert.get("decision_and_route_accuracy")), f"{pert.get('n_claims', '—')} cas perturbés",
             "shield_with_heart", "ok"),

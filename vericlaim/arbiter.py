@@ -104,11 +104,12 @@ def decide(store: EvidenceStore) -> Decision:
     declared, estimate = f_amt.attributes["amount_eur"], d_amt.attributes["amount_eur"]
     base = min(declared, estimate)
     amount = max(0.0, base - p_ded.attributes["deductible_eur"])
-    ids = _ids(f_date, p_period, f_type, p_cov, d_amt, p_ded) + [damaged[0].evidence_id]
+    ids = _ids(f_date, p_period, f_type, p_cov, f_amt, d_amt, p_ded) + [damaged[0].evidence_id]
     return _decision(store, "D7", "covered", "automatic", ids, ["C-01", "C-05"],
                      f"Collision on {f_date.attributes['incident_date']} [{f_date.evidence_id}] within the policy "
                      f"period [{p_period.evidence_id}] and covered [{p_cov.evidence_id}]; damage visible "
                      f"[{damaged[0].evidence_id}] and consistent with the estimate [{d_amt.evidence_id}] "
-                     f"[{clause_evidence_id('C-01')}]. Eligible amount = {base:g} EUR minus deductible "
+                     f"[{clause_evidence_id('C-01')}]. Eligible amount = min(declared {declared:g} EUR [{f_amt.evidence_id}], "
+                     f"estimate {estimate:g} EUR) = {base:g} EUR minus deductible "
                      f"{p_ded.attributes['deductible_eur']:g} EUR [{p_ded.evidence_id}] = {amount:g} EUR "
                      f"[{clause_evidence_id('C-05')}].", amount=amount)

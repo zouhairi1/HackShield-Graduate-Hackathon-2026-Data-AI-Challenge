@@ -39,7 +39,7 @@ python -m vericlaim run data/synthetic-dataset/claims.json --only CLM-SYN-003
 python -m vericlaim run data/sample-claim/claim.json
 
 # tests and full evaluation (provided + 49 perturbed + 18 held-out cases)
-python -m pytest -q                   # 29 tests
+python -m pytest -q                   # 30 tests
 python scripts/evaluate.py            # provided + perturbed + held-out -> results/metrics.md, metrics.json, example-decision.json
 ```
 
@@ -102,7 +102,7 @@ so the with-vision results are reproducible by anyone.
 
 Same 4/4 with the vision model (Kimi K3.1 Pro on the PNG images).
 
-| Metric | Provided (4) | Perturbed (49) | **Held-out (18) — official, first run** | Held-out after fixes |
+| Metric | Provided (4) | Perturbed (49) | **Held-out (18) — independent, first run** | Held-out after fixes |
 |---|---|---|---|---|
 | Decision + routing accuracy | 100 % | 100 % | **77.8 %** | 100 % |
 | Required clause recall | 100 % | 100 % | **72.2 %** | 100 % |
@@ -113,7 +113,7 @@ Same 4/4 with the vision model (Kimi K3.1 Pro on the PNG images).
 
 **Held-out split** ([data/team-cases/](data/team-cases/README.md)): 18 claims whose expected outcomes were written by a
 team member who did not write the rules, from the contract and policies only, before the first run. The **first run is
-the official result** (frozen in [results/metrics-before-fixes.md](results/metrics-before-fixes.md)). We then fixed the
+the reported result** (frozen in [results/metrics-before-fixes.md](results/metrics-before-fixes.md)). We then fixed the
 4 errors it revealed (declared amount lower than the estimate treated as ambiguous; frontal declaration vs lateral
 damage not detected; incident 4 days after policy start not escalated; two conflicting estimates not compared) and the
 clause cited for non-mechanical uncovered events. "After fixes" is no longer an independent measure — it shows the
@@ -165,6 +165,7 @@ VehiDE validation photos (seed 0) and compares it with the human annotations (7 
 | Description names an annotated damage type | 87 % (broken glass 93 %, scratch 82 %, dent 78 %, hole 42 %) |
 | Severe classes (missing part, broken glass, hole) rated moderate/severe | 82.6 % (46 photos) |
 | Tokens per photo | ~2,000 input / ~195 output · $0 (NVIDIA trial credits) |
+| Cost with Claude Opus 5.5 *(estimated)* | ≈ $0.008–0.012 per photo: tokens measured with Kimi (1,300–2,000 in / 110–230 out) × Claude Opus 5.5 list price ($4 / $20 per million tokens); Claude's own token count can differ |
 | Latency per photo (free shared queue) | 22–27 s when idle, mean 74 s / p95 148 s under load |
 
 What it means for decisions: a "no damage" or inconclusive answer never pays automatically — it raises
@@ -229,7 +230,9 @@ When nothing can be paid (D2/D3) the signals are still reported but marked infor
 ### Error states
 
 `invalid_input` · `low_quality` · `extraction_failed` · `citation_invalid` · `needs_human_review` — all recorded in
-`evidence-store.json` / `trace.json`; the pipeline always finishes.
+`evidence-store.json` / `trace.json`. A crashing agent or an unreadable file never stops the pipeline: it becomes an
+error state and the claim goes to human review (0 crash on the 71 test claims). An unexpected bug in the core steps
+(reception, arbiter, citation validator) would still stop it.
 
 ## 5. Modifications to the starter project and choices
 
@@ -264,7 +267,7 @@ No personal data, no API key and no third-party dataset are committed.
 ```text
 app.py                Streamlit demo (analyse, review queue, metrics)
 vericlaim/            pipeline package (models, ingest, agents/, consistency, fraud, arbiter, citations, pipeline, CLI)
-tests/                pytest suite, 29 tests (required cases, perturbations, traceability, providers mocked, regressions)
+tests/                pytest suite, 30 tests (required cases, perturbations, traceability, providers mocked, regressions)
 scripts/              perturb.py, evaluate.py, smoke_vision.py, train_fraud_model.py, eval_vehide.py
 data/perturbed/       generated test split          data/vision-cache/   recorded model outputs (replay)
 data/team-cases/      held-out split (independent labels)

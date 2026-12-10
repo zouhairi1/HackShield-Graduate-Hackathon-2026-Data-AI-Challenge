@@ -165,6 +165,16 @@ def test_unsupported_amount_rejected():
     assert any("not supported" in p for p in validate(bad, store))
 
 
+def test_covered_must_cite_declared_amount():
+    """D7 pays min(declared, estimate) - deductible: the declared amount must be cited, not read behind the citations."""
+    store, dec, _ = run("CLM-SYN-001")
+    assert "ev-form-declared-amount" in dec.citations.evidence_ids
+    bad = dec.model_copy(deep=True)
+    bad.citations.evidence_ids.remove("ev-form-declared-amount")
+    bad.explanation = bad.explanation.replace(" [ev-form-declared-amount]", "")
+    assert any("declared_amount" in p for p in validate(bad, store))
+
+
 def test_blind_arbiter_same_decision_without_raw_files(tmp_path):
     """Run the arbiter on a serialized EvidenceStore after the raw files are gone."""
     sample = ROOT / "data" / "sample-claim"

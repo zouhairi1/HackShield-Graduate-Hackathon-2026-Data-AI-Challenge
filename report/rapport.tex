@@ -135,7 +135,7 @@ ne voit jamais les pièces brutes, décide par des règles explicites ; un \text
 toute décision qui cite une preuve inexistante ou qui ne la soutient pas.
 
 \vspace{4pt}
-\noindent\kpi{4/4}{cas obligatoires}\hfill\kpi{49/49}{cas perturbés}\hfill\kpi{77,8\,\%}{held-out officiel\\(labels indépendants)}\hfill\kpi{0\,\%}{citations invalides}
+\noindent\kpi{4/4}{cas obligatoires}\hfill\kpi{49/49}{cas perturbés}\hfill\kpi{77,8\,\%}{held-out indépendant\\(premier passage)}\hfill\kpi{0\,\%}{citations invalides}
 \par\vspace{6pt}
 \noindent\kpi{92\,\%}{dommages détectés\\100 vraies photos}\hfill\kpi{0,763}{ROC-AUC fraude\\15\,420 vrais sinistres}\hfill\kpi{$\approx$5\,ms}{par dossier\\hors ligne}\hfill\kpi{0\,\$}{sans clé API}
 \par\vspace{8pt}
@@ -143,7 +143,7 @@ toute décision qui cite une preuve inexistante ou qui ne la soutient pas.
 \keybox{Points forts}{%
 \begin{itemize}
 \item \textbf{Traçabilité vérifiée automatiquement} : 0 citation invalide sur 71 dossiers ; une citation inventée rend la décision \emph{rejetée}.
-\item \textbf{Évaluation honnête} : un jeu \emph{held-out} étiqueté par une coéquipière qui n'a pas écrit les règles ; le premier passage (77,8\,\%) reste le résultat officiel, les 4 erreurs sont analysées puis corrigées.
+\item \textbf{Évaluation honnête} : un jeu \emph{held-out} étiqueté par une coéquipière qui n'a pas écrit les règles ; le premier passage (77,8\,\%) reste le résultat retenu, les 4 erreurs sont analysées puis corrigées.
 \item \textbf{Mesures sur données réelles} : modèle de fraude sur 15\,420 sinistres (Kaggle) et agent vision sur 100 photos VehiDE.
 \item \textbf{Humain dans la boucle} : la fraude n'est jamais une conclusion automatique ; portail de revue avec motif obligatoire.
 \item \textbf{Reproductible sans clé API} : pipeline déterministe, réponses du modèle de vision enregistrées et rejouables.
@@ -220,7 +220,7 @@ aveugle aux pièces brutes, portail de revue et tableau de bord d'évaluation.
 \draw[arr] (de) -- (rt);
 \node[font=\footnotesize\color{muted},below=1mm of ar,align=center] {copie de l'EvidenceStore\\uniquement};
 \end{tikzpicture}
-\caption{Graphe fixe et déterministe : une erreur d'agent devient un état, le graphe va toujours jusqu'au bout.}
+\caption{Graphe fixe et déterministe : une erreur d'agent ou une pièce illisible devient un état, le graphe va jusqu'au bout (aucun arrêt sur les 71 dossiers de test).}
 \end{figure}
 
 \textbf{Spécialistes.} Le \emph{formulaire} produit date, type, montant déclaré, description et zone ; le \emph{devis}
@@ -293,7 +293,7 @@ Fraude & score additif de signaux pondérés, chacun citant ses preuves ; seuils
 Fraude (étude) & régression logistique et gradient boosting (scikit-learn) sur données Kaggle \\
 Orchestration & graphe fixe, 4 spécialistes en parallèle (\code{ThreadPoolExecutor}), temps par étape \\
 Interface & Streamlit : analyse, file de revue humaine, métriques \\
-Qualité & pytest : 29 tests, fournisseurs de vision simulés, aucune clé requise \\
+Qualité & pytest : 30 tests, fournisseurs de vision simulés, aucune clé requise \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -332,7 +332,7 @@ Perturbé & 49 & 20 familles : date hors période, pièce supprimée, fichier il
 \item Les 18 situations sont rédigées sans les réponses.
 \item Lina Azougagh, qui n'a pas écrit les règles, écrit les labels \textbf{uniquement à partir du contrat et des polices}, \textbf{avant} toute exécution.
 \item Règles et seuils figés ; une seule exécution ; les labels ne sont jamais modifiés après coup.
-\item Le premier passage est le \textbf{résultat officiel} (\code{results/metrics-before-fixes.md}). Les corrections qui suivent sont rapportées à part, car le jeu n'est alors plus inédit.
+\item Le premier passage est le \textbf{résultat retenu} (\code{results/metrics-before-fixes.md}). Les corrections qui suivent sont rapportées à part, car le jeu n'est alors plus inédit.
 \end{enumerate}}
 
 \textbf{Tests unitaires} (29, sans clé API) : les 4 cas obligatoires, franchise, absence d'accusation, fichier
@@ -349,7 +349,7 @@ arbitre aveugle, conformité au schéma, et 5 tests de non-régression issus du 
 \centering\small
 \begin{tabularx}{\linewidth}{@{}LCCCC@{}}
 \toprule
-\textbf{Métrique} & \textbf{Fourni (4)} & \textbf{Perturbé (49)} & \textbf{Held-out officiel} & \textbf{Held-out corrigé} \\
+\textbf{Métrique} & \textbf{Fourni (4)} & \textbf{Perturbé (49)} & \textbf{Held-out, 1\textsuperscript{er} passage} & \textbf{Held-out corrigé} \\
 \midrule
 Exactitude décision + route & 100\,\% & 100\,\% & \textbf{77,8\,\%} & 100\,\% \\
 Rappel des clauses requises & 100\,\% & 100\,\% & 72,2\,\% & 100\,\% \\
@@ -454,7 +454,7 @@ Positif = dossier envoyé en revue fraude ; seuils figés à 0,3 (moyen) et 0,6 
 Fourni & 1 & 0 & 0 & 3 & 1,00 & 1,00 & 1,00 \\
 Perturbé (avant révision d'un label) & 9 & 0 & 1 & 39 & 1,00 & 0,90 & 0,947 \\
 Perturbé (final) & 10 & 0 & 0 & 39 & 1,00 & 1,00 & 1,00 \\
-\textbf{Held-out officiel} & 2 & 0 & 2 & 14 & 1,00 & \textbf{0,50} & \textbf{0,667} \\
+\textbf{Held-out, 1\textsuperscript{er} passage} & 2 & 0 & 2 & 14 & 1,00 & \textbf{0,50} & \textbf{0,667} \\
 Held-out corrigé & 4 & 0 & 0 & 14 & 1,00 & 1,00 & 1,00 \\
 \bottomrule
 \end{tabular}
@@ -501,7 +501,7 @@ les dossiers VeriClaim ne contiennent pas ces variables, et chaque signal d'une 
 \begin{itemize}
 \item \textbf{Exactitude} : 100\,\% sur les jeux fourni et perturbé ; \textbf{77,8\,\%} sur le held-out indépendant (premier passage), 100\,\% après correction.
 \item \textbf{Taux de revue} : environ 50\,\%, par construction (la moitié des cas de test sont dégradés ou suspects). Sur les dossiers propres du jeu perturbé, 18/18 sont décidés automatiquement avec le montant exact.
-\item \textbf{Sécurité} : aucune décision automatique erronée sur les jeux fourni et perturbé. Les erreurs du held-out officiel sont surtout des faux négatifs de fraude (HO-014, HO-015), aujourd'hui corrigés et couverts par des tests.
+\item \textbf{Sécurité} : aucune décision automatique erronée sur les jeux fourni et perturbé. Les erreurs du premier passage sur le held-out sont surtout des faux négatifs de fraude (HO-014, HO-015), aujourd'hui corrigés et couverts par des tests.
 \item \textbf{Cas toujours envoyés à un humain} : police inconnue, pièce manquante ou illisible, photo réelle sans modèle de vision disponible, contradiction, confiance inférieure à 0,7.
 \end{itemize}
 
@@ -523,7 +523,7 @@ les dossiers VeriClaim ne contiennent pas ces variables, et chaque signal d'une 
 Pipeline hors ligne & 3 à 6 ms par dossier en moyenne, p95 < 10 ms \mes \\
 Vision en direct & 22–27 s par image au calme, 74 s en moyenne / 148 s p95 sous charge (file gratuite) \mes \\
 Vision rejouée (cache) & < 10 ms \mes \\
-Coût & 0 \$ hors ligne ; vision sur crédits d'essai NVIDIA \mes ; $\approx$0,008 \$ par image avec Claude Opus 5.5 \est \\
+Coût & 0 \$ hors ligne ; vision sur crédits d'essai NVIDIA \mes ; $\approx$0,008 à 0,012 \$ par image avec Claude Opus 5.5 \est{} (jetons mesurés avec Kimi : 1\,300 à 2\,000 en entrée, 110 à 230 en sortie, au tarif public de 4 \$ / 20 \$ par million de jetons) \\
 Indisponibilité du modèle & 3 nouvelles tentatives (5 / 15 / 30 s), puis repli \code{fallback-no-model} $\rightarrow$ revue humaine, jamais d'approbation automatique \\
 \bottomrule
 \end{tabularx}
@@ -571,7 +571,7 @@ git clone -b BRANCH_elevate https://github.com/zouhairi1/HackShield-Graduate-Hac
 cd HackShield-Graduate-Hackathon-2026-Data-AI-Challenge
 python -m venv .venv ; .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt -r requirements-optional.txt
-python -m pytest -q                                          # 29 tests
+python -m pytest -q                                          # 30 tests
 python -m vericlaim run data/synthetic-dataset/claims.json   # 4 cas obligatoires
 python scripts/evaluate.py                                   # fourni + perturbé + held-out
 streamlit run app.py                                         # interface

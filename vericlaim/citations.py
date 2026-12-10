@@ -17,7 +17,7 @@ REQUIRED_KINDS = {
     "D4": {"clause"},
     "D5": {"clause"},
     "D6": {"clause"},
-    "D7": {"incident_date", "policy_period", "incident_type", "policy_coverage", "estimate_amount",
+    "D7": {"incident_date", "policy_period", "incident_type", "policy_coverage", "declared_amount", "estimate_amount",
            "policy_deductible", "image_finding", "clause"},
     "D1": {"clause"},
 }
@@ -46,10 +46,8 @@ def validate(decision: Decision, store: EvidenceStore) -> list[str]:
         problems.append("fraud review must cite the contradicting evidence")
     if decision.rule == "D7" and not problems:
         g = lambda k: next(store.get(i) for i in cited if store.get(i) and store.get(i).attributes.get("kind") == k)
-        declared = store.get("ev-form-declared-amount")
-        base = g("estimate_amount").attributes["amount_eur"]
-        if declared:
-            base = min(base, declared.attributes["amount_eur"])
+        # recomputed from the CITED evidence only (declared amount and estimate are both required kinds)
+        base = min(g("estimate_amount").attributes["amount_eur"], g("declared_amount").attributes["amount_eur"])
         expected = max(0.0, base - g("policy_deductible").attributes["deductible_eur"])
         if decision.eligible_amount_eur is None or abs(decision.eligible_amount_eur - expected) > 0.01:
             problems.append(f"eligible amount {decision.eligible_amount_eur} not supported by cited evidence "

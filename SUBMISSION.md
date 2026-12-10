@@ -10,7 +10,7 @@ Branche `BRANCH_elevate` · rapport PDF : [report/VeriClaim-Rapport-Elevate.pdf]
 - [x] au moins une decision avec citations verifiables ; → [results/example-decision.json](results/example-decision.json), validateur [vericlaim/citations.py](vericlaim/citations.py)
 - [x] score de fraude et explication des signaux ; → [vericlaim/fraud.py](vericlaim/fraud.py), CLM-SYN-003 (score 0,95, 4 signaux pondérés et cités) ; rapport section 10
 - [x] cas d'erreur ou de revue humaine ; → CLM-SYN-002 (devis manquant), 49 cas perturbés (fichier manquant, illisible, corrompu…), page « Revue humaine »
-- [x] evaluation avec protocole et chiffres ; → `python scripts/evaluate.py`, [results/metrics.md](results/metrics.md), rapport sections 7 à 11 ; held-out officiel 77,8 % au premier passage
+- [x] evaluation avec protocole et chiffres ; → `python scripts/evaluate.py`, [results/metrics.md](results/metrics.md), rapport sections 7 à 11 ; held-out indépendant 77,8 % au premier passage
 - [x] limites, cout, latence et risques ; → rapport section 12, README section 8
 - [ ] presentation de 5 a 8 minutes ; → à présenter en soutenance (déroulé ci-dessous)
 - [x] aucune donnee personnelle ni secret dans le depot. → `.env`, jeux Kaggle et journal de revue exclus par `.gitignore` ; seules les adresses de l'équipe figurent dans le rapport, comme demandé
