@@ -1,0 +1,26 @@
+# VeriClaim UI theme: deep navy sidebar, royal-blue accent, cool neutral canvas.
+# Status colours (green / amber / red) are reserved for decisions and routes, never for decoration.
+[theme]
+base = "light"
+primaryColor = "#2457D6"
+backgroundColor = "#F5F7FB"
+secondaryBackgroundColor = "#EDF1F7"
+textColor = "#0F172A"
+linkColor = "#2457D6"
+borderColor = "#DDE3EC"
+showWidgetBorder = true
+baseRadius = "0.6rem"
+font = "sans-serif"
+
+[theme.sidebar]
+backgroundColor = "#0B1B33"
+secondaryBackgroundColor = "#14294A"
+textColor = "#DCE4F0"
+primaryColor = "#7EA6FF"
+borderColor = "#22385C"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

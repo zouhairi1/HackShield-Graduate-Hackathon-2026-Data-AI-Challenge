@@ -26,3 +26,6 @@ report/*.log
 report/*.out
 report/*.toc
 report/emails.tex
+
+# Streamlit secrets (never commit)
+.streamlit/secrets.toml
