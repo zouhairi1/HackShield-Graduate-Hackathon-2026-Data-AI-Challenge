@@ -847,10 +847,135 @@ def page_metrics() -> None:
     ])
     tabs = st.tabs([":material/fact_check: Pipeline", ":material/flag: Held-out (1er passage)",
                     ":material/query_stats: Modèle fraude", ":material/photo_camera: Agent image"])
-    for tab, f in zip(tabs, ["metrics.md", "metrics-before-fixes.md", "fraud_model_metrics.md", "vehide_metrics.md"]):
-        p = ROOT / "results" / f
+    for tab, f in zip(tabs, ["metrics", "metrics-before-fixes", "fraud_model_metrics", "vehide_metrics"]):
+        p = ROOT / "results" / f"{f}.md"
         with tab:
-            st.markdown(p.read_text(encoding="utf-8") if p.is_file() else f"_{f} pas encore généré_")
+            if f.startswith("metrics"):
+                metrics_view(load_json(f"{f}.json"), f)
+                with st.expander(f"Sortie brute de scripts/evaluate.py ({f}.md)"):
+                    st.markdown(p.read_text(encoding="utf-8") if p.is_file() else f"_{f}.md pas encore généré_")
+            else:
+                st.markdown(p.read_text(encoding="utf-8") if p.is_file() else f"_{f}.md pas encore généré_")
+
+
+SPLIT_FR = {"provided": "Cas fournis", "perturbed": "Perturbés", "held_out": "Held-out"}
+STEP_FR = {"ingest": "réception", "form_agent": "formulaire", "document_agent": "devis", "image_agent": "image",
+           "contract_agent": "contrat", "consistency": "cohérence", "fraud": "fraude", "arbiter": "arbitre"}
+
+
+def _lead_int(v) -> str:
+    """'0 (agent outputs ...)' -> '0'; missing -> 'non mesuré'."""
+    return "non mesuré" if v is None else str(v).split(" ")[0]
+
+
+def metrics_rows(s: dict) -> dict[str, str]:
+    """One evaluation split from metrics.json, as French labels and readable values."""
+    pct = lambda x: "—" if x is None else f"{x * 100:.0f} %"  # noqa: E731
+    fr = s.get("fraud") or {}
+    ext = s.get("extraction_exact_match") or {}
+    lat = s.get("latency_ms") or {}
+    amt = s.get("eligible_amount_exact")
+    errs = s.get("errors_by_step") or {}
+    risk = s.get("fraud_risk_label_match")
+    return {
+        "Dossiers évalués": str(s.get("n_claims", "—")),
+        "Décision correcte": pct(s.get("decision_accuracy")),
+        "Orientation correcte": pct(s.get("routing_accuracy")),
+        "Décision et orientation correctes": pct(s.get("decision_and_route_accuracy")),
+        "Clauses requises citées": pct(s.get("required_clause_recall")),
+        "Précision des décisions automatiques": pct(s.get("automatic_decision_precision")),
+        "Taux de revue humaine": pct(s.get("human_review_rate")),
+        "Dossiers à revoir bien envoyés en revue": pct(s.get("review_recall")),
+        "Citations invalides": pct(s.get("invalid_citation_rate")),
+        "Décisions rejetées par le validateur": str(s.get("rejected_decisions", "—")),
+        "Erreurs de schéma (agents)": _lead_int(s.get("schema_errors")),
+        "Sorties régénérées": _lead_int(s.get("regenerated_outputs")),
+        "Montant éligible exact": "— (pas de montant attendu)" if not amt or str(amt).startswith("n/a") else str(amt),
+        "Fraude : précision · rappel · F1": (f"{pct(fr.get('precision'))} · {pct(fr.get('recall'))} · "
+                                             f"{fr.get('f1', 0):.2f}") if fr else "—",
+        "Fraude : VP · FP · FN · VN": " · ".join(str(fr.get(k, "—")) for k in ("tp", "fp", "fn", "tn")) if fr else "—",
+        "Niveau de risque conforme au label": risk if risk else "— (non étiqueté)",
+        "Extraction du montant du devis": ext.get("estimate_amount", "—"),
+        "Extraction de la date du devis": ext.get("estimate_date", "—"),
+        "Durée moyenne · p95": f"{lat.get('mean', 0):.1f} ms · {lat.get('p95', 0):.1f} ms" if lat else "—",
+        "Coût mesuré par dossier": f"{s.get('cost_usd_per_claim_measured', 0):.3f} $ (hors ligne, aucun appel API)"
+        if not s.get("cost_usd_per_claim_measured") else f"{s['cost_usd_per_claim_measured']:.4f} $",
+        "Erreurs gérées, par étape": " · ".join(f"{STEP_FR.get(k, k)} {v}" for k, v in errs.items()) or "aucune",
+    }
+
+
+CELL = {"ok": "background-color:#E5F6EF;color:#0B7A55;font-weight:600",
+        "risk": "background-color:#FDECEC;color:#C81E1E;font-weight:600",
+        "warn": "background-color:#FFF4DF;color:#A85E00;font-weight:600",
+        "info": "background-color:#EAF1FF;color:#1D4ED8;font-weight:600",
+        "muted": "color:#94A3B8"}
+LOWER_IS_BETTER = {"Citations invalides", "Décisions rejetées par le validateur", "Erreurs de schéma (agents)",
+                   "Sorties régénérées"}
+NEUTRAL_ROWS = {"Dossiers évalués", "Taux de revue humaine", "Durée moyenne · p95", "Coût mesuré par dossier",
+                "Erreurs gérées, par étape", "Fraude : VP · FP · FN · VN"}
+
+
+def _tone(row: str, v: str) -> str:
+    """Colour of one metric cell: green = target met, amber = partial, red = problem, grey = not measured."""
+    v = str(v)
+    if v.startswith("—") or v == "non mesuré":
+        return CELL["muted"]
+    if row in NEUTRAL_ROWS:
+        return CELL["info"]
+    if row in LOWER_IS_BETTER:
+        return CELL["ok"] if v in ("0", "0 %") else CELL["risk"]
+    if "/" in v and v.replace(" ", "").split("/")[0].isdigit():
+        a, b = (int(x) for x in v.replace(" ", "").split("/")[:2])
+        return CELL["ok"] if a == b else CELL["warn"]
+    nums = [float(x) for x in v.replace("%", "").replace("·", " ").split() if x.replace(".", "").isdigit()]
+    if nums:
+        worst = min(n if n > 1 else n * 100 for n in nums)
+        return CELL["ok"] if worst >= 99.5 else (CELL["warn"] if worst >= 80 else CELL["risk"])
+    return ""
+
+
+def metrics_view(data: dict, key: str) -> None:
+    m, rows = data.get("metrics", {}), data.get("rows", {})
+    if not m:
+        st.info("Métriques pas encore générées : lancer python scripts/evaluate.py")
+        return
+    cols = {f"{SPLIT_FR.get(sp, sp)} ({v.get('n_claims', '?')})": metrics_rows(v) for sp, v in m.items()}
+    table = pd.DataFrame(cols)
+    table.index.name = "Indicateur"
+    styled = table.style.apply(lambda col: [_tone(r, v) for r, v in zip(table.index, col)], axis=0)
+    st.dataframe(styled, width="stretch", height=(len(table) + 1) * 35 + 3)
+    section("Résultat par dossier", "list_alt")
+    split = st.selectbox("Jeu de données", list(rows), format_func=lambda k: SPLIT_FR.get(k, k), key=f"mv-{key}")
+    risk_fr = {k: v[0] for k, v in RISK.items()}
+    per_claim = pd.DataFrame([{
+        "conforme": "✓" if (r["decision"], r["route"]) == (r["expected_decision"], r["expected_route"]) else "✗",
+        "sinistre": r["claim_id"], "famille": r.get("family", ""),
+        "attendu": f"{DECISION[r['expected_decision']][0]} · {ROUTE[r['expected_route']][0]}",
+        "obtenu": f"{DECISION[r['decision']][0]} · {ROUTE[r['route']][0]}", "règle": r["rule"],
+        "clauses": ", ".join(r.get("clause_ids") or []),
+        "risque fraude": f"{risk_fr.get(r['fraud_risk'], r['fraud_risk'])} ({r['fraud_score']:.2f})",
+        "montant": "—" if r.get("amount") is None else eur(r["amount"]),
+        "citations": "acceptées" if r.get("status") != "rejected" else "rejetées",
+    } for r in rows.get(split, [])])
+    if per_claim.empty:
+        return
+    route_tone = {ROUTE[k][0]: t for k, t in (("automatic", "ok"), ("human_review", "warn"), ("fraud_review", "risk"))}
+    risk_tone = {"Risque faible": "ok", "Risque moyen": "warn", "Risque élevé": "risk"}
+
+    def per_claim_style(col: pd.Series) -> list[str]:
+        if col.name == "conforme":
+            return [CELL["ok"] if v == "✓" else CELL["risk"] for v in col]
+        if col.name == "citations":
+            return [CELL["ok"] if v == "acceptées" else CELL["risk"] for v in col]
+        if col.name == "obtenu":
+            return [CELL.get(route_tone.get(str(v).split(" · ")[-1], ""), "") for v in col]
+        if col.name == "risque fraude":
+            return [CELL.get(risk_tone.get(str(v).split(" (")[0], "muted"), "") for v in col]
+        if col.name == "montant":
+            return ["font-weight:600" if v != "—" else CELL["muted"] for v in col]
+        return ["" for _ in col]
+
+    st.dataframe(per_claim.style.apply(per_claim_style, axis=0), hide_index=True, width="stretch")
 
 
 def page_audit(live: bool) -> None:
