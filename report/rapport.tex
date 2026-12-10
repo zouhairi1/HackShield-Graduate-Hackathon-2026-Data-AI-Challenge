@@ -245,7 +245,7 @@ D6 & Ambiguïté, confiance $<0{,}7$, dommage non confirmé & indéterminé & re
 D7 & Sinon & couvert & automatique & C-01, C-05 \\
 \bottomrule
 \end{tabularx}
-\caption{Montant éligible (D7) $=\min(\text{déclaré},\ \text{devis}) - \text{franchise}$.}
+\caption{Montant éligible (D7) $=\min(\text{déclaré},\ \text{devis}) - \text{franchise}$. Dossier sans pièce jointe : jamais couvert automatiquement ; refus automatique (D2, D3) seulement si le formulaire et la police suffisent à prouver la non-couverture (ex. CLM-HO-008), sinon revue humaine.}
 \end{table}
 
 \keybox{Déterministe ou probabiliste ?}{Tout est déterministe, sauf la perception des photos par le modèle de vision.
@@ -285,7 +285,7 @@ Les deux jeux Kaggle sont ceux recommandés par les organisateurs (\code{DATASET
 \midrule
 Langage, contrats & Python 3.11, Pydantic v2 (validation de chaque preuve), jsonschema (schéma du kit) \\
 Documents & lecture \code{.txt} et PDF (pypdf), extraction par motifs FR/EN \\
-Vision & Kimi K3.1 Pro (\code{moonshotai/kimi-k3.1-pro}) via l'API NVIDIA, ou Claude (\code{claude-opus-5-5}) : sélection par \code{VISION\_PROVIDER} ; sortie JSON validée, 1 nouvel essai, attente progressive sur surcharge ou coupure réseau \\
+Vision & Kimi K3.1 Pro (\code{moonshotai/kimi-k3.1-pro}) via l'API NVIDIA, ou Claude (\code{claude-opus-5-5}) : sélection par \code{VISION\_PROVIDER} ; sortie JSON validée ; réponse invalide : 1 nouvel essai (2 appels au plus) ; surcharge ou coupure réseau : jusqu'à 3 nouvelles tentatives par appel (attente 5, 15, 30 s) \\
 Images SVG du kit & lecteur d'annotations (les API de vision n'acceptent pas le SVG) ; versions PNG fournies pour le test réel \\
 Recherche de clauses & BM25 implémenté par l'équipe (pas de dépendance) \\
 Zones du véhicule & lexique FR/EN (« portière avant gauche » = \emph{front left door}) \\
@@ -293,7 +293,7 @@ Fraude & score additif de signaux pondérés, chacun citant ses preuves ; seuils
 Fraude (étude) & régression logistique et gradient boosting (scikit-learn) sur données Kaggle \\
 Orchestration & graphe fixe, 4 spécialistes en parallèle (\code{ThreadPoolExecutor}), temps par étape \\
 Interface & Streamlit : analyse, file de revue humaine, métriques \\
-Qualité & pytest : 36 tests, fournisseurs de vision simulés, aucune clé requise \\
+Qualité & pytest : 37 tests, fournisseurs de vision simulés, aucune clé requise \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -336,10 +336,10 @@ Perturbé & 49 & 20 familles : date hors période, pièce supprimée, fichier il
 \item Le premier passage est le \textbf{résultat retenu} (\code{results/metrics-before-fixes.md}). Les corrections qui suivent sont rapportées à part, car le jeu n'est alors plus inédit.
 \end{enumerate}}
 
-\textbf{Tests unitaires} (29, sans clé API) : les 4 cas obligatoires, franchise, absence d'accusation, fichier
+\textbf{Tests unitaires} (37, sans clé API) : les 4 cas obligatoires, franchise, absence d'accusation, fichier
 manquant, date hors période, document illisible, image corrompue, image sans modèle jamais approuvée
 automatiquement, sortie de modèle invalide rejetée, rejeu du cache, citation/clause/montant inventés rejetés,
-arbitre aveugle, conformité au schéma, et 5 tests de non-régression issus du held-out.
+arbitre aveugle, conformité au schéma, entrées invalides (fichier de dossiers illisible, sinistre daté après la déclaration, dossier sans pièce jointe), gravité d'image non évaluée, et 5 tests de non-régression issus du held-out.
 
 % ================================================================== 8
 \section{Résultats et métriques}
@@ -365,7 +365,7 @@ Latence moyenne / p95 (ms) & 6,3 / 9,8 & 3,2 / 5,4 & 3,2 / 4,3 & 3,0 / 5,3 \\
 Coût par dossier & 0 \$ & 0 \$ & 0 \$ & 0 \$ \\
 \bottomrule
 \end{tabularx}
-\caption{Hors ligne, sans clé API. Le held-out corrigé n'est plus une mesure indépendante. Erreurs de schéma : non comptées lors du premier passage.}
+\caption{Hors ligne, sans clé API. Latences mesurées sur un poste de développement, hors appel au modèle de vision : elles varient selon la machine et la charge. Le held-out corrigé n'est plus une mesure indépendante. Erreurs de schéma : non comptées lors du premier passage.}
 \end{table}
 
 \subsection{Agent vision \mes}
@@ -526,7 +526,7 @@ Pipeline hors ligne & 3 à 6 ms par dossier en moyenne, p95 < 10 ms \mes \\
 Vision en direct & 22–27 s par image au calme, 74 s en moyenne / 148 s p95 sous charge (file gratuite) \mes \\
 Vision rejouée (cache) & < 10 ms \mes \\
 Coût & 0 \$ hors ligne ; vision sur crédits d'essai NVIDIA \mes ; $\approx$0,008 à 0,012 \$ par image avec Claude Opus 5.5 \est{} (jetons mesurés avec Kimi : 1\,300 à 2\,000 en entrée, 110 à 230 en sortie, au tarif public de 4 \$ / 20 \$ par million de jetons) \\
-Indisponibilité du modèle & 3 nouvelles tentatives (5 / 15 / 30 s), puis repli \code{fallback-no-model} $\rightarrow$ revue humaine, jamais d'approbation automatique \\
+Indisponibilité du modèle & jusqu'à 3 nouvelles tentatives par appel (5 / 15 / 30 s) en cas de surcharge ou de coupure, 1 nouvel essai si la réponse est invalide, puis repli \code{fallback-no-model} $\rightarrow$ revue humaine, jamais d'approbation automatique \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -573,7 +573,7 @@ git clone -b BRANCH_elevate https://github.com/zouhairi1/HackShield-Graduate-Hac
 cd HackShield-Graduate-Hackathon-2026-Data-AI-Challenge
 python -m venv .venv ; .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt -r requirements-optional.txt
-python -m pytest -q                                          # 36 tests
+python -m pytest -q                                          # 37 tests
 python -m vericlaim run data/synthetic-dataset/claims.json   # 4 cas obligatoires
 python scripts/evaluate.py                                   # fourni + perturbé + held-out
 streamlit run app.py                                         # interface

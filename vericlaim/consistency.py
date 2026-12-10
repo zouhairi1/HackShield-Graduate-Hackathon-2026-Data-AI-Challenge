@@ -81,12 +81,14 @@ def audit(store: EvidenceStore) -> Consistency:
                                     evidence_ids=[f_desc.evidence_id, d_zone.evidence_id]))
 
     # 5. declared severity vs image severity
-    if f_desc and f_desc.attributes.get("severity") == "major" and damaged:
-        worst = max(SEVERITY_RANK.get(i.attributes.get("severity"), 0) for i in damaged)
+    #    (an image whose severity was not assessed is not evidence either way)
+    rated = [i for i in damaged if i.attributes.get("severity") in SEVERITY_RANK]
+    if f_desc and f_desc.attributes.get("severity") == "major" and rated:
+        worst = max(SEVERITY_RANK[i.attributes["severity"]] for i in rated)
         if worst < SEVERITY_RANK["severe"]:
             issues.append(Issue(code="severity_mismatch", severity="minor",
                                 message="Declaration describes major damage; images show at most moderate damage.",
-                                evidence_ids=[f_desc.evidence_id] + [i.evidence_id for i in damaged]))
+                                evidence_ids=[f_desc.evidence_id] + [i.evidence_id for i in rated]))
 
     # 6. declared event vs content of the estimate (e.g. mechanical failure + bodywork quote)
     if f_type and d_zone:

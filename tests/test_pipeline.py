@@ -342,3 +342,11 @@ def test_conflicting_estimates_go_to_human_review():
 def test_uncovered_non_mechanical_event_cites_c01():
     _, dec, _ = run(raw=_variant(type="theft", policy_id="POL-SYN-AUTO-003", date="2026-10-20"))
     assert dec.decision == "not_covered" and dec.citations.clause_ids == ["C-01"]
+
+
+def test_unassessed_image_severity_is_not_a_fraud_signal(tmp_path, monkeypatch):
+    raw = json.loads(json.dumps(next(c for c in load_claims(SYN.parent / "synthetic-dataset-png" / "claims.json")
+                                     if c["claim_id"] == "CLM-SYN-003")))
+    _, dec, _ = run(raw=raw, base=SYN.parent / "synthetic-dataset-png")
+    assert dec.route == "fraud_review"
+    assert "severity_mismatch" not in [s.code for s in dec.fraud_signals]
