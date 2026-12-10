@@ -413,7 +413,7 @@ CLM-SYN-004 & non couvert, C-02 & non couvert (D3), risque 0,00 & panne mécaniq
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.8\linewidth]{screenshots/02-fraud-case.png}
-\caption{CLM-SYN-003 : revue fraude. Chaque signal a un poids, une raison et ses preuves ; l'explication rappelle que le score n'est pas une preuve de fraude.}
+\caption{CLM-SYN-003 : suspicion de fraude. Étapes du traitement, décision proposée et règle, jauge de risque avec chaque signal pondéré, explication citant ses preuves (le score n'est pas une preuve de fraude), sources analysées, analyse visuelle de la photo et clauses applicables.}
 \end{figure}
 
 \subsection{Erreurs révélées par le held-out (premier passage)}
@@ -499,7 +499,7 @@ les dossiers VeriClaim ne contiennent pas ces variables, et chaque signal d'une 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.62\linewidth]{screenshots/04-metrics.png}
-\caption{Page « Metrics » de l'interface : tableau de bord des résultats mesurés.}
+\caption{Page « Tableau de bord » de l'interface : résultats mesurés.}
 \end{figure}
 
 % ================================================================== 12
@@ -582,7 +582,7 @@ Prototype exécutable sur un dossier complet & \code{python -m vericlaim run …
 Schéma de l'EvidenceStore & \code{contracts/}, \code{vericlaim/models.py} \\
 Décision avec citations vérifiables & \code{results/example-decision.json}, \code{citations.py} \\
 Score de fraude et explication des signaux & section 10, interface \\
-Cas d'erreur ou de revue humaine & CLM-SYN-002, page « Review queue » \\
+Cas d'erreur ou de revue humaine & CLM-SYN-002, page « Revue humaine » \\
 Évaluation avec protocole et chiffres & sections 7 à 11, \code{results/} \\
 Limites, coût, latence et risques & section 12 \\
 Aucune donnée personnelle ni secret dans le dépôt & \code{.gitignore} (\code{.env}, jeux Kaggle/VehiDE exclus) ; seuls les e-mails de l'équipe exigés dans ce rapport \\

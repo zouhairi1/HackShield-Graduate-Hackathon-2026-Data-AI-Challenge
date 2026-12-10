@@ -51,14 +51,21 @@ pip install -r requirements-optional.txt
 streamlit run app.py                  # opens http://localhost:8501
 ```
 
-- **Analyse a claim:** pick any claim of the 4 splits (or upload your own photos + estimate) → each specialist's
-  evidence, the EvidenceStore, the decision, the explanation and the cited clauses / evidence, fraud signals,
-  consistency issues, pipeline errors and the per-step trace. Held-out and perturbed claims show their expected label.
-- **Review queue:** every claim routed to a human; the reviewer approves or overrides with a mandatory reason,
-  logged to `results/review-log.jsonl` (git-ignored).
-- **Metrics:** all measured results.
+The interface is in French, with 6 pages:
 
-Offline by default (vision cache + SVG reader, no API call); tick *Live vision model* to call the provider in `.env`.
+- **Accueil:** key results and the 4 required demo claims (one click opens each).
+- **Nouveau sinistre:** upload your own photos + estimate and analyse them.
+- **Analyse de sinistre:** one claim: pipeline steps (reception → AI extraction → evidence analysis → fraud
+  detection → decision), proposed decision and route with its rule, fraud gauge with the weighted signals, the
+  explanation with evidence-id chips, the 4 sources analysed, the photo with its visual analysis, and the cited
+  contract clauses. Held-out and perturbed claims show their expected label. The top search box finds any claim id.
+- **Revue humaine:** every claim routed to a human; the reviewer approves or overrides with a mandatory reason,
+  logged to `results/review-log.jsonl` (git-ignored). The sidebar badge shows the queue size.
+- **Tableau de bord:** all measured results.
+- **Audit & Traçabilité:** citation validation, cited evidence, full EvidenceStore, consistency issues, handled
+  errors, per-step trace and raw JSON.
+
+Offline by default (vision cache + SVG reader, no API call); switch on *Modèle de vision en direct* to call the provider in `.env`.
 
 ### Optional: vision model on real photos
 
