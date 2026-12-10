@@ -202,6 +202,21 @@ def test_evidence_store_matches_starter_schema():
         jsonschema.validate(json.loads(store.model_dump_json()), schema)
 
 
+def test_claim_and_decision_match_exported_schemas():
+    """contracts/claim.schema.json and decision.schema.json (scripts/export_schemas.py) describe real outputs."""
+    jsonschema = pytest.importorskip("jsonschema")
+    from vericlaim.ingest import normalize
+    claim_schema = json.loads((ROOT / "contracts/claim.schema.json").read_text(encoding="utf-8"))
+    decision_schema = json.loads((ROOT / "contracts/decision.schema.json").read_text(encoding="utf-8"))
+    for raw in load_claims(SYN / "claims.json"):
+        claim, _ = normalize(raw, SYN)
+        jsonschema.validate(json.loads(claim.model_dump_json()), claim_schema)
+        _, dec, _ = process(raw, SYN)
+        jsonschema.validate(json.loads(dec.model_dump_json()), decision_schema)
+    example = json.loads((ROOT / "results/example-decision.json").read_text(encoding="utf-8"))
+    jsonschema.validate(example, decision_schema)
+
+
 def test_bad_evidence_id_rejected_by_contract():
     with pytest.raises(Exception):
         Evidence(evidence_id="Bad Id", source_type="form", claim="x", confidence=1)

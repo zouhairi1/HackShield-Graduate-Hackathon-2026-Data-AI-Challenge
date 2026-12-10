@@ -39,7 +39,7 @@ python -m vericlaim run data/synthetic-dataset/claims.json --only CLM-SYN-003
 python -m vericlaim run data/sample-claim/claim.json
 
 # tests and full evaluation (provided + 49 perturbed + 18 held-out cases)
-python -m pytest -q                   # 30 tests
+python -m pytest -q                   # 31 tests
 python scripts/evaluate.py            # provided + perturbed + held-out -> results/metrics.md, metrics.json, example-decision.json
 ```
 
@@ -267,14 +267,15 @@ No personal data, no API key and no third-party dataset are committed.
 ```text
 app.py                Streamlit demo (analyse, review queue, metrics)
 vericlaim/            pipeline package (models, ingest, agents/, consistency, fraud, arbiter, citations, pipeline, CLI)
-tests/                pytest suite, 30 tests (required cases, perturbations, traceability, providers mocked, regressions)
+tests/                pytest suite, 31 tests (required cases, perturbations, traceability, providers mocked, regressions)
 scripts/              perturb.py, evaluate.py, smoke_vision.py, train_fraud_model.py, eval_vehide.py
 data/perturbed/       generated test split          data/vision-cache/   recorded model outputs (replay)
 data/team-cases/      held-out split (independent labels)
 data/sample-claim-png/ PNG kit images               data/synthetic-dataset-png/ required cases with PNG photos
 report/               technical report (PDF + LaTeX source + build script), screenshots/
 results/              metrics.md/json, metrics-before-fixes.md/json, fraud_model_metrics.md/json, example-decision.json
-contracts/            EvidenceStore JSON schema (starter kit)
+contracts/            JSON schemas: EvidenceStore (starter kit), claim and decision (exported from the Pydantic models
+                      by scripts/export_schemas.py; tests validate real outputs against all three)
 ```
 
 ## 8. Limitations

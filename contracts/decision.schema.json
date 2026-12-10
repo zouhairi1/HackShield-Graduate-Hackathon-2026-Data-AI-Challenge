@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Citations": {
+      "properties": {
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "clause_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Clause Ids",
+          "type": "array"
+        }
+      },
+      "title": "Citations",
+      "type": "object"
+    },
+    "FraudSignal": {
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "signal": {
+          "title": "Signal",
+          "type": "string"
+        },
+        "weight": {
+          "title": "Weight",
+          "type": "number"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "informational": {
+          "default": false,
+          "title": "Informational",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "signal",
+        "weight",
+        "evidence_ids"
+      ],
+      "title": "FraudSignal",
+      "type": "object"
+    },
+    "PipelineError": {
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid_input",
+            "low_quality",
+            "extraction_failed",
+            "citation_invalid",
+            "needs_human_review"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "step": {
+          "title": "Step",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ref"
+        }
+      },
+      "required": [
+        "code",
+        "step",
+        "message"
+      ],
+      "title": "PipelineError",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "claim_id": {
+      "title": "Claim Id",
+      "type": "string"
+    },
+    "decision": {
+      "enum": [
+        "covered",
+        "not_covered",
+        "undetermined"
+      ],
+      "title": "Decision",
+      "type": "string"
+    },
+    "route": {
+      "enum": [
+        "automatic",
+        "human_review",
+        "fraud_review"
+      ],
+      "title": "Route",
+      "type": "string"
+    },
+    "rule": {
+      "title": "Rule",
+      "type": "string"
+    },
+    "fraud_score": {
+      "title": "Fraud Score",
+      "type": "number"
+    },
+    "fraud_risk": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "unknown"
+      ],
+      "title": "Fraud Risk",
+      "type": "string"
+    },
+    "fraud_signals": {
+      "items": {
+        "$ref": "#/$defs/FraudSignal"
+      },
+      "title": "Fraud Signals",
+      "type": "array"
+    },
+    "eligible_amount_eur": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Eligible Amount Eur"
+    },
+    "citations": {
+      "$ref": "#/$defs/Citations"
+    },
+    "confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "needs_human_review": {
+      "title": "Needs Human Review",
+      "type": "boolean"
+    },
+    "explanation": {
+      "title": "Explanation",
+      "type": "string"
+    },
+    "status": {
+      "default": "accepted",
+      "enum": [
+        "accepted",
+        "rejected"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "errors": {
+      "items": {
+        "$ref": "#/$defs/PipelineError"
+      },
+      "title": "Errors",
+      "type": "array"
+    }
+  },
+  "required": [
+    "claim_id",
+    "decision",
+    "route",
+    "rule",
+    "fraud_score",
+    "fraud_risk",
+    "citations",
+    "confidence",
+    "needs_human_review",
+    "explanation"
+  ],
+  "title": "VeriClaim decision",
+  "type": "object"
+}

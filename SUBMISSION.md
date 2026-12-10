@@ -6,7 +6,7 @@ Branche `BRANCH_elevate` · rapport PDF : [report/VeriClaim-Rapport-Elevate.pdf]
 
 - [x] depot lisible avec instructions d'installation ; → [README.md](README.md) sections 1–2 (installation, commandes, interface)
 - [x] prototype executable sur au moins un dossier complet ; → `python -m vericlaim run data/synthetic-dataset/claims.json` (4 cas, hors ligne, sans clé API) et `streamlit run app.py` ; démo en ligne sans installation : https://hackshield-graduate-hackathon-2026-data-ai-challenge-aw4hpuxcy.streamlit.app/
-- [x] schema ou contrat de l'EvidenceStore ; → [contracts/evidence-store.schema.json](contracts/evidence-store.schema.json) et modèles Pydantic [vericlaim/models.py](vericlaim/models.py) ; un exemple par dossier dans `results/runs/<claim_id>/evidence-store.json`
+- [x] schema ou contrat de l'EvidenceStore ; → [contracts/evidence-store.schema.json](contracts/evidence-store.schema.json), plus [claim.schema.json](contracts/claim.schema.json) et [decision.schema.json](contracts/decision.schema.json) exportés des modèles Pydantic (`scripts/export_schemas.py`), vérifiés par les tests et modèles Pydantic [vericlaim/models.py](vericlaim/models.py) ; un exemple par dossier dans `results/runs/<claim_id>/evidence-store.json`
 - [x] au moins une decision avec citations verifiables ; → [results/example-decision.json](results/example-decision.json), validateur [vericlaim/citations.py](vericlaim/citations.py)
 - [x] score de fraude et explication des signaux ; → [vericlaim/fraud.py](vericlaim/fraud.py), CLM-SYN-003 (score 0,95, 4 signaux pondérés et cités) ; rapport section 10
 - [x] cas d'erreur ou de revue humaine ; → CLM-SYN-002 (devis manquant), 49 cas perturbés (fichier manquant, illisible, corrompu…), page « Revue humaine »

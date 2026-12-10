@@ -293,7 +293,7 @@ Fraude & score additif de signaux pondérés, chacun citant ses preuves ; seuils
 Fraude (étude) & régression logistique et gradient boosting (scikit-learn) sur données Kaggle \\
 Orchestration & graphe fixe, 4 spécialistes en parallèle (\code{ThreadPoolExecutor}), temps par étape \\
 Interface & Streamlit : analyse, file de revue humaine, métriques \\
-Qualité & pytest : 30 tests, fournisseurs de vision simulés, aucune clé requise \\
+Qualité & pytest : 31 tests, fournisseurs de vision simulés, aucune clé requise \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -357,13 +357,14 @@ Précision des décisions automatiques & 100\,\% & 100\,\% & 72,7\,\% & 100\,\% 
 Taux de revue humaine & 50\,\% & 49\,\% & 38,9\,\% & 50\,\% \\
 Rappel de la revue (cas à revoir envoyés) & 100\,\% & 100\,\% & 66,7\,\% & 100\,\% \\
 \textbf{Citations invalides} & \textbf{0\,\%} & \textbf{0\,\%} & \textbf{0\,\%} & \textbf{0\,\%} \\
+Erreurs de schéma / sorties régénérées & 0 / 0 & 0 / 0 & — & 0 / 0 \\
 Montant éligible exact & — & 18/18 & 8/9 & 8/9 \\
 Extraction montant / date du devis & 3/3 · 3/3 & 43/43 · 43/43 & 11/11 · 11/11 & 11/11 · 11/11 \\
 Latence moyenne / p95 (ms) & 6,3 / 9,8 & 3,2 / 5,4 & 3,2 / 4,3 & 3,0 / 5,3 \\
 Coût par dossier & 0 \$ & 0 \$ & 0 \$ & 0 \$ \\
 \bottomrule
 \end{tabularx}
-\caption{Hors ligne, sans clé API. Le held-out corrigé n'est plus une mesure indépendante.}
+\caption{Hors ligne, sans clé API. Le held-out corrigé n'est plus une mesure indépendante. Erreurs de schéma : non comptées lors du premier passage.}
 \end{table}
 
 \subsection{Agent vision \mes}
@@ -571,7 +572,7 @@ git clone -b BRANCH_elevate https://github.com/zouhairi1/HackShield-Graduate-Hac
 cd HackShield-Graduate-Hackathon-2026-Data-AI-Challenge
 python -m venv .venv ; .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt -r requirements-optional.txt
-python -m pytest -q                                          # 30 tests
+python -m pytest -q                                          # 31 tests
 python -m vericlaim run data/synthetic-dataset/claims.json   # 4 cas obligatoires
 python scripts/evaluate.py                                   # fourni + perturbé + held-out
 streamlit run app.py                                         # interface
@@ -590,7 +591,7 @@ streamlit run app.py                                         # interface
 \midrule
 Dépôt lisible avec instructions d'installation & \code{README.md}, annexe A \\
 Prototype exécutable sur un dossier complet & \code{python -m vericlaim run …}, interface \\
-Schéma de l'EvidenceStore & \code{contracts/}, \code{vericlaim/models.py} \\
+Schémas (EvidenceStore, dossier, décision) & \code{contracts/*.schema.json}, \code{vericlaim/models.py} \\
 Décision avec citations vérifiables & \code{results/example-decision.json}, \code{citations.py} \\
 Score de fraude et explication des signaux & section 10, interface \\
 Cas d'erreur ou de revue humaine & CLM-SYN-002, page « Revue humaine » \\

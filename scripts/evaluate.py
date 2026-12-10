@@ -53,6 +53,7 @@ def run_split(claims_path: Path, labels: dict) -> list[dict]:
             "extracted_date": est_date.attributes["estimate_date"] if est_date else None,
             "has_kit_estimate": any("repair-estimate.txt" in str(a) for a in raw.get("attachments", [])),
             "explanation": dec.explanation,
+            "rejected_evidence": meta["rejected_evidence"],
         })
     return rows
 
@@ -105,6 +106,8 @@ def metrics(rows: list[dict]) -> dict:
         "review_recall": round(review_caught / len(exp_review), 3) if exp_review else None,
         "invalid_citation_rate": round(sum(bool(r["citation_problems"]) for r in rows) / n, 3),
         "rejected_decisions": sum(r["status"] == "rejected" for r in rows),
+        "schema_errors": f"{sum(r['rejected_evidence'] for r in rows)} (agent outputs rejected by the Pydantic contract)",
+        "regenerated_outputs": "0 (by design: an invalid output becomes an error state and goes to human review, never regenerated)",
         "eligible_amount_exact": (f"{sum(same_amount(r) for r in amount_rows)}/{len(amount_rows)}" if amount_rows
                                   else "n/a (no expected amount in these labels)"),
         "extraction_exact_match": {
