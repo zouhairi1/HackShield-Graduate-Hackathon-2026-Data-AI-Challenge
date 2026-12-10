@@ -80,7 +80,7 @@ PART_FR = {"door": "portière", "bumper": "pare-chocs", "fender": "aile", "hood"
            "headlight": "phare", "lamp": "feu", "mirror": "rétroviseur", "wheel": "roue", "trunk": "coffre",
            "glass": "vitre", "panel": "panneau"}
 SEVERITY_FR = {"none": ("Aucune", "ok"), "minor": ("Légère", "ok"), "moderate": ("Modérée", "warn"),
-               "severe": ("Sévère", "risk"), "major": ("Majeure", "risk"), "unknown": ("Inconnue", "neutral")}
+               "severe": ("Sévère", "risk"), "major": ("Majeure", "risk"), "unknown": ("Non évaluée", "neutral")}
 SOURCES = [("form", "Formulaire", "description", "form_agent"), ("contract", "Contrat", "contract", "contract_agent"),
            ("pdf", "Devis", "picture_as_pdf", "document_agent"), ("image", "Image", "image", "image_agent")]
 STEPS = [("Réception", "description", ["ingest"]),
@@ -204,8 +204,8 @@ div[class*="st-key-back"] button{width:46px; height:46px; border-radius:12px; ba
 .vc-sigs-h{font-weight:700; color:var(--ink2); margin-bottom:.5rem;}
 .vc-sig{display:flex; align-items:center; gap:.6rem; padding:.42rem 0; color:#1E293B; font-size:.95rem;}
 .vc-sig .ms{color:#475569; font-size:1.25rem;}
-.vc-sig span.t{flex:1;}
-.vc-w{font-weight:750; font-size:.85rem; padding:.12rem .5rem; border-radius:7px; background:var(--risk-soft); color:#C81E1E;}
+.vc-sig span.t{flex:1; min-width:0;}
+.vc-w{flex-shrink:0; white-space:nowrap; font-weight:750; font-size:.85rem; padding:.12rem .5rem; border-radius:7px; background:var(--risk-soft); color:#C81E1E;}
 .vc-w.info{background:var(--neutral-soft); color:var(--muted); font-weight:600;}
 .vc-pill{display:inline-flex; align-items:center; gap:.35rem; padding:.25rem .75rem; border-radius:9px; font-weight:700;
   font-size:.92rem;}
@@ -269,7 +269,7 @@ div[class*="st-key-clauses"] summary span[role="img"]{color:var(--ok) !important
 .vc-section{font-weight:750; font-size:1.12rem; color:var(--ink); margin:1.3rem 0 .7rem 0; display:flex; gap:.5rem;
   align-items:center;}
 .vc-section .ms{color:var(--brand);}
-.vc-demo{background:#fff; border:1px solid var(--line); border-radius:18px; padding:1rem 1.1rem; min-height:150px;
+.vc-demo{background:#fff; border:1px solid var(--line); border-radius:18px; padding:1rem 1.1rem; min-height:208px;
   box-shadow:0 2px 6px rgba(15,23,42,.04);}
 .vc-demo-id{font-weight:800; font-size:1.05rem;}
 .vc-demo-d{color:var(--muted); font-size:.88rem; margin:.25rem 0 .6rem 0; min-height:2.6em;}
@@ -298,9 +298,12 @@ div[data-testid="stExpander"] details{background:#fff; border-radius:14px;}
   .vc-dec-v, .vc-code{padding-left:0;}
   .vc-gauge svg{display:block; margin:0 auto;}
 }
-@container (max-width:280px){ .vc-srcs{grid-template-columns:1fr;} }
 @media (max-width:1100px){ .vc-kpis{grid-template-columns:repeat(2,minmax(0,1fr));} .vc-srcs{grid-template-columns:repeat(2,1fr);}
-  .vc-fraud, .vc-visual, .vc-dec{grid-template-columns:1fr;} .vc-steps{flex-wrap:wrap;} .vc-step-line{display:none;} }
+  .vc-fraud, .vc-visual, .vc-dec{grid-template-columns:1fr;} .vc-step-line{display:none;}
+  .vc-steps{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.3rem; padding:0;}
+  .vc-step{padding:.5rem .2rem; min-width:0;} .vc-step-l{font-size:.82rem; text-align:center; line-height:1.2;}
+  .vc-step-ic{width:44px; height:44px;} }
+@container (max-width:380px){ .vc-srcs{grid-template-columns:1fr;} }
 </style>
 """
 st.markdown(CSS, unsafe_allow_html=True)
@@ -612,7 +615,9 @@ def claim_view(res: dict, raw: dict, base_dir: Path, expected: dict | None = Non
             uri = image_uri(base_dir / main_img["source_ref"].split("#")[0])
             photo = (f'<div class="vc-photo"><img src="{uri}" alt="photo du sinistre"></div>' if uri else
                      f'<div class="vc-photo empty">{ic("image_not_supported", "font-size:2rem")}Aperçu indisponible</div>')
-            sev_label, sev_tone = SEVERITY_FR.get(attrs.get("severity") or "unknown", ("Inconnue", "neutral"))
+            sev_label, sev_tone = SEVERITY_FR.get(attrs.get("severity") or "unknown", ("Non évaluée", "neutral"))
+            sev_tip = ("Le modèle n'a pas estimé la gravité ; elle n'entre pas dans la décision."
+                       if (attrs.get("severity") or "unknown") == "unknown" else "")
             conf = main_img["confidence"]
             conf_tone = "ok" if conf >= 0.7 else "warn"
             dmg = attrs.get("damage_present")
@@ -622,14 +627,19 @@ def claim_view(res: dict, raw: dict, base_dir: Path, expected: dict | None = Non
                       f'Analyse visuelle</div>'
                       f'<div class="vc-va-row"><span>Dommage visible</span><span class="vc-val">{dmg_txt}</span></div>'
                       f'<div class="vc-va-row"><span>Zone</span><span class="vc-val">{esc(zone_fr(attrs.get("zone")))}</span></div>'
-                      f'<div class="vc-va-row"><span>Gravité</span><span class="vc-pill {sev_tone}">{sev_label}</span></div>'
+                      f'<div class="vc-va-row"><span>Gravité</span><span class="vc-pill {sev_tone}" title="{sev_tip}">{sev_label}</span></div>'
                       f'<div class="vc-va-row"><span>Confiance</span><span class="vc-pill {conf_tone}">{conf:.2f}</span></div>'
                       f'<div class="vc-more">Source : {esc(main_img["provenance"])}</div>{more}</div>')
         else:
-            photo = f'<div class="vc-photo empty">{ic("no_photography", "font-size:2rem")}Aucune photo exploitable</div>'
+            img_err = bool(err_by_step.get("image_agent"))
+            photo = (f'<div class="vc-photo empty">{ic("no_photography", "font-size:2rem")}'
+                     f'{"Aucune photo exploitable" if img_err else "Aucune photo jointe"}</div>')
+            why = ("Aucune image utilisable." if img_err else "Aucune photo n'est jointe au dossier.")
+            then = (" La décision ne dépend pas de la photo : elle repose sur le formulaire et le contrat (voir l'explication)."
+                    if dec["route"] == "automatic" else
+                    " Le dossier ne peut pas être confirmé visuellement et part en revue humaine.")
             visual = (f'<div class="vc-va"><div class="vc-card-h">{ic("center_focus_strong")} Analyse visuelle</div>'
-                      f'<div class="vc-more">Aucune image utilisable : le dossier ne peut pas être confirmé visuellement '
-                      f'et part en revue humaine.</div></div>')
+                      f'<div class="vc-more">{why}{then}</div></div>')
         ui(f'<div class="vc-card"><div class="vc-card-h">{ic("verified")} Preuves analysées '
            f'<span style="color:#64748B;font-weight:600">({len(store["evidences"])})</span></div>'
            f'<div class="vc-srcs">{"".join(tiles)}</div></div>'

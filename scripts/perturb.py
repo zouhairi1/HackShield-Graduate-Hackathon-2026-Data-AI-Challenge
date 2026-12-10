@@ -6,7 +6,6 @@ Usage: python scripts/perturb.py
 """
 from __future__ import annotations
 
-import copy
 import json
 import shutil
 from pathlib import Path
